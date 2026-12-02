@@ -2,6 +2,10 @@
     $highlighted = $positions->where('is_highlighted', true)->take(2);
     $badges = $fellowships->take(2);
     $short = fn (string $abbr) => trim(preg_replace('/\s*\(.*\)$/', '', $abbr));
+    // The last word of the name gets the hand-drawn underline.
+    $nameWords = preg_split('/\s+/u', trim((string) $doctor->name));
+    $nameEnd = array_pop($nameWords);
+    $nameStart = implode(' ', $nameWords);
 @endphp
 <section class="hero" id="top">
     <svg class="airflow" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
@@ -16,9 +20,11 @@
         <div class="hero-intro">
             <p class="eyebrow-pill" data-reveal><span class="breath-dot"></span><span>{{ $doctor->specialty }}</span></p>
 
-            <h1 class="hero-title" data-reveal>
+            {{-- Rendered on the server and animated with CSS only: this is the
+                 page's largest text, so it must paint without waiting for JS. --}}
+            <h1 class="hero-title">
                 <span class="pre">{{ $doctor->title_prefix }}</span>
-                <span class="name" data-split>{{ $doctor->name }}</span>
+                <span class="name">@if ($nameStart !== ''){{ $nameStart }} @endif<em>{{ $nameEnd }}<svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C42 3 92 2 140 5S188 9 197 4"/></svg></em></span>
             </h1>
 
             @if ($highlighted->isNotEmpty())

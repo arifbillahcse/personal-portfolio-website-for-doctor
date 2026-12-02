@@ -8,15 +8,16 @@
         <path class="streak" pathLength="1000" d="M-60 300 C 260 220, 520 380, 860 290 S 1300 160, 1520 230"/>
     </svg>
     <div class="container">
-        <ol class="breadcrumb" data-reveal>
+        <ol class="breadcrumb">
             <li><a href="{{ localized_route('home') }}">{{ __('site.home') }}</a></li>
             @foreach ($crumbs ?? [] as $label => $url)
                 <li>@if ($url)<a href="{{ $url }}">{{ $label }}</a>@else<span aria-current="page">{{ $label }}</span>@endif</li>
             @endforeach
         </ol>
-        <h1 data-reveal style="--d:.05s">{{ $title }}</h1>
+        {{-- CSS-only entrance: the heading/lead are the LCP on inner pages. --}}
+        <h1 class="page-title">{{ $title }}</h1>
         @isset($lead)
-            <p class="lead" data-reveal style="--d:.15s">{{ $lead }}</p>
+            <p class="lead page-lead">{{ $lead }}</p>
         @endisset
     </div>
 </section>

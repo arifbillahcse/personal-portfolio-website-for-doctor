@@ -70,7 +70,7 @@ class ArticleResource extends Resource
                     ->helperText('Future dates schedule the article.'),
                 DateTimePicker::make('medically_reviewed_at')->label('Reviewed by the doctor on')->seconds(false)
                     ->helperText('Shown as "Medically reviewed" — only set after the doctor has checked it.'),
-                SpatieMediaLibraryFileUpload::make('cover')->collection('cover')->image()->imageEditor()->maxSize(5120),
+                SpatieMediaLibraryFileUpload::make('cover')->collection('cover')->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->imageEditor()->maxSize(5120),
             ]),
         ]);
     }

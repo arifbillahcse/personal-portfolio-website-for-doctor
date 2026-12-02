@@ -1,6 +1,7 @@
 @php
     use App\Support\BangladeshPhone;
     use App\Support\Locales;
+    use Illuminate\Support\Facades\Vite;
 
     $pageTitle = trim($__env->yieldContent('title'));
     $pageTitle = $pageTitle !== '' ? $pageTitle.' | '.$doctor->fullName() : $seo->title();
@@ -71,16 +72,21 @@
     {{ \App\Support\Seo\JsonLd::script(\App\Support\Seo\JsonLd::site($doctor, $mainChamber, $general, $siteQualifications)) }}
     @stack('schema')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+    @if (is_file(public_path('fonts/fonts.css')))
+        {{-- Self-hosted fonts (php artisan site:fetch-fonts) --}}
+        <link rel="stylesheet" href="{{ asset_v('fonts/fonts.css') }}">
+    @else
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="{{ config('site.google_fonts_url') }}" rel="stylesheet">
+    @endif
     <link rel="stylesheet" href="{{ asset_v('assets/css/site.css') }}">
     @stack('head')
-    <script>document.documentElement.classList.add('js');</script>
+    <script nonce="{{ Vite::cspNonce() }}">document.documentElement.classList.add('js');</script>
 
     @if ($seo->ga4_measurement_id)
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ $seo->ga4_measurement_id }}"></script>
-        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',@json($seo->ga4_measurement_id),{anonymize_ip:true});</script>
+        <script nonce="{{ Vite::cspNonce() }}">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',@json($seo->ga4_measurement_id),{anonymize_ip:true});</script>
     @endif
 </head>
 <body>
@@ -218,7 +224,7 @@
         <a href="{{ localized_route('appointment') }}" class="ab-book"><x-ui-icon name="calendar" /><span>{{ __('site.bar.book') }}</span></a>
     </nav>
 
-    <script>window.SITE = @json($siteData);</script>
+    <script nonce="{{ Vite::cspNonce() }}">window.SITE = @json($siteData);</script>
     <script src="{{ asset_v('assets/js/site.js') }}" defer></script>
 </body>
 </html>

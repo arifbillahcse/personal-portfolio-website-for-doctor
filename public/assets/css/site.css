@@ -414,13 +414,13 @@ html[lang="bn"] .pos-label { text-transform: none; letter-spacing: 0; font-size:
 }
 .svc-card:hover { transform: translateY(-5px); border-color: rgba(18, 127, 58, .35); box-shadow: var(--shadow-md); }
 .svc-card:hover::before { opacity: 1; }
-.svc-num { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 600; color: #9AAABB; font-variant-numeric: tabular-nums; }
+.svc-num { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .svc-icon { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: var(--mint); color: var(--green); margin-bottom: 6px; transition: background .3s, color .3s; }
 .svc-icon svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .svc-card:hover .svc-icon { background: var(--green); color: #fff; }
 .svc-card:hover .svc-icon :is(path, circle) { animation: iconDraw 1s var(--ease) both; }
 @keyframes iconDraw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
-.svc-card h3 { font-size: 17px; font-weight: 650; line-height: 1.3; color: var(--navy); text-wrap: balance; }
+.svc-card .svc-title { font-size: 17px; font-weight: 650; line-height: 1.3; color: var(--navy); text-wrap: balance; }
 .svc-card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
 .svc-card .more { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--blue); }
 .svc-card .more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
@@ -455,7 +455,7 @@ html[lang="bn"] .t-label { text-transform: none; letter-spacing: 0; font-size: 1
 .chamber .section-head { margin-bottom: 44px; }
 .chamber-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 20px; }
 .chamber-card { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: clamp(24px, 3vw, 36px); border-radius: 26px; border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow-sm); }
-.chamber-card h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; }
+.chamber-card .chamber-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; }
 .ch-info { display: grid; gap: 16px; }
 .ch-info li { display: flex; gap: 14px; }
 .ch-info svg { width: 22px; height: 22px; flex: none; margin-top: 2px; fill: none; stroke: var(--green-accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -466,7 +466,7 @@ html[lang="bn"] .t-label { text-transform: none; letter-spacing: 0; font-size: 1
   display: grid; place-items: center; height: 44px; border-radius: 12px;
   background: var(--sky); color: var(--navy); font-size: 13.5px; font-weight: 600;
 }
-.week li.off { background: var(--soft); color: #9AAABB; text-decoration: line-through; }
+.week li.off { background: var(--soft); color: var(--muted); text-decoration: line-through; }
 .week li.is-today { background: var(--navy); color: #fff; box-shadow: 0 8px 18px -10px rgba(8, 61, 115, .8); }
 .week li.off.is-today { background: #F1F4F8; color: var(--muted); box-shadow: inset 0 0 0 2px var(--border); }
 .ch-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
@@ -628,25 +628,32 @@ html[lang="bn"] .site-footer h2 { text-transform: none; letter-spacing: 0; font-
 .action-bar { display: none; }
 
 /* ---------- Reveal animations (only when JS is running) ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s); }
+/* Only content below the fold is hidden for its entrance (JS adds
+   .will-reveal); anything visible on load paints straight away. */
+.js [data-reveal].will-reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
-.js [data-stagger] > * { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease) calc(var(--i, 0) * 80ms + var(--d, 0s)), transform .9s var(--ease) calc(var(--i, 0) * 80ms + var(--d, 0s)); }
+.js [data-stagger].will-reveal > * { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease) calc(var(--i, 0) * 80ms + var(--d, 0s)), transform .9s var(--ease) calc(var(--i, 0) * 80ms + var(--d, 0s)); }
 .js [data-stagger].is-in > * { opacity: 1; transform: none; }
 .js .creds-grid li::after { --line: 0; }
 .js .creds-grid.is-in li::after { --line: 1; }
 /* JS removes data-reveal / data-stagger once the entrance finishes, so
    hover transitions on cards are not delayed by the stagger timing. */
 
-/* Hero: word-by-word title + portrait mask reveal */
-.js .hero-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.js .hero-title .wi { display: inline-block; transform: translateY(108%); transition: transform 1.1s var(--ease) calc(var(--i) * 90ms + .25s); }
-.js .hero-title.is-in .wi { transform: none; }
-.js .hero-title .underline path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease) 1.1s; }
-.js .hero-title.is-in .underline path { stroke-dashoffset: 0; }
-.js .hero-visual .arch { clip-path: inset(100% 0 0 0 round 999px 999px 28px 28px); transition: clip-path 1.4s var(--ease) .2s; }
-.js .hero-visual .arch img { transform: scale(1.12); transition: transform 2s var(--ease) .2s; }
-.js .hero-visual.is-in .arch { clip-path: inset(0 0 0 0 round 999px 999px 28px 28px); }
-.js .hero-visual.is-in .arch img { transform: scale(1); }
+/* Hero entrance: pure CSS, starts on first paint and never hides the name
+   or portrait (they are the page's Largest Contentful Paint), so the
+   animation does not wait for JavaScript and does not slow LCP. */
+.hero-title .pre { animation: heroRise .9s var(--ease) both; }
+.hero-title .name { animation: heroRise 1.1s var(--ease) .08s both; }
+.hero-title .underline path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawLine 1s var(--ease) .7s forwards; }
+.hero-visual .arch { animation: archReveal 1.3s var(--ease) both; }
+.hero-visual .arch img { animation: portraitSettle 2s var(--ease) both; }
+@keyframes heroRise { from { transform: translateY(22px); } to { transform: none; } }
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+@keyframes archReveal {
+  from { clip-path: inset(38% 0 0 0 round 999px 999px 28px 28px); }
+  to { clip-path: inset(0 0 0 0 round 999px 999px 28px 28px); }
+}
+@keyframes portraitSettle { from { transform: scale(1.1); } to { transform: none; } }
 .js .hero-visual .arch-outline, .js .hero-visual .float-badge, .js .hero-visual .lung-card { opacity: 0; transition: opacity .8s var(--ease), transform 1s var(--ease); }
 .js .hero-visual .float-badge, .js .hero-visual .lung-card { transform: translateY(16px); }
 .js .hero-visual.is-in .arch-outline { opacity: 1; transition-delay: 1s; }
@@ -698,7 +705,7 @@ html[lang="bn"] .site-footer h2 { text-transform: none; letter-spacing: 0; font-
   .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .svc-card { min-height: 0; padding: 18px 16px; }
   .svc-card p { display: none; }
-  .svc-card h3 { font-size: 15.5px; }
+  .svc-card .svc-title { font-size: 15.5px; }
   .svc-num { display: none; }
   .creds-grid { grid-template-columns: minmax(0, 1fr); }
   .positions { grid-template-columns: minmax(0, 1fr); }
@@ -880,3 +887,6 @@ html[lang="bn"] .sub-heading { font-weight: 700; }
 @media (max-width: 720px) {
   .lb-prev, .lb-next { top: auto; bottom: 20px; translate: none; }
 }
+.page-hero .breadcrumb { animation: heroRise .8s var(--ease) both; }
+.page-hero .page-title { animation: heroRise 1s var(--ease) .05s both; }
+.page-hero .page-lead { animation: heroRise 1s var(--ease) .12s both; }

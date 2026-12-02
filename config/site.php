@@ -31,6 +31,22 @@ return [
      */
     'timezone' => env('SITE_TIMEZONE', 'Asia/Dhaka'),
 
+    /*
+     * Fonts. `php artisan site:fetch-fonts` downloads them from this URL into
+     * public/fonts; until then the site loads them from Google directly.
+     */
+    'google_fonts_url' => 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400..700&display=swap',
+
+    /* Shown on error pages, which cannot read the database. */
+    'fallback_phone' => env('SITE_FALLBACK_PHONE', '01790118855'),
+
+    /*
+     * Reverse proxies whose X-Forwarded-* headers are trusted: comma-separated
+     * IPs/CIDRs, or "*" for any (only when the firewall admits Cloudflare's
+     * IP ranges alone). Empty = trust none.
+     */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     'appointments' => [
         /*
          * Days on which no serial can be requested (0 = Sunday … 6 = Saturday).

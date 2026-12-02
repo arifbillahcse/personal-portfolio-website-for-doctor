@@ -59,24 +59,7 @@
   }
   $$('svg[data-lungs]').forEach((svg) => buildLungs(svg, svg.dataset.lungs || 'card'));
 
-  /* ---------- 2. Hero title: masked word-by-word rise ---------- */
-  const UNDERLINE = '<svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C42 3 92 2 140 5S188 9 197 4"/></svg>';
-  function splitWords(el) {
-    const label = el.textContent.trim().replace(/\s+/g, ' ');
-    const words = label.split(' ');
-    el.innerHTML = '';
-    words.forEach((word, i) => {
-      const w = document.createElement('span'); w.className = 'w';
-      const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', i);
-      if (i === words.length - 1 && words.length > 1) {
-        const em = document.createElement('em'); em.textContent = word; em.insertAdjacentHTML('beforeend', UNDERLINE); wi.appendChild(em);
-      } else { wi.textContent = word; }
-      w.appendChild(wi); el.appendChild(w);
-      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
-    });
-    el.setAttribute('aria-label', label);
-  }
-  $$('[data-split]').forEach(splitWords);
+  /* ---------- 2. Hero title: animated in CSS (keeps LCP fast) ---------- */
 
   /* ---------- 3. Live chamber status (Asia/Dhaka) ---------- */
   function timeLabel(hhmm) {
@@ -150,7 +133,7 @@
     if (el.matches('[data-lungs]')) el.classList.add('is-drawn');
     $$('svg[data-lungs]', el).forEach((s) => s.classList.add('is-drawn'));
     $$('[data-count]', el).forEach(runCounter);
-    if (el.matches('[data-reveal], [data-stagger]') && !el.classList.contains('hero-title')) settle(el);
+    if (el.matches('[data-reveal], [data-stagger]')) settle(el);
   }
   const watched = $$('[data-reveal], [data-stagger], [data-hero-visual], .big-tree, .map-card, .thumb-art');
   if (reduceMotion || !('IntersectionObserver' in window)) watched.forEach(reveal);
@@ -158,7 +141,16 @@
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-    watched.forEach((el) => io.observe(el));
+    watched.forEach((el) => {
+      // On screen at load: show now (keeps LCP fast). Below the fold:
+      // hide it and let it animate in when scrolled into view.
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        reveal(el);
+      } else {
+        el.classList.add('will-reveal');
+        io.observe(el);
+      }
+    });
   }
 
   /* ---------- 6. Scroll-linked: header, progress, timeline ---------- */

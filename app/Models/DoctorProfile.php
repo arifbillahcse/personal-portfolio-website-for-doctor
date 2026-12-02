@@ -21,7 +21,7 @@ class DoctorProfile extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('portrait')->singleFile();
+        $this->addMediaCollection('portrait')->singleFile()->acceptsMimeTypes(self::WEB_IMAGE_TYPES);
     }
 
     public static function current(): self

@@ -33,7 +33,7 @@ class ListGalleryItems extends ListRecords
                         ->hiddenLabel()
                         ->multiple()
                         ->maxFiles(30)
-                        ->image()
+                        ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                         ->maxSize(8192)
                         ->disk('local')
                         ->directory(self::UPLOAD_DIR)

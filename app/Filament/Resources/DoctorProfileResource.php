@@ -43,7 +43,7 @@ class DoctorProfileResource extends Resource
         return $schema->components([
             Section::make('Portrait')->schema([
                 SpatieMediaLibraryFileUpload::make('portrait')->collection('portrait')->hiddenLabel()
-                    ->image()->imageEditor()->maxSize(8192)
+                    ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->imageEditor()->maxSize(8192)
                     ->helperText('A high-resolution, professional photo (at least 1200 px tall). Resized automatically.'),
             ]),
             Translatable::tabs(fn (string $l, bool $required) => [

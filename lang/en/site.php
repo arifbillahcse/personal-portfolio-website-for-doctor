@@ -177,6 +177,7 @@ return [
         'err_age' => 'Please enter a valid age.',
         'err_problem' => 'Please keep this under :max characters.',
         'err_captcha' => 'Please complete the security check.',
+        'err_expired' => 'Your session expired while the page was open. Please check your details and send the request again.',
         'err_throttle' => 'Too many requests. Please call the chamber instead.',
     ],
 

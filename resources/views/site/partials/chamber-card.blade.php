@@ -1,12 +1,13 @@
 @php
     use App\Support\BangladeshPhone;
     use App\Support\ChamberHours;
+    $tag = $headingTag ?? 'h3';
     $status = ChamberHours::status($chamber, now());
 @endphp
 <div class="chamber-grid">
     <article class="chamber-card" data-reveal>
         <span class="status status-light {{ $status['open'] ? 'is-open' : '' }}" @if ($chamber->is($mainChamber)) data-status @endif><span class="status-dot"></span><span class="status-text">{{ $status['text'] }}</span></span>
-        <h3>{{ $chamber->name }}</h3>
+        <{{ $tag }} class="chamber-name">{{ $chamber->name }}</{{ $tag }}>
 
         <ul class="ch-info">
             <li>

@@ -43,7 +43,7 @@ class GalleryItemResource extends Resource
         return $schema->components([
             Section::make()->columns(2)->schema([
                 SpatieMediaLibraryFileUpload::make('image')->collection('image')->required()
-                    ->image()->imageEditor()->maxSize(8192)->columnSpanFull()
+                    ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->imageEditor()->maxSize(8192)->columnSpanFull()
                     ->helperText('Do not upload photos that show patients without their written consent.'),
                 DatePicker::make('taken_at')->label('Date (optional)'),
                 Toggle::make('is_published')->label('Show on website')->default(true)->inline(false),

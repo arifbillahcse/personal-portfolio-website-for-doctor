@@ -14,6 +14,9 @@ trait HasWebImages
 {
     use InteractsWithMedia;
 
+    /** Upload types accepted everywhere (no SVG: it can carry scripts). */
+    public const WEB_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
     /** Target widths of the conversions below, for srcset. */
     public const IMAGE_WIDTHS = ['thumb' => 400, 'card' => 900, 'large' => 1800];
 

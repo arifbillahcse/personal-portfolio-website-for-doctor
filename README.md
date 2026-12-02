@@ -11,9 +11,9 @@ panel.
 | 3. Public pages built from the prototype design, working serial request form | Done |
 | 4. Staff email, patient confirmation SMS, Cloudflare Turnstile | Done |
 | 5. Photo gallery with lightbox, bulk upload, review summary, Google review QR poster | Done |
-| 6. SEO: structured data, sitemap, robots.txt, bilingual condition pages | **Done** |
-| 7. QA, performance, security hardening | Next |
-| 8. Deployment | |
+| 6. SEO: structured data, sitemap, robots.txt, bilingual condition pages | Done |
+| 7. Performance, accessibility, security hardening | **Done** |
+| 8. Deployment | Next |
 
 ## Stack
 
@@ -176,6 +176,61 @@ password from the profile menu.
 | `Testimonial` | Patient reviews. **Cannot be published without recorded consent** (form validation plus a model guard) |
 | `Faq`, `Article`, `ArticleCategory`, `GalleryItem` | |
 | `AppointmentRequest` | Serial requests with reference `SR-YYMMDD-XXXX`; closed requests are deleted after `APPOINTMENT_RETENTION_DAYS` by `model:prune` (scheduled daily) |
+
+## Performance
+
+Measured on an emulated mid-range phone (4× slower CPU, slow 4G, uncompressed
+local server):
+
+| Page | Largest Contentful Paint | Layout shift |
+|---|---|---|
+| Home (en / bn) | 1.1 s / 1.2 s | 0 |
+| Condition page | 0.9–1.0 s | 0 |
+| About, FAQ, Appointment | 0.9 s | 0 |
+
+The target is under 2.5 s. Before Phase 7 the homepage took 2.7–3.4 s, because the
+hero only appeared after JavaScript ran its entrance animation. Now:
+
+- The hero name, portrait and page headings are rendered by the server and
+  animated with CSS only, so they paint on the first frame.
+- Scroll-in animations hide only content **below** the fold.
+- **Fonts:** `php artisan site:fetch-fonts` downloads Fraunces, Inter and Hind
+  Siliguri (Latin and Bengali only) into `public/fonts`. The layout then serves
+  them locally instead of from Google. Run it once on the server, or locally
+  and commit `public/fonts`.
+- CSS (13 KB gzipped) and JS (6 KB gzipped) need no build step. Enable
+  gzip/brotli and long cache headers for `/assets` and `/fonts` on the web
+  server (Phase 8). `asset_v()` adds a version query string to each file.
+
+## Security
+
+- **Security headers on every response:** `X-Content-Type-Options`,
+  `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`,
+  `Cross-Origin-Opener-Policy`, and HSTS over HTTPS in production.
+- **Content-Security-Policy on public pages:** scripts only from the site
+  itself, plus Turnstile and Google Analytics when enabled. Inline scripts need
+  a fresh per-request nonce (`Vite::cspNonce()`). The admin panel is excluded
+  because Livewire/Alpine need dynamic scripts. Add any new third-party script
+  or iframe host to `app/Http/Middleware/SecurityHeaders.php`.
+- **Uploads:** only JPG, PNG and WebP are accepted, both in the admin forms and
+  in the media collections. SVG is blocked because it can carry scripts.
+- **Expired form sessions:** a patient whose form session expires (419) is sent
+  back to the form with their details kept, not shown an error page.
+- **Error pages:** `500`/`503` pages are bilingual and need no database, and they
+  show the serial phone number (`SITE_FALLBACK_PHONE`).
+- **Proxy trust:** `TRUSTED_PROXIES` (config, read per request) controls which
+  proxies' `X-Forwarded-For` is trusted, so the form rate limits use the real
+  visitor IP.
+- `composer audit`: no known vulnerabilities at the time of Phase 7.
+
+## Accessibility
+
+Checked on every public page, desktop and 320 px: one `h1` per page, no
+skipped heading levels, alt text on all images, accessible names on all links
+and buttons, labelled form fields, no duplicate IDs, text contrast ≥ 4.5:1
+(3:1 for large text), no horizontal scrolling, and a skip link as the first
+Tab stop. Animations respect "reduce motion". This was an automated custom
+check, not a full manual screen-reader audit.
 
 ## Privacy and safety defaults
 

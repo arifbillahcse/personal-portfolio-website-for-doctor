@@ -73,7 +73,7 @@ class ServiceResource extends Resource
                     ->helperText('Set this only after the doctor has read and approved this page. The site then shows "Medically reviewed".')
                     ->maxDate(now()),
                 SpatieMediaLibraryFileUpload::make('cover')->collection('cover')
-                    ->image()->imageEditor()->maxSize(5120)->columnSpanFull()
+                    ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->imageEditor()->maxSize(5120)->columnSpanFull()
                     ->helperText('Optional page image. JPG/PNG/WebP up to 5 MB; resized automatically.'),
             ]),
         ]);

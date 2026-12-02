@@ -11,7 +11,7 @@
     ])
     @foreach ($chambers as $chamber)
         <section class="chamber">
-            <div class="container">@include('site.partials.chamber-card', ['chamber' => $chamber])</div>
+            <div class="container">@include('site.partials.chamber-card', ['chamber' => $chamber, 'headingTag' => 'h2'])</div>
         </section>
     @endforeach
     @if ($faqs->isNotEmpty())

@@ -160,6 +160,7 @@ return [
         'err_closed' => 'The chamber is closed on that day. Please pick another day.',
         'err_age' => 'Please enter a valid age.',
         'err_problem' => 'Please keep this under :max characters.',
+        'err_captcha' => 'Please complete the security check.',
         'err_throttle' => 'Too many requests. Please call the chamber instead.',
     ],
 
@@ -182,5 +183,10 @@ return [
     'not_found' => [
         'title' => 'Page not found',
         'text' => 'The page you are looking for has moved or no longer exists.',
+    ],
+
+    'sms' => [
+        // Keep short: one SMS is 160 Latin or 70 Bangla characters.
+        'confirmed' => 'Serial confirmed: no. :serial, :date, from :time at :place. Ref :reference. To change, call :phone',
     ],
 ];

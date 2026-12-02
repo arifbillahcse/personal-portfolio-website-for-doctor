@@ -7,8 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreAppointmentRequest;
 use App\Models\AppointmentRequest;
 use App\Models\Chamber;
+use App\Notifications\NewAppointmentRequest;
+use App\Settings\GeneralSettings;
 use App\Support\Locales;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -31,7 +34,7 @@ class AppointmentController extends Controller
             return redirect($back)->with('appointment', ['reference' => 'SR-'.Str::upper(Str::random(8)), 'phone' => $request->input('phone')]);
         }
 
-        $data = $request->validated();
+        $data = $request->safe()->except(['cf-turnstile-response']);
         $chamber = $request->chamber();
 
         // A double-click or a resubmission should not create a second
@@ -49,9 +52,22 @@ class AppointmentController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
+        if (! $existing) {
+            $this->notifyStaff($appointment);
+        }
+
         return redirect($back)->with('appointment', [
             'reference' => $appointment->reference,
             'phone' => $appointment->phone,
         ]);
+    }
+
+    private function notifyStaff(AppointmentRequest $appointment): void
+    {
+        $emails = array_values(array_filter(app(GeneralSettings::class)->notification_emails));
+
+        if ($emails !== []) {
+            Notification::route('mail', $emails)->notify(new NewAppointmentRequest($appointment));
+        }
     }
 }

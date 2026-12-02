@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Enums\Gender;
 use App\Enums\VisitType;
 use App\Models\Chamber;
+use App\Rules\Turnstile;
 use App\Support\BangladeshPhone;
 use Carbon\CarbonImmutable;
 use Closure;
@@ -58,6 +59,7 @@ class StoreAppointmentRequest extends FormRequest
                 },
             ],
             'problem' => ['nullable', 'string', 'max:1000'],
+            ...(Turnstile::enabled() ? ['cf-turnstile-response' => ['required', 'string', new Turnstile($this->ip())]] : []),
         ];
     }
 
@@ -72,6 +74,8 @@ class StoreAppointmentRequest extends FormRequest
             'preferred_date.date_format' => __('site.form.err_date'),
             'preferred_date.after_or_equal' => __('site.form.err_past'),
             'preferred_date.before_or_equal' => __('site.form.err_far', ['days' => local_digits(config('site.appointments.max_days_ahead'))]),
+            'cf-turnstile-response.required' => __('site.form.err_captcha'),
+            'cf-turnstile-response.string' => __('site.form.err_captcha'),
             'problem.max' => __('site.form.err_problem', ['max' => local_digits(1000)]),
         ];
     }

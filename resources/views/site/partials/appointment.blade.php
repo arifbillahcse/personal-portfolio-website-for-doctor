@@ -107,6 +107,15 @@
                         <textarea id="f-problem" name="problem" rows="3" maxlength="1000" placeholder="{{ __('site.form.problem_placeholder') }}">{{ old('problem') }}</textarea>
                         <small class="err" data-err="problem">@error('problem'){{ $message }}@enderror</small>
                     </div>
+                    @if (\App\Rules\Turnstile::enabled())
+                        <div class="{{ $field('cf-turnstile-response') }} full">
+                            <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}" data-language="{{ $locale === 'bn' ? 'bn' : 'en' }}" data-theme="light"></div>
+                            <small class="err">@error('cf-turnstile-response'){{ $message }}@enderror</small>
+                        </div>
+                        @push('head')
+                            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                        @endpush
+                    @endif
                     <div class="field full form-foot">
                         <button class="btn btn-green btn-lg magnetic" type="submit">
                             <span>{{ __('site.form.submit') }}</span><x-ui-icon name="arrow" />

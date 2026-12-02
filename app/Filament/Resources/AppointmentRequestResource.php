@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources;
 
+use App\Actions\ConfirmAppointment;
 use App\Enums\AppointmentStatus;
 use App\Enums\Gender;
 use App\Enums\VisitType;
 use App\Filament\Resources\AppointmentRequestResource\Pages;
 use App\Models\AppointmentRequest;
 use App\Models\Chamber;
+use App\Settings\GeneralSettings;
 use App\Support\BangladeshPhone;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -18,6 +20,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -84,7 +87,8 @@ class AppointmentRequestResource extends Resource
                 Textarea::make('problem')->label('Main problem')->rows(3)->maxLength(1000)->columnSpanFull(),
             ]),
             Section::make('Handling')->columns(2)->schema([
-                Select::make('status')->options(AppointmentStatus::class)->required()->default(AppointmentStatus::Pending),
+                Select::make('status')->options(AppointmentStatus::class)->required()->default(AppointmentStatus::Pending)
+                    ->helperText('Use the "Confirm" button in the list to also text the patient.'),
                 TextInput::make('serial_number')->numeric()->minValue(1)->maxValue(999),
                 Textarea::make('staff_notes')->rows(3)->maxLength(2000)->columnSpanFull()
                     ->helperText('Internal only. Never shown to patients.'),
@@ -109,7 +113,9 @@ class AppointmentRequestResource extends Resource
                     ->url(fn (AppointmentRequest $r) => 'tel:'.BangladeshPhone::toE164($r->phone)),
                 TextColumn::make('preferred_date')->label('Preferred day')->date('D, d M')->sortable(),
                 TextColumn::make('status')->badge()->sortable(),
-                TextColumn::make('serial_number')->label('Serial')->placeholder('—'),
+                TextColumn::make('serial_number')->label('Serial')->placeholder('—')
+                    ->icon(fn (AppointmentRequest $r) => $r->confirmation_sms_sent_at ? Heroicon::OutlinedChatBubbleBottomCenterText : null)
+                    ->tooltip(fn (AppointmentRequest $r) => $r->confirmation_sms_sent_at ? 'SMS sent '.$r->confirmation_sms_sent_at->diffForHumans() : null),
                 TextColumn::make('created_at')->label('Received')->since()->sortable(),
             ])
             ->filters([
@@ -126,14 +132,15 @@ class AppointmentRequestResource extends Resource
                     ->visible(fn (AppointmentRequest $r) => $r->status === AppointmentStatus::Pending)
                     ->schema([
                         TextInput::make('serial_number')->label('Serial number')->numeric()->minValue(1)->maxValue(999)->required(),
+                        Toggle::make('send_sms')->label('Text the serial number to the patient')
+                            ->default(true)
+                            ->visible(fn () => app(GeneralSettings::class)->sms_confirmations_enabled)
+                            ->helperText(fn (AppointmentRequest $r) => 'Preview: '.app(ConfirmAppointment::class)->message($r, '#')),
                     ])
                     ->action(function (AppointmentRequest $r, array $data): void {
-                        $r->update([
-                            'status' => AppointmentStatus::Confirmed,
-                            'serial_number' => $data['serial_number'],
-                            'handled_by' => auth()->id(),
-                        ]);
-                    }),
+                        app(ConfirmAppointment::class)->handle($r, (int) $data['serial_number'], auth()->user(), (bool) ($data['send_sms'] ?? false));
+                    })
+                    ->successNotificationTitle('Serial confirmed'),
                 Action::make('complete')
                     ->label('Seen')
                     ->icon(Heroicon::OutlinedCheckBadge)

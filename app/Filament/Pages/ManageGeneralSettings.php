@@ -7,6 +7,7 @@ use App\Settings\GeneralSettings;
 use BackedEnum;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -48,6 +49,12 @@ class ManageGeneralSettings extends SettingsPage
                     ->nestedRecursiveRules(['email'])
                     ->helperText('Staff who should get an email for each website request.'),
             ]),
+            Section::make('SMS to patients')
+                ->description('When on, the "Confirm" button in Serial requests can text the patient their serial number. Needs an SMS gateway set up on the server (SMS_DRIVER=http in .env); each message costs money.')
+                ->schema([
+                    Toggle::make('sms_confirmations_enabled')->label('Offer confirmation SMS')
+                        ->helperText(config('sms.driver') === 'http' ? 'Gateway: configured.' : 'Gateway: not configured — messages are only written to the log.'),
+                ]),
             Section::make('Links')->columns(2)->schema([
                 TextInput::make('facebook_url')->label('Facebook page')->url(),
                 TextInput::make('youtube_url')->label('YouTube channel')->url(),

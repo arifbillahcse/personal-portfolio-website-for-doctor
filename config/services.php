@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    /*
+     * Cloudflare Turnstile (privacy-friendly CAPTCHA) for the serial form.
+     * Leave both empty to disable; the honeypot and rate limits still apply.
+     */
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
 ];

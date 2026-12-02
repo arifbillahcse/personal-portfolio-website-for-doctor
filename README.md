@@ -8,9 +8,9 @@ panel.
 |---|---|
 | 1. Design prototype | Done. See `prototype/` |
 | 2. Laravel foundation: data model, admin panel, roles, languages, settings, media | Done |
-| 3. Public pages built from the prototype design, working serial request form | **Done** |
-| 4. Notifications (email/SMS) for serial requests, Cloudflare Turnstile | Next |
-| 5. Videos, reviews, gallery on the site | |
+| 3. Public pages built from the prototype design, working serial request form | Done |
+| 4. Staff email, patient confirmation SMS, Cloudflare Turnstile | **Done** |
+| 5. Videos, reviews, gallery on the site | Next |
 | 6. SEO: structured data, sitemap, page copy | |
 | 7. QA, performance, security hardening | |
 | 8. Deployment | |
@@ -99,6 +99,28 @@ password from the profile menu.
   not create duplicates for the same phone and day.
 - Until a real portrait is uploaded in Admin → Profile & photo, the flyer
   crop in `public/assets/img/doctor-placeholder.webp` is shown.
+
+## Notifications and anti-spam
+
+| What | When | Setup |
+|---|---|---|
+| Email to staff | Each new website request (not duplicates, not phone bookings) | Recipients in Admin → Settings → Contact & links; a mailer in `.env` (`MAIL_*`) |
+| SMS to the patient | Only when staff press **Confirm** and leave "Text the serial number" ticked | Turn on in Admin → Settings → Contact & links; gateway in `.env` (`SMS_*`) |
+| Cloudflare Turnstile | Every form submission, when keys are set | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` |
+
+- Both email and SMS go through the **queue**, so production needs a queue worker (Phase 8).
+- **Emails leave out the patient's description of the problem.** Health details
+  stay in the admin panel behind a login.
+- **The public form never sends SMS.** Otherwise anyone could use the website to
+  send paid messages to any number (SMS pumping fraud).
+- **SMS works with any Bangladeshi gateway.** The `http` driver is configured
+  entirely from `.env` (endpoint, field names, number format, API key, success
+  text), so switching provider needs no code change. With `SMS_DRIVER=log`
+  messages are only written to the log.
+- The SMS goes out in the patient's language. A Bangla SMS is longer than
+  70 characters, so it is billed as 2 parts.
+- Turnstile fails open if Cloudflare cannot be reached (logged), so patients
+  are never locked out. A token Cloudflare rejects is always refused.
 
 ## Content model
 

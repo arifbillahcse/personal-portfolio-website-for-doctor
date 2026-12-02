@@ -22,6 +22,9 @@ class GeneralSettings extends Settings
 
     public string $emergency_number;
 
+    /** Text patients their serial number when staff confirm (needs an SMS gateway). */
+    public bool $sms_confirmations_enabled;
+
     public ?string $facebook_url;
 
     public ?string $youtube_url;

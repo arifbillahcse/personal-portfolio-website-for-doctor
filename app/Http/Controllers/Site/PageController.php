@@ -6,6 +6,7 @@ use App\Enums\QualificationType;
 use App\Http\Controllers\Controller;
 use App\Models\Chamber;
 use App\Models\Faq;
+use App\Models\GalleryItem;
 use App\Models\Position;
 use App\Models\Qualification;
 use App\Models\Service;
@@ -27,7 +28,7 @@ class PageController extends Controller
             'services' => $services,
             'featuredServices' => $services->where('is_featured', true)->values(),
             'chambers' => Chamber::published()->ordered()->get(),
-            'videos' => Video::published()->ordered()->where('is_featured', true)->limit(3)->get(),
+            'videos' => $this->homeVideos(),
             'reviews' => Testimonial::published()->ordered()->limit(8)->get(),
             'faqs' => Faq::published()->ordered()->limit(6)->get(),
         ]);
@@ -59,7 +60,31 @@ class PageController extends Controller
 
     public function reviews(): View
     {
-        return view('site.reviews', ['reviews' => Testimonial::published()->ordered()->get()]);
+        $reviews = Testimonial::published()->ordered()->get();
+        $rated = $reviews->whereNotNull('rating');
+
+        return view('site.reviews', [
+            'reviews' => $reviews,
+            'average' => $rated->isNotEmpty() ? round($rated->avg('rating'), 1) : null,
+            'ratedCount' => $rated->count(),
+        ]);
+    }
+
+    public function gallery(): View
+    {
+        return view('site.gallery', [
+            'items' => GalleryItem::published()->ordered()->with('media')->get()
+                ->filter(fn (GalleryItem $item) => $item->getFirstMedia('image') !== null)
+                ->values(),
+        ]);
+    }
+
+    /** Featured videos, or the latest ones if none are featured yet. */
+    private function homeVideos()
+    {
+        $featured = Video::published()->ordered()->where('is_featured', true)->limit(3)->get();
+
+        return $featured->isNotEmpty() ? $featured : Video::published()->ordered()->limit(3)->get();
     }
 
     public function faq(): View

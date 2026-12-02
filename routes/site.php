@@ -16,6 +16,7 @@ Route::get('services/{slug}', [ServiceController::class, 'show'])->name('service
 Route::get('chamber', [PageController::class, 'chamber'])->name('chamber');
 Route::get('videos', [PageController::class, 'videos'])->name('videos');
 Route::get('reviews', [PageController::class, 'reviews'])->name('reviews');
+Route::get('gallery', [PageController::class, 'gallery'])->name('gallery');
 Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('articles.show')->where('slug', '[a-z0-9-]+');
 Route::get('faq', [PageController::class, 'faq'])->name('faq');

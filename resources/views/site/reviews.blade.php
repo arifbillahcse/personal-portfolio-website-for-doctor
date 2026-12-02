@@ -9,6 +9,12 @@
     ])
     <section class="page-section alt">
         <div class="container">
+            @if ($average)
+                <p class="review-summary" data-reveal>
+                    <span class="stars" aria-hidden="true">{{ str_repeat('★', (int) round($average)) }}</span>
+                    {{ __('site.review_summary', ['average' => local_digits(number_format($average, 1)), 'count' => local_digits($ratedCount)]) }}
+                </p>
+            @endif
             @if ($reviews->isNotEmpty())
                 <div class="review-grid" data-stagger>
                     @foreach ($reviews as $review)

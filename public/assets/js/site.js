@@ -232,6 +232,43 @@
     btn.replaceWith(frame);
   }));
 
+  /* ---------- 10b. Gallery lightbox (native <dialog>, keyboard + swipe) ---------- */
+  const lightbox = $('[data-lightbox]');
+  const galleryItems = $$('[data-gallery] .gallery-item');
+  if (lightbox && galleryItems.length && typeof lightbox.showModal === 'function') {
+    const img = $('[data-lightbox-img]', lightbox);
+    const cap = $('[data-lightbox-caption]', lightbox);
+    const counter = $('[data-lightbox-counter]', lightbox);
+    let index = 0;
+    let opener = null;
+    const show = (i) => {
+      index = (i + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[index];
+      img.src = item.dataset.full;
+      img.alt = item.dataset.caption || '';
+      cap.textContent = item.dataset.caption || '';
+      counter.textContent = fill(fill(lightbox.dataset.counter, { n: digits(index + 1) }), { total: digits(galleryItems.length) });
+    };
+    galleryItems.forEach((item, i) => item.addEventListener('click', () => { opener = item; show(i); lightbox.showModal(); }));
+    $('[data-lightbox-close]', lightbox).addEventListener('click', () => lightbox.close());
+    $('[data-lightbox-prev]', lightbox).addEventListener('click', () => show(index - 1));
+    $('[data-lightbox-next]', lightbox).addEventListener('click', () => show(index + 1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('close', () => { if (opener) opener.focus(); });
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+    let startX = null;
+    lightbox.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  }
+
   /* ---------- 11. Appointment form helpers (server validates too) ---------- */
   const form = $('[data-form]');
   if (form) {

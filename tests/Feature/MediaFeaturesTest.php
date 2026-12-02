@@ -1,0 +1,122 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\TestimonialSource;
+use App\Enums\VideoPlatform;
+use App\Filament\Resources\GalleryItemResource\Pages\ListGalleryItems;
+use App\Models\GalleryItem;
+use App\Models\Testimonial;
+use App\Models\User;
+use App\Models\Video;
+use App\Settings\GeneralSettings;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
+use Tests\TestCase;
+
+class MediaFeaturesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected bool $seed = true;
+
+    protected string $seeder = DatabaseSeeder::class;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('public');
+        Storage::fake('local');
+        config(['media-library.queue_conversions_by_default' => false]);
+    }
+
+    private function photo(array $attributes = []): GalleryItem
+    {
+        $item = GalleryItem::create(['caption' => ['en' => 'World Asthma Day talk', 'bn' => 'বিশ্ব অ্যাজমা দিবসের আলোচনা'], ...$attributes]);
+        $item->addMedia(UploadedFile::fake()->image('talk.jpg', 1600, 1200))->toMediaCollection('image');
+
+        return $item;
+    }
+
+    public function test_gallery_shows_published_photos_with_resized_versions(): void
+    {
+        $this->get('/gallery')->assertOk()->assertSee('Photos will be added soon.');
+
+        $item = $this->photo();
+        $this->photo(['caption' => ['en' => 'Hidden one'], 'is_published' => false]);
+
+        $this->get('/gallery')
+            ->assertOk()
+            ->assertSee('World Asthma Day talk')
+            ->assertDontSee('Hidden one')
+            ->assertSee('data-lightbox', false)
+            ->assertSee('/conversions/', false)
+            ->assertSee(' 900w', false);
+
+        $this->get('/bn/gallery')->assertOk()->assertSee('বিশ্ব অ্যাজমা দিবসের আলোচনা')->assertSee('ছবির গ্যালারি');
+        $this->assertTrue($item->getFirstMedia('image')->hasGeneratedConversion('card'));
+    }
+
+    public function test_images_fall_back_to_the_original_until_conversions_exist(): void
+    {
+        config(['media-library.queue_conversions_by_default' => true]);
+        Queue::fake();
+
+        $item = $this->photo();
+
+        $this->assertStringNotContainsString('/conversions/', $item->imageUrl('image', 'card'));
+        $this->assertNull($item->imageSrcset('image'));
+        $this->get('/gallery')->assertOk()->assertDontSee('srcset', false);
+    }
+
+    public function test_reviews_page_shows_the_average_rating(): void
+    {
+        foreach ([5, 4, null] as $rating) {
+            Testimonial::create(['display_name' => 'P', 'body' => 'Good', 'rating' => $rating, 'source' => TestimonialSource::Google, 'consent_given' => true, 'is_published' => true]);
+        }
+
+        $this->get('/reviews')->assertSee('4.5 out of 5 from 2 rated reviews');
+        $this->get('/bn/reviews')->assertSee('২ টি রেটিং থেকে গড় ৫-এর মধ্যে ৪.৫');
+    }
+
+    public function test_home_shows_latest_videos_when_none_are_featured(): void
+    {
+        Video::create(['platform' => VideoPlatform::YouTube, 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => ['en' => 'Not featured talk']]);
+
+        $this->get('/')->assertSee('Not featured talk');
+    }
+
+    public function test_admin_bulk_uploads_photos(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        Livewire::test(ListGalleryItems::class)
+            ->callAction('bulkUpload', data: [
+                'photos' => [UploadedFile::fake()->image('one.jpg'), UploadedFile::fake()->image('two.jpg')],
+                'publish' => true,
+            ])
+            ->assertHasNoActionErrors();
+
+        $this->assertSame(2, GalleryItem::published()->count());
+        $this->assertSame(2, GalleryItem::all()->filter(fn ($i) => $i->getFirstMedia('image'))->count());
+        $this->assertSame([], Storage::disk('local')->allFiles(ListGalleryItems::UPLOAD_DIR), 'temporary uploads are cleaned up');
+    }
+
+    public function test_review_qr_poster(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->get('/admin/review-qr-poster')->assertOk()->assertSee('Add the <strong>Google reviews link</strong> first', false);
+
+        $settings = app(GeneralSettings::class);
+        $settings->google_reviews_url = 'https://g.page/r/example/review';
+        $settings->save();
+
+        $this->actingAs($admin)->get('/admin/review-qr-poster')->assertOk()->assertSee('<svg', false)->assertSee('আপনার অভিজ্ঞতা জানান');
+        $this->actingAs(User::factory()->staff()->create())->get('/admin/review-qr-poster')->assertForbidden();
+    }
+}

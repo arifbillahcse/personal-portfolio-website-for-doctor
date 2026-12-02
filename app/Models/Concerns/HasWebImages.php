@@ -14,6 +14,40 @@ trait HasWebImages
 {
     use InteractsWithMedia;
 
+    /** Target widths of the conversions below, for srcset. */
+    public const IMAGE_WIDTHS = ['thumb' => 400, 'card' => 900, 'large' => 1800];
+
+    /**
+     * URL of a resized version, falling back to the original while the
+     * queued conversion has not run yet (so pages never show a broken image).
+     */
+    public function imageUrl(string $collection, string $conversion = 'card'): ?string
+    {
+        $media = $this->getFirstMedia($collection);
+
+        if (! $media) {
+            return null;
+        }
+
+        return $media->hasGeneratedConversion($conversion) ? $media->getUrl($conversion) : $media->getUrl();
+    }
+
+    /** srcset built only from conversions that exist; null if none do yet. */
+    public function imageSrcset(string $collection): ?string
+    {
+        $media = $this->getFirstMedia($collection);
+
+        if (! $media) {
+            return null;
+        }
+
+        $sources = collect(self::IMAGE_WIDTHS)
+            ->filter(fn (int $w, string $name) => $media->hasGeneratedConversion($name))
+            ->map(fn (int $w, string $name) => $media->getUrl($name).' '.$w.'w');
+
+        return $sources->isEmpty() ? null : $sources->implode(', ');
+    }
+
     public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion('thumb')

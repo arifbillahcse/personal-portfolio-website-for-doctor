@@ -5,7 +5,7 @@
 
 @php
     $symptoms = collect(preg_split('/\r\n|\r|\n/', (string) $service->symptoms))->map(fn ($s) => trim($s))->filter();
-    $cover = $service->getFirstMedia('cover');
+    $cover = $service->imageUrl('cover', 'large');
 @endphp
 
 @section('content')
@@ -19,7 +19,7 @@
         <div class="container two-col">
             <article>
                 @if ($cover)
-                    <figure class="cover"><img src="{{ $cover->getUrl('large') }}" alt="" loading="lazy"></figure>
+                    <figure class="cover"><img src="{{ $cover }}" srcset="{{ $service->imageSrcset('cover') }}" sizes="(max-width: 960px) 100vw, 760px" alt="" loading="lazy"></figure>
                 @endif
                 @if ($service->body)
                     <div class="prose" data-reveal>{!! \Illuminate\Support\Str::sanitizeHtml($service->body) !!}</div>

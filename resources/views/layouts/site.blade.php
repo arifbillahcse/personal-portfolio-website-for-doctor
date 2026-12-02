@@ -132,6 +132,8 @@
                 @foreach ($nav as $key => $pattern)
                     <a href="{{ localized_route($key === 'services' ? 'services.index' : ($key === 'articles' ? 'articles.index' : $key)) }}" @if ($isActive($pattern)) aria-current="page" @endif>{{ __('site.nav.'.$key) }}</a>
                 @endforeach
+                <a href="{{ localized_route('reviews') }}" @if ($isActive('reviews')) aria-current="page" @endif>{{ __('site.nav.reviews') }}</a>
+                <a href="{{ localized_route('gallery') }}" @if ($isActive('gallery')) aria-current="page" @endif>{{ __('site.nav.gallery') }}</a>
                 @foreach ($otherLocales as $code => $meta)
                     <a href="{{ Locales::switchUrl($code) }}" hreflang="{{ $meta['hreflang'] }}" lang="{{ $code }}">{{ $meta['native'] }}</a>
                 @endforeach
@@ -163,6 +165,7 @@
                     <li><a href="{{ localized_route('about') }}">{{ __('site.nav.about') }}</a></li>
                     <li><a href="{{ localized_route('services.index') }}">{{ __('site.nav.services') }}</a></li>
                     <li><a href="{{ localized_route('reviews') }}">{{ __('site.nav.reviews') }}</a></li>
+                    <li><a href="{{ localized_route('gallery') }}">{{ __('site.nav.gallery') }}</a></li>
                     <li><a href="{{ localized_route('faq') }}">{{ __('site.nav.faq') }}</a></li>
                     <li><a href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a></li>
                 </ul>

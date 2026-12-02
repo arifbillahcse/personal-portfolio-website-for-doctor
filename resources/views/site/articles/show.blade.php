@@ -5,7 +5,7 @@
 
 @php
     $date = fn ($d) => local_digits($d->locale(app()->getLocale())->translatedFormat('j F Y'));
-    $cover = $article->getFirstMedia('cover');
+    $cover = $article->imageUrl('cover', 'large');
 @endphp
 
 @section('content')
@@ -22,7 +22,7 @@
                     <p class="reviewed-badge" style="margin-bottom:24px"><x-ui-icon name="check" />{{ __('site.articles.reviewed', ['name' => $doctor->fullName(), 'date' => $date($article->medically_reviewed_at)]) }}</p>
                 @endif
                 @if ($cover)
-                    <figure class="cover"><img src="{{ $cover->getUrl('large') }}" alt="" loading="lazy"></figure>
+                    <figure class="cover"><img src="{{ $cover }}" srcset="{{ $article->imageSrcset('cover') }}" sizes="(max-width: 960px) 100vw, 760px" alt="" loading="lazy"></figure>
                 @endif
                 <div class="prose">{!! \Illuminate\Support\Str::sanitizeHtml((string) $article->body) !!}</div>
             </article>

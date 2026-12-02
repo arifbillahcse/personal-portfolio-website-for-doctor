@@ -9,9 +9,9 @@ panel.
 | 1. Design prototype | Done. See `prototype/` |
 | 2. Laravel foundation: data model, admin panel, roles, languages, settings, media | Done |
 | 3. Public pages built from the prototype design, working serial request form | Done |
-| 4. Staff email, patient confirmation SMS, Cloudflare Turnstile | **Done** |
-| 5. Videos, reviews, gallery on the site | Next |
-| 6. SEO: structured data, sitemap, page copy | |
+| 4. Staff email, patient confirmation SMS, Cloudflare Turnstile | Done |
+| 5. Photo gallery with lightbox, bulk upload, review summary, Google review QR poster | **Done** |
+| 6. SEO: structured data, sitemap, page copy | Next |
 | 7. QA, performance, security hardening | |
 | 8. Deployment | |
 
@@ -85,7 +85,8 @@ password from the profile menu.
 | `/about` | Biography, portrait, career timeline |
 | `/services`, `/services/{slug}` | All conditions; one page per condition |
 | `/chamber` | Address, weekly hours, live open/closed status, map link |
-| `/videos`, `/reviews` | Shown on the homepage too once content exists (*) |
+| `/videos`, `/reviews` | Shown on the homepage too once content exists (*); reviews page shows the average rating |
+| `/gallery` | Photo gallery with a keyboard/swipe lightbox |
 | `/articles`, `/articles/{slug}` | Health articles (published and not scheduled) |
 | `/faq`, `/appointment` | FAQ; serial request form |
 
@@ -99,6 +100,19 @@ password from the profile menu.
   not create duplicates for the same phone and day.
 - Until a real portrait is uploaded in Admin → Profile & photo, the flyer
   crop in `public/assets/img/doctor-placeholder.webp` is shown.
+
+## Media
+
+- **Images on public pages** use `imageUrl()` / `imageSrcset()` (`App\Models\Concerns\HasWebImages`).
+  They serve resized WebP versions and fall back to the original until the
+  queued resize has run, so a page never shows a broken image.
+- **Gallery:** Admin → Media & reviews → Photo gallery → **Add many photos**
+  uploads up to 30 at once; captions can be added afterwards.
+- **Review QR poster** (Admin → Media & reviews): a printable A5 poster with a
+  QR code to the Google review link, in Bangla and English, for the chamber
+  desk. Real Google reviews are the strongest local SEO signal. The review link
+  is set in Settings → Contact & links.
+- `APP_URL` must match the real domain, because image URLs are built from it.
 
 ## Notifications and anti-spam
 

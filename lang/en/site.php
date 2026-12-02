@@ -17,6 +17,7 @@ return [
         'videos' => 'Videos',
         'reviews' => 'Reviews',
         'articles' => 'Health tips',
+        'gallery' => 'Gallery',
         'faq' => 'FAQ',
     ],
 
@@ -121,6 +122,21 @@ return [
         'published' => 'Published :date',
         'empty' => 'Articles are coming soon.',
     ],
+
+    'gallery' => [
+        'eyebrow' => 'Gallery',
+        'title' => 'Photo gallery',
+        'lead' => 'Conferences, talks, training and moments from the chamber.',
+        'empty' => 'Photos will be added soon.',
+        'open' => 'Open photo: :caption',
+        'photo' => 'Photo :n',
+        'close' => 'Close',
+        'prev' => 'Previous photo',
+        'next' => 'Next photo',
+        'counter' => ':n of :total',
+    ],
+
+    'review_summary' => ':average out of 5 from :count rated reviews',
 
     'appointment' => [
         'eyebrow' => 'Appointment',

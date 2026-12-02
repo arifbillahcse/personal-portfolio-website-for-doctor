@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Settings;
+
+use Spatie\LaravelSettings\Settings;
+
+/**
+ * Contact details and links the client edits in Admin → Settings → General.
+ */
+class GeneralSettings extends Settings
+{
+    public string $primary_phone;
+
+    public ?string $secondary_phone;
+
+    public ?string $whatsapp_number;
+
+    public ?string $public_email;
+
+    /** @var list<string> Who receives an email for each new serial request. */
+    public array $notification_emails;
+
+    public string $emergency_number;
+
+    public ?string $facebook_url;
+
+    public ?string $youtube_url;
+
+    public ?string $chamber_website_url;
+
+    public ?string $google_reviews_url;
+
+    /** Optional banner, e.g. "Chamber closed on 16 December". */
+    public ?string $announcement_en;
+
+    public ?string $announcement_bn;
+
+    public static function group(): string
+    {
+        return 'general';
+    }
+
+    public function announcement(?string $locale = null): ?string
+    {
+        $locale ??= app()->getLocale();
+
+        return $locale === 'bn' ? ($this->announcement_bn ?: $this->announcement_en) : $this->announcement_en;
+    }
+}

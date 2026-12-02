@@ -1,0 +1,52 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Site configuration
+|--------------------------------------------------------------------------
+|
+| Structural settings that change rarely and belong in code. Values the
+| client edits (phone numbers, social links, SEO text) live in the
+| database via spatie/laravel-settings and are managed in the admin panel.
+|
+*/
+
+return [
+
+    /*
+     * Public languages. The default locale is served without a URL prefix
+     * ("/"), every other locale gets one ("/bn"). The keys must also be
+     * the keys used inside translatable JSON columns.
+     */
+    'locales' => [
+        'en' => ['name' => 'English', 'native' => 'English', 'hreflang' => 'en'],
+        'bn' => ['name' => 'Bangla', 'native' => 'বাংলা', 'hreflang' => 'bn'],
+    ],
+
+    'default_locale' => env('SITE_DEFAULT_LOCALE', 'en'),
+
+    /*
+     * The chamber timezone. Opening-hours logic ("open now") uses this,
+     * independent of the server's timezone.
+     */
+    'timezone' => env('SITE_TIMEZONE', 'Asia/Dhaka'),
+
+    'appointments' => [
+        /*
+         * Days on which no serial can be requested (0 = Sunday … 6 = Saturday).
+         * The chamber is closed on Friday.
+         */
+        'closed_weekdays' => [5],
+
+        /* How far ahead a patient may request a serial. */
+        'max_days_ahead' => (int) env('APPOINTMENT_MAX_DAYS_AHEAD', 30),
+
+        /*
+         * Patient data is personal health information. Requests that are
+         * finished (completed / cancelled / no-show) are deleted after this
+         * many days by the scheduled model:prune command.
+         */
+        'retention_days' => (int) env('APPOINTMENT_RETENTION_DAYS', 365),
+    ],
+
+];

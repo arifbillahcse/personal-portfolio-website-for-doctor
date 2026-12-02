@@ -1,0 +1,125 @@
+# Prof. Dr. A.K.M. Mostafa Hossain: website
+
+Bilingual (English / বাংলা) portfolio and appointment website for a chest,
+asthma and medicine specialist in Dhaka. Laravel 13 with a Filament 5 admin
+panel.
+
+| Phase | Status |
+|---|---|
+| 1. Design prototype | Done. See `prototype/` |
+| 2. Laravel foundation: data model, admin panel, roles, languages, settings, media | **Done** |
+| 3. Public pages built from the prototype design | Next |
+| 4. Serial request form, notifications | |
+| 5. Videos, reviews, gallery on the site | |
+| 6. SEO: structured data, sitemap, page copy | |
+| 7. QA, performance, security hardening | |
+| 8. Deployment | |
+
+## Stack
+
+- **PHP 8.3+**, Laravel 13, MySQL 8 / MariaDB 10.6+ in production (SQLite locally)
+- **Filament 5** admin at `/admin`
+- `spatie/laravel-translatable`: every content field stores `{"en": "…", "bn": "…"}`
+- `spatie/laravel-medialibrary`: uploads resized to WebP (`thumb` 400 px, `card` 900 px, `large` 1800 px)
+- `spatie/laravel-settings`: contact details, links and SEO defaults, edited in the admin panel
+- **No Node build step.** The public site uses plain CSS and JavaScript (from the
+  prototype) served from `public/`, so the server never needs Node.
+  Filament ships its own compiled assets.
+
+`composer.json` pins `config.platform.php` to 8.3 so the lock file installs on
+any PHP 8.3 or newer server.
+
+## Local setup
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan storage:link
+php artisan site:user you@example.com --name="Your Name"
+php artisan serve
+```
+
+Then open http://localhost:8000 (English), http://localhost:8000/bn (Bangla)
+and http://localhost:8000/admin.
+
+The seeder fills in the doctor's profile, degrees, positions, the
+10 conditions, the Medinova Malibagh chamber, FAQs and article categories,
+using the client's flyer and the approved prototype. It only fills empty
+tables, so running it again never overwrites edits made in the admin panel.
+
+## Admin users and roles
+
+| Role | Can do |
+|---|---|
+| `admin` | Everything: content, settings, users |
+| `staff` | Serial requests only: view, add phone bookings, confirm, mark seen. Cannot delete. |
+
+```bash
+php artisan site:user reception@example.com --name="Reception" --role=staff
+```
+
+The password is typed at a prompt (at least 12 characters with letters and
+numbers), never passed as an argument. Users can also be managed in
+**Admin → Settings → Admin users**, and everyone can change their own
+password from the profile menu.
+
+## Languages
+
+- Configured in `config/site.php`. The default locale is served at `/`,
+  others under a prefix (`/bn`). Change the default with `SITE_DEFAULT_LOCALE`.
+- `routes/site.php` is registered once per locale; route names are
+  `en.home`, `bn.home`. In views, use `localized_route('home')`.
+  `App\Support\Locales::switchUrl('bn')` gives the current page in another
+  language, for the switcher and the hreflang tags.
+- Admin forms show one tab per language. English is required; empty Bangla
+  fields fall back to English on the site.
+
+## Content model
+
+| Model | Notes |
+|---|---|
+| `DoctorProfile` | Single record: name, specialty, bio, portrait, BMDC number |
+| `Qualification` | Degrees and fellowships (FRCP, FCCP, …) |
+| `Position` | Career positions; `is_highlighted` ones appear on the homepage |
+| `Service` | Conditions treated; one page each at `/services/{slug}` (Phase 3) |
+| `Chamber` | Address, phones, weekly schedule; `isOpenAt()` uses Dhaka time |
+| `Video` | YouTube / Facebook links; YouTube IDs are parsed for thumbnails |
+| `Testimonial` | Patient reviews. **Cannot be published without recorded consent** (form validation plus a model guard) |
+| `Faq`, `Article`, `ArticleCategory`, `GalleryItem` | |
+| `AppointmentRequest` | Serial requests with reference `SR-YYMMDD-XXXX`; closed requests are deleted after `APPOINTMENT_RETENTION_DAYS` by `model:prune` (scheduled daily) |
+
+## Privacy and safety defaults
+
+- **Search engine indexing is OFF** until switched on in Admin → Settings → SEO,
+  so a staging copy never gets indexed.
+- Admin avatars are drawn locally; no names are sent to third-party avatar services.
+- Patient phone numbers are normalised (`+880…`, Bangla digits) and validated
+  as Bangladeshi mobiles.
+- Old, closed appointment requests are pruned automatically.
+
+## Tests
+
+```bash
+php artisan test
+```
+
+The tests cover access rules for every admin screen (admin vs staff vs
+guest), bilingual routing, hreflang and noindex, admin forms (bilingual save,
+required English, review consent, phone bookings, confirm action), phone and
+YouTube URL parsing, opening hours in Dhaka time, and data pruning.
+
+## Production notes (detailed in Phase 8)
+
+- `php artisan schedule:run` every minute (cron) for pruning.
+- A queue worker (Supervisor) for image conversions and, from Phase 4, emails.
+- `php artisan storage:link`; `php artisan optimize` on each deploy.
+
+## Repository layout
+
+- `prototype/`: Phase 1 static design prototype (approved look and feel).
+- `legacy/wordpress-theme/`: an unrelated WordPress theme that was in this
+  repository before. It was moved here instead of deleted; remove it when
+  no longer needed.

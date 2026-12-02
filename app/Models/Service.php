@@ -39,6 +39,7 @@ class Service extends Model implements HasMedia
         return [
             'is_featured' => 'boolean',
             'is_published' => 'boolean',
+            'reviewed_at' => 'date',
         ];
     }
 

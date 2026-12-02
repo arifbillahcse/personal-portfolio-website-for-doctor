@@ -8,6 +8,10 @@
     $cover = $service->imageUrl('cover', 'large');
 @endphp
 
+@push('schema')
+    {{ \App\Support\Seo\JsonLd::script(\App\Support\Seo\JsonLd::service($service)) }}
+@endpush
+
 @section('content')
     @include('site.partials.page-hero', [
         'title' => $service->title,
@@ -18,6 +22,9 @@
     <section class="page-section">
         <div class="container two-col">
             <article>
+                @if ($service->reviewed_at)
+                    <p class="reviewed-badge" style="margin-bottom:24px"><x-ui-icon name="check" />{{ __('site.articles.reviewed', ['name' => $doctor->fullName(), 'date' => local_digits($service->reviewed_at->locale($locale)->translatedFormat('j F Y'))]) }}</p>
+                @endif
                 @if ($cover)
                     <figure class="cover"><img src="{{ $cover }}" srcset="{{ $service->imageSrcset('cover') }}" sizes="(max-width: 960px) 100vw, 760px" alt="" loading="lazy"></figure>
                 @endif

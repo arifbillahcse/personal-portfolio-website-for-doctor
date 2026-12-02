@@ -2,6 +2,12 @@
 
 namespace App\Providers;
 
+use App\Http\Controllers\SeoController;
+use App\Models\Article;
+use App\Models\GalleryItem;
+use App\Models\Service;
+use App\Models\Testimonial;
+use App\Models\Video;
 use App\Services\Sms\HttpSmsGateway;
 use App\Services\Sms\LogSmsGateway;
 use App\Services\Sms\SmsGateway;
@@ -28,6 +34,12 @@ class AppServiceProvider extends ServiceProvider
         // Catch lazy-loading (N+1) and silently discarded attributes during
         // development and tests; never throws in production.
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        // Rebuild the cached sitemap whenever public content changes.
+        foreach ([Service::class, Article::class, Video::class, Testimonial::class, GalleryItem::class] as $model) {
+            $model::saved(fn () => SeoController::flush());
+            $model::deleted(fn () => SeoController::flush());
+        }
 
         View::composer(['layouts.site', 'site.*', 'errors::404'], SiteComposer::class);
 

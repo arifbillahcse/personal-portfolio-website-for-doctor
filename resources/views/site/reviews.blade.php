@@ -2,6 +2,10 @@
 
 @section('title', __('site.reviews.title'))
 
+@if ($reviews->isEmpty())
+    @section('noindex', '1')
+@endif
+
 @section('content')
     @include('site.partials.page-hero', [
         'title' => __('site.reviews.title'),

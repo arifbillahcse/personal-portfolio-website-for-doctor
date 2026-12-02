@@ -10,6 +10,7 @@ use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
@@ -68,6 +69,9 @@ class ServiceResource extends Resource
                 Select::make('icon')->options(Service::ICONS)->required()->default('lungs'),
                 Toggle::make('is_featured')->label('Show on homepage')->default(true),
                 Toggle::make('is_published')->label('Show on website')->default(true),
+                DatePicker::make('reviewed_at')->label('Content checked by the doctor on')
+                    ->helperText('Set this only after the doctor has read and approved this page. The site then shows "Medically reviewed".')
+                    ->maxDate(now()),
                 SpatieMediaLibraryFileUpload::make('cover')->collection('cover')
                     ->image()->imageEditor()->maxSize(5120)->columnSpanFull()
                     ->helperText('Optional page image. JPG/PNG/WebP up to 5 MB; resized automatically.'),
@@ -85,6 +89,7 @@ class ServiceResource extends Resource
                 TextColumn::make('slug')->color('gray'),
                 IconColumn::make('is_featured')->label('Homepage')->boolean(),
                 IconColumn::make('is_published')->label('Shown')->boolean(),
+                TextColumn::make('reviewed_at')->label('Doctor reviewed')->date('d M Y')->placeholder('Not yet')->color(fn ($state) => $state ? null : 'warning'),
                 TextColumn::make('updated_at')->since()->label('Updated'),
             ])
             ->recordActions([EditAction::make()])

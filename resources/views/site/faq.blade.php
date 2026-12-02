@@ -3,6 +3,12 @@
 @section('title', __('site.faq.title'))
 @section('description', __('site.faq.lead'))
 
+@if ($faqs->isNotEmpty())
+    @push('schema')
+        {{ \App\Support\Seo\JsonLd::script(\App\Support\Seo\JsonLd::faq($faqs)) }}
+    @endpush
+@endif
+
 @section('content')
     @include('site.partials.page-hero', [
         'title' => __('site.faq.title'),

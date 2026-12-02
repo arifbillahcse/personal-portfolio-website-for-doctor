@@ -3,6 +3,14 @@
 @section('title', __('site.videos.title'))
 @section('description', __('site.videos.lead'))
 
+@if ($videos->isEmpty())
+    @section('noindex', '1')
+@elseif ($videoSchema = \App\Support\Seo\JsonLd::videos($videos))
+    @push('schema')
+        {{ \App\Support\Seo\JsonLd::script($videoSchema) }}
+    @endpush
+@endif
+
 @section('content')
     @include('site.partials.page-hero', [
         'title' => __('site.videos.title'),

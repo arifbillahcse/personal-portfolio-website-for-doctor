@@ -3,6 +3,10 @@
 @section('title', __('site.articles.title'))
 @section('description', __('site.articles.lead'))
 
+@if ($articles->isEmpty())
+    @section('noindex', '1')
+@endif
+
 @section('content')
     @include('site.partials.page-hero', [
         'title' => __('site.articles.title'),

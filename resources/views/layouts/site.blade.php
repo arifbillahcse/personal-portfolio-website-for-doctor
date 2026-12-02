@@ -42,10 +42,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
-    @if ($seo->allow_indexing)
-        <link rel="canonical" href="{{ url()->current() }}">
-    @else
+    @if (! $seo->allow_indexing)
         <meta name="robots" content="noindex, nofollow">
+    @elseif (trim($__env->yieldContent('noindex')) !== '')
+        {{-- Empty listing pages (no videos/photos yet): keep them out of the index. --}}
+        <meta name="robots" content="noindex, follow">
+    @else
+        <link rel="canonical" href="{{ url()->current() }}">
     @endif
     @foreach (config('site.locales') as $code => $meta)
         <link rel="alternate" hreflang="{{ $meta['hreflang'] }}" href="{{ Locales::switchUrl($code) }}">
@@ -62,6 +65,11 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ $doctor->portraitUrl('large') }}">
     <meta property="og:locale" content="{{ $locale === 'bn' ? 'bn_BD' : 'en_US' }}">
+    <meta property="og:site_name" content="{{ $doctor->fullName() }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    {{ \App\Support\Seo\JsonLd::script(\App\Support\Seo\JsonLd::site($doctor, $mainChamber, $general, $siteQualifications)) }}
+    @stack('schema')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

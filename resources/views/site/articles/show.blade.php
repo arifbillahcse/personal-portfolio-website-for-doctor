@@ -8,6 +8,10 @@
     $cover = $article->imageUrl('cover', 'large');
 @endphp
 
+@push('schema')
+    {{ \App\Support\Seo\JsonLd::script(\App\Support\Seo\JsonLd::article($article)) }}
+@endpush
+
 @section('content')
     @include('site.partials.page-hero', [
         'title' => $article->title,

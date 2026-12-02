@@ -1,4 +1,7 @@
 {{-- Inner page header. Params: $title, $lead (optional), $crumbs (optional: [label => url]) --}}
+@push('schema')
+    {{ \App\Support\Seo\JsonLd::script(\App\Support\Seo\JsonLd::breadcrumbs($crumbs ?? [])) }}
+@endpush
 <section class="page-hero">
     <svg class="airflow" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-60 300 C 260 220, 520 380, 860 290 S 1300 160, 1520 230"/>

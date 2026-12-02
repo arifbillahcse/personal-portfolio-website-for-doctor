@@ -4,6 +4,7 @@ namespace App\View\Composers;
 
 use App\Models\Chamber;
 use App\Models\DoctorProfile;
+use App\Models\Qualification;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
 use App\Support\ChamberHours;
@@ -46,6 +47,7 @@ class SiteComposer
             'chamberHours' => $chamber ? ChamberHours::summary($chamber, $locale) : [],
             'phones' => array_values(array_filter([$general->primary_phone, $general->secondary_phone])),
             'defaultLocale' => Locales::default(),
+            'siteQualifications' => Qualification::published()->ordered()->get(),
         ];
     }
 }

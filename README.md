@@ -10,9 +10,9 @@ panel.
 | 2. Laravel foundation: data model, admin panel, roles, languages, settings, media | Done |
 | 3. Public pages built from the prototype design, working serial request form | Done |
 | 4. Staff email, patient confirmation SMS, Cloudflare Turnstile | Done |
-| 5. Photo gallery with lightbox, bulk upload, review summary, Google review QR poster | **Done** |
-| 6. SEO: structured data, sitemap, page copy | Next |
-| 7. QA, performance, security hardening | |
+| 5. Photo gallery with lightbox, bulk upload, review summary, Google review QR poster | Done |
+| 6. SEO: structured data, sitemap, robots.txt, bilingual condition pages | **Done** |
+| 7. QA, performance, security hardening | Next |
 | 8. Deployment | |
 
 ## Stack
@@ -100,6 +100,33 @@ password from the profile menu.
   not create duplicates for the same phone and day.
 - Until a real portrait is uploaded in Admin → Profile & photo, the flyer
   crop in `public/assets/img/doctor-placeholder.webp` is shown.
+
+## SEO
+
+- **Structured data (JSON-LD, `App\Support\Seo\JsonLd`):**
+  - On every page: `Physician` (credentials, address, hours, phone, links) and `WebSite`.
+  - Page-specific: `BreadcrumbList`, `MedicalWebPage` (conditions), `Article`,
+    `FAQPage` and `VideoObject` (YouTube).
+  - No self-published review stars: Google ignores them for businesses.
+- **`/sitemap.xml`:** every page in both languages, with `hreflang` alternates
+  and `x-default`. It leaves out unpublished, draft or empty pages, is cached
+  for an hour, and refreshes when content changes.
+- **`/robots.txt`:** blocks everything until "Allow Google to index" is switched
+  on (Admin → Settings → SEO). After that it blocks only `/admin` and lists the sitemap.
+- **Indexing rules:** canonical tags appear only once indexing is on. Empty
+  listing pages (no videos, photos, reviews or articles yet) are `noindex, follow`.
+- **Condition pages:** draft English and Bangla content (overview, diagnosis,
+  treatment, warning signs, symptoms, SEO title and description) for all 10
+  conditions lives in `database/content/services.php`.
+  - Load it with `php artisan site:fill-service-content`; it only fills empty
+    fields and never overwrites admin edits.
+  - **The doctor must review each page.** Then set "Content checked by the
+    doctor on" in Admin → Services. Only after that does the site show
+    "Medically reviewed" and `lastReviewed` in the structured data.
+- **Wording:** titles target searches like "Asthma Specialist in Dhaka" and
+  "ঢাকায় অ্যাজমা বিশেষজ্ঞ". They avoid a "best …" self-claim in visible text;
+  add one in Settings → SEO only if the doctor confirms it is acceptable under
+  BMDC rules.
 
 ## Media
 

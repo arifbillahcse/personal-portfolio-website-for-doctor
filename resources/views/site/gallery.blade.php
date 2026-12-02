@@ -3,6 +3,10 @@
 @section('title', __('site.gallery.title'))
 @section('description', __('site.gallery.lead'))
 
+@if ($items->isEmpty())
+    @section('noindex', '1')
+@endif
+
 @section('content')
     @include('site.partials.page-hero', [
         'title' => __('site.gallery.title'),

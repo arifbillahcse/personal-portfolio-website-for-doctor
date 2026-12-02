@@ -1,0 +1,1994 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prof. Dr. A.K.M. Mostafa Hossain | Chest, Asthma &amp; Medicine Specialist in Dhaka</title>
+  <meta name="description" content="Prof. Dr. A.K.M. Mostafa Hossain — chest, asthma and medicine specialist in Dhaka. Former Director, NIDCH. Chamber: Medinova Malibagh, Sat–Thu 4 PM–9 PM. Call 01790 11 88 55.">
+  <!-- Phase 1 prototype: keep it out of search results until the real site launches. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#083D73">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Prof. Dr. A.K.M. Mostafa Hossain — Chest, Asthma &amp; Medicine Specialist">
+  <meta property="og:description" content="Former Director, NIDCH. Chamber at Medinova Malibagh, Dhaka. Sat–Thu, 4 PM–9 PM.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+    <style>
+/* ==========================================================================
+   Prof. Dr. A.K.M. Mostafa Hossain — Phase 1 homepage prototype
+   Design tokens mirror the client palette. These become Tailwind theme
+   tokens in the Laravel build.
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --navy: #083D73;          /* primary (client decision) */
+  --navy-deep: #062C54;     /* footer */
+  --blue: #0B5CAB;          /* secondary buttons, links */
+  --green: #127F3A;         /* CTA — darkened from #138A3F to pass WCAG AA (5.09:1) */
+  --green-hover: #0E6B30;
+  --green-accent: #1A9B4B;  /* icons, large headings only */
+
+  /* Backgrounds */
+  --white: #FFFFFF;
+  --sky: #EAF5FB;
+  --mint: #E7F6EC;
+  --soft: #F6F9FC;
+
+  /* Text, borders, status */
+  --ink: #14263A;
+  --muted: #5B6B7C;
+  --border: #D6E2EC;
+  --red: #D64545;
+
+  --font-display: "Fraunces", "Hind Siliguri", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius: 14px;
+  --radius-lg: 22px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --shadow-sm: 0 1px 2px rgba(8, 61, 115, .06), 0 2px 8px rgba(8, 61, 115, .05);
+  --shadow-md: 0 18px 40px -18px rgba(8, 61, 115, .28);
+  --shadow-lg: 0 40px 80px -36px rgba(8, 61, 115, .45);
+  --header-h: 72px;
+}
+
+html[lang="bn"] {
+  --font-display: "Hind Siliguri", "Fraunces", Georgia, serif;
+  --font-body: "Hind Siliguri", "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+html[lang="bn"] body { line-height: 1.75; }
+img { max-width: 100%; display: block; }
+a { color: var(--blue); }
+h1, h2, h3 { margin: 0; color: var(--navy); }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+svg { display: block; }
+:focus-visible { outline: 3px solid rgba(11, 92, 171, .45); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; }
+.skip-link:focus { top: 12px; }
+
+.scroll-progress {
+  position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 80;
+  background: linear-gradient(90deg, var(--green-accent), var(--blue));
+  transform-origin: 0 50%; transform: scaleX(var(--progress, 0));
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --bg: var(--navy); --fg: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 22px;
+  border: 1px solid transparent; border-radius: 12px;
+  background: var(--bg); color: var(--fg);
+  font-weight: 600; font-size: 15.5px; line-height: 1; letter-spacing: .005em;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .25s var(--ease), box-shadow .25s var(--ease), transform .35s var(--ease), color .25s, border-color .25s;
+  will-change: transform;
+}
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.btn:hover svg:last-child { transform: translateX(3px); }
+.btn-sm { height: 42px; padding: 0 18px; font-size: 14.5px; }
+.btn-lg { height: 54px; padding: 0 26px; font-size: 16px; }
+.btn-green { --bg: var(--green); box-shadow: 0 10px 24px -12px rgba(18, 127, 58, .7); }
+.btn-green:hover { --bg: var(--green-hover); }
+.btn-blue { --bg: var(--blue); box-shadow: 0 10px 24px -12px rgba(11, 92, 171, .7); }
+.btn-blue:hover { --bg: var(--navy); }
+.btn-ghost { --bg: var(--white); --fg: var(--navy); border-color: var(--border); }
+.btn-ghost:hover { border-color: var(--navy); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Eyebrows & headings ---------- */
+.breath-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--green-accent); flex: none;
+  box-shadow: 0 0 0 0 rgba(26, 155, 75, .45);
+  animation: breathDot 4.5s ease-in-out infinite;
+}
+@keyframes breathDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26, 155, 75, .4); transform: scale(1); }
+  45% { box-shadow: 0 0 0 7px rgba(26, 155, 75, 0); transform: scale(1.15); }
+}
+.eyebrow-pill, .eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13.5px; font-weight: 600; letter-spacing: .02em; color: var(--green);
+}
+.eyebrow-pill { padding: 7px 14px 7px 12px; border-radius: 999px; background: var(--mint); }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12.5px; margin-bottom: 14px; }
+html[lang="bn"] .eyebrow { text-transform: none; letter-spacing: 0; font-size: 14.5px; }
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-weight: 500; font-size: clamp(30px, 4.2vw, 50px);
+  line-height: 1.08; letter-spacing: -.018em;
+  font-variation-settings: "opsz" 96;
+  text-wrap: balance;
+}
+html[lang="bn"] .section-head h2 { font-weight: 600; letter-spacing: 0; line-height: 1.25; }
+.section-head .lead, .lead { margin-top: 16px; font-size: 17.5px; color: var(--muted); max-width: 46ch; text-wrap: pretty; }
+.section-head.center { text-align: center; margin-inline: auto; }
+.section-head.center .eyebrow { justify-content: center; }
+.section-head.on-dark h2 { color: #fff; }
+.section-head.on-dark .lead { color: rgba(255, 255, 255, .76); }
+.section-head.on-dark .eyebrow { color: #9BE0B5; }
+.split-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 44px; }
+.split-head .lead { margin-top: 0; }
+
+/* ---------- Top bar ---------- */
+.topbar { background: var(--navy); color: rgba(255, 255, 255, .88); font-size: 13.5px; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 42px; }
+.topbar-place { display: flex; align-items: center; gap: 8px; }
+.topbar-place svg { width: 16px; height: 16px; fill: none; stroke: #9BE0B5; stroke-width: 1.8; }
+.topbar-right { display: flex; align-items: center; gap: 18px; }
+.topbar-phone { color: #fff; text-decoration: none; }
+.topbar-phone strong { font-weight: 700; letter-spacing: .02em; }
+.lang-toggle {
+  border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: #fff;
+  border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: "Hind Siliguri", "Inter", sans-serif;
+  transition: background .2s, border-color .2s;
+}
+.lang-toggle:hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .6); }
+
+.status { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #9FB3C8; flex: none; }
+.status.is-open .status-dot { background: #3DDC84; animation: breathDot 2.4s ease-in-out infinite; }
+.status-light { padding: 6px 12px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+.status-light.is-open { background: var(--mint); border-color: rgba(18, 127, 58, .2); color: var(--green); }
+.status-light.is-open .status-dot { background: var(--green-accent); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s, box-shadow .3s;
+}
+.site-header.is-scrolled { border-color: var(--border); box-shadow: 0 8px 30px -20px rgba(8, 61, 115, .35); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-h); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; background: var(--navy);
+  box-shadow: inset 0 -8px 16px rgba(0, 0, 0, .18);
+}
+.brand-mark svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--navy); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand.on-dark .brand-mark { background: rgba(255, 255, 255, .1); }
+.brand.on-dark .brand-name { color: #fff; }
+.brand.on-dark .brand-sub { color: rgba(255, 255, 255, .65); }
+
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { position: relative; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; padding: 6px 0; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+  background: var(--green-accent); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease);
+}
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer; position: relative; }
+.menu-toggle span:not(.sr-only) { position: absolute; left: 12px; right: 12px; height: 2px; background: var(--navy); border-radius: 2px; transition: transform .3s var(--ease); }
+.menu-toggle span:nth-child(1) { top: 16px; }
+.menu-toggle span:nth-child(2) { top: 25px; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(-4.5px) rotate(-45deg); }
+.mobile-menu { border-top: 1px solid var(--border); background: #fff; }
+.mobile-menu nav { display: flex; flex-direction: column; padding-block: 12px 20px; }
+.mobile-menu a:not(.btn) { padding: 12px 0; color: var(--navy); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--soft); }
+.mobile-menu .btn { margin-top: 16px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(40px, 6vw, 72px) 0 clamp(64px, 8vw, 104px);
+  background:
+    radial-gradient(900px 520px at 88% 8%, var(--sky) 0%, rgba(234, 245, 251, 0) 65%),
+    radial-gradient(700px 480px at -5% 105%, var(--mint) 0%, rgba(231, 246, 236, 0) 60%),
+    var(--white);
+}
+.hero::before { /* faint dot grid */
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image: radial-gradient(rgba(8, 61, 115, .13) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 70% 40%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 70% at 70% 40%, #000 0%, transparent 75%);
+}
+.airflow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.airflow path { fill: none; stroke: rgba(11, 92, 171, .12); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.airflow .streak { stroke: rgba(26, 155, 75, .55); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 70 930; animation: airflow 9s linear infinite; }
+.airflow .streak.s2 { stroke: rgba(11, 92, 171, .4); animation-duration: 12s; animation-delay: -4s; }
+.airflow.light path { stroke: rgba(255, 255, 255, .1); }
+.airflow.light .streak { stroke: rgba(155, 224, 181, .55); }
+@keyframes airflow { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  /* Empty rows above/below centre the text block against the portrait. */
+  grid-template-areas: ". visual" "intro visual" "actions visual" ". visual";
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.hero-intro { grid-area: intro; }
+.hero-actions { grid-area: actions; }
+.hero-visual { grid-area: visual; }
+
+.hero-title { margin: 22px 0 22px; font-family: var(--font-display); color: var(--navy); }
+.hero-title .pre {
+  display: block; margin-bottom: 10px;
+  font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--blue);
+}
+.hero-title .name {
+  display: block;
+  font-size: clamp(42px, 6.2vw, 80px); font-weight: 500; line-height: 1.02; letter-spacing: -.025em;
+  font-variation-settings: "opsz" 144;
+}
+.hero-title em { font-style: normal; position: relative; display: inline-block; color: var(--navy); }
+.hero-title .underline {
+  position: absolute; left: -2%; right: -2%; bottom: -.06em; width: 104%; height: .2em; overflow: visible;
+}
+.hero-title .underline path { fill: none; stroke: var(--green-accent); stroke-width: 3.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+html[lang="bn"] .hero-title .pre { letter-spacing: 0; font-size: 18px; }
+html[lang="bn"] .hero-title .name { font-weight: 700; letter-spacing: 0; line-height: 1.2; font-size: clamp(38px, 5.6vw, 68px); }
+
+.hero-roles { display: grid; gap: 12px; max-width: 54ch; }
+.hero-roles li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+.hero-roles strong { color: var(--ink); font-weight: 600; }
+.hero-roles svg { width: 22px; height: 22px; flex: none; margin-top: 1px; fill: none; stroke: var(--green-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 30px; }
+.chips li {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 13px 8px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, .85); border: 1px solid var(--border);
+  font-size: 13.5px; font-weight: 600; color: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+.chips li::before {
+  content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%;
+  background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23127F3A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px; color: var(--muted); font-size: 14.5px; }
+.hero-meta li { display: flex; align-items: center; gap: 8px; }
+.hero-meta svg { width: 18px; height: 18px; fill: none; stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Visual */
+.hero-visual { position: relative; width: min(100%, 470px); aspect-ratio: 47 / 58; justify-self: center; align-self: center; }
+.rings { position: absolute; left: 50%; top: 44%; width: 120%; aspect-ratio: 1; translate: -50% -50%; z-index: 0; }
+.rings span {
+  position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(11, 92, 171, .22);
+  animation: ring 10s ease-out infinite; opacity: 0;
+}
+.rings span:nth-child(2) { animation-delay: -3.33s; }
+.rings span:nth-child(3) { animation-delay: -6.66s; }
+@keyframes ring {
+  0% { transform: scale(.55); opacity: 0; }
+  20% { opacity: .9; }
+  100% { transform: scale(1.05); opacity: 0; }
+}
+.arch, .arch-outline { position: absolute; inset: 4% 9% 0 9%; border-radius: 999px 999px 28px 28px; }
+.arch-outline { border: 1.5px solid rgba(11, 92, 171, .35); transform: translate(16px, -14px); z-index: 0; }
+.arch {
+  margin: 0; overflow: hidden; z-index: 1;
+  background: linear-gradient(180deg, #D7ECF8 0%, var(--sky) 100%);
+  box-shadow: var(--shadow-lg);
+}
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 8%; }
+.arch::after { /* soft vignette to lift the portrait off the background */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 61, 115, 0) 62%, rgba(8, 61, 115, .22) 100%);
+}
+
+.float-badge {
+  position: absolute; z-index: 3;
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 10px 14px; border-radius: 14px;
+  background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 226, 236, .9); box-shadow: var(--shadow-md);
+  animation: floaty 7s ease-in-out infinite;
+}
+.float-badge strong { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 19px; color: var(--navy); line-height: 1.1; }
+.float-badge span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.fb-1 { top: 13%; right: -2%; }
+.fb-2 { top: 30%; left: -9%; animation-delay: -3.5s; }
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+.lung-card {
+  position: absolute; z-index: 3; left: -12%; bottom: 4%;
+  width: 310px; padding: 12px 16px 12px 12px; border-radius: 18px;
+  background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(214, 226, 236, .9); box-shadow: var(--shadow-md);
+  display: flex; align-items: center; gap: 12px;
+}
+.lung-card .lungs { width: 92px; flex: none; height: auto; overflow: visible; padding: 4px; border-radius: 12px; background: var(--sky); }
+.lung-card strong { display: block; font-family: var(--font-display); font-size: 18px; color: var(--navy); font-weight: 600; line-height: 1.2; }
+.lung-card span { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+
+/* Lung drawing (generated in JS) */
+.lungs .lobe { fill: rgba(234, 245, 251, .7); stroke: var(--navy); stroke-width: 1.6; stroke-linejoin: round; }
+.lungs .airway { fill: none; stroke: var(--blue); stroke-linecap: round; }
+.lungs .trachea { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; }
+.lungs .tip { fill: var(--green-accent); }
+.lungs .breathe { transform-box: view-box; transform-origin: 50% 30%; }
+.js .lungs .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease) var(--dl, 0s); }
+.js .lungs .lobe.draw { fill-opacity: 0; transition: stroke-dashoffset 1.6s var(--ease) var(--dl, 0s), fill-opacity 1s ease calc(var(--dl, 0s) + 1.2s); }
+.js .lungs .tip { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .6s ease var(--dl, 0s); }
+.lungs.is-drawn .draw { stroke-dashoffset: 0; }
+.lungs.is-drawn .lobe.draw { fill-opacity: 1; }
+.lungs.is-drawn .tip { opacity: .85; }
+.lungs.is-drawn .breathe { animation: breathe 8s ease-in-out 2.6s infinite; }
+@keyframes breathe { /* ~3.2s in, ~4.8s out */
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.055); }
+}
+
+/* ---------- Qualifications (dark) ---------- */
+.creds {
+  position: relative; overflow: hidden; color: #fff;
+  padding: clamp(72px, 9vw, 120px) 0;
+  background:
+    radial-gradient(800px 500px at 100% 0%, rgba(11, 92, 171, .55), rgba(11, 92, 171, 0) 70%),
+    radial-gradient(600px 400px at 0% 100%, rgba(26, 155, 75, .18), rgba(26, 155, 75, 0) 70%),
+    var(--navy);
+}
+.creds-top { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px 64px; align-items: end; margin-bottom: 56px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: rgba(255, 255, 255, .14); border-radius: var(--radius-lg); overflow: hidden; }
+.stats > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 22px 24px; background: var(--navy); }
+.stats dt { font-size: 14px; color: rgba(255, 255, 255, .72); }
+.stats dd { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(40px, 4.6vw, 56px); font-weight: 500; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+html[lang="bn"] .stats dd { font-family: "Hind Siliguri", sans-serif; font-weight: 600; }
+
+.creds-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; counter-reset: cred; }
+.creds-grid li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 28px 0 30px; }
+.creds-grid li::before { /* top rule draws in */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255, 255, 255, .2);
+}
+.creds-grid li::after {
+  content: ""; position: absolute; left: 0; top: -1px; height: 3px; width: 56px; border-radius: 3px;
+  background: var(--green-accent); transform-origin: left; transform: scaleX(var(--line, 1));
+  transition: transform 1s var(--ease) calc(var(--i, 0) * 90ms + .3s);
+}
+.creds-grid .abbr { font-family: "Fraunces", Georgia, serif; font-size: 30px; font-weight: 500; letter-spacing: -.01em; color: #fff; line-height: 1.15; }
+.creds-grid .abbr small { font-size: 18px; color: rgba(255, 255, 255, .7); font-weight: 400; }
+.creds-grid .full { font-size: 15.5px; color: rgba(255, 255, 255, .88); line-height: 1.45; }
+.creds-grid .from { font-size: 13px; color: #9BE0B5; letter-spacing: .01em; }
+
+.positions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.positions article {
+  position: relative; padding: 26px 28px; border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);
+  transition: background .3s, border-color .3s, transform .4s var(--ease);
+}
+.positions article:hover { background: rgba(255, 255, 255, .09); border-color: rgba(155, 224, 181, .4); transform: translateY(-3px); }
+.pos-label { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9BE0B5; margin-bottom: 8px; }
+html[lang="bn"] .pos-label { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.positions h3 { color: #fff; font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.3; }
+
+/* ---------- Services ---------- */
+.services { position: relative; overflow: hidden; padding: clamp(72px, 9vw, 120px) 0; background: var(--white); }
+.big-tree { position: absolute; right: -140px; top: 20px; width: 640px; max-width: none; opacity: .9; pointer-events: none; }
+.big-tree .lobe { fill: none; stroke: #D6E2EC; stroke-width: .8; }
+.big-tree .airway { stroke: #CFE0EE; }
+.big-tree .trachea { stroke: #CFE0EE; stroke-width: 1.4; }
+.big-tree .tip { fill: #CDEBD8; }
+
+.services-grid { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.svc-card {
+  --mx: 50%; --my: 0%;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 236px; padding: 22px 20px 20px;
+  background: rgba(255, 255, 255, .92); border: 1px solid var(--border); border-radius: 18px;
+  text-decoration: none; color: inherit;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s;
+}
+.svc-card::before { /* cursor spotlight */
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(26, 155, 75, .12), transparent 60%);
+}
+.svc-card:hover { transform: translateY(-5px); border-color: rgba(18, 127, 58, .35); box-shadow: var(--shadow-md); }
+.svc-card:hover::before { opacity: 1; }
+.svc-num { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 600; color: #9AAABB; font-variant-numeric: tabular-nums; }
+.svc-icon { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: var(--mint); color: var(--green); margin-bottom: 6px; transition: background .3s, color .3s; }
+.svc-icon svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc-card:hover .svc-icon { background: var(--green); color: #fff; }
+.svc-card:hover .svc-icon :is(path, circle) { animation: iconDraw 1s var(--ease) both; }
+@keyframes iconDraw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.svc-card h3 { font-size: 17px; font-weight: 650; line-height: 1.3; color: var(--navy); text-wrap: balance; }
+.svc-card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.svc-card .more { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--blue); }
+.svc-card .more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.svc-card:hover .more svg { transform: translateX(4px); }
+
+/* ---------- About + timeline ---------- */
+.about { padding: clamp(72px, 9vw, 120px) 0; background: linear-gradient(180deg, var(--sky), #F3FAFD); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px 80px; align-items: start; }
+.about-copy { position: sticky; top: calc(var(--header-h) + 40px); }
+.about-copy > p { margin-top: 18px; font-size: 17px; color: #33475B; max-width: 52ch; }
+.about-copy .cta-row { margin-top: 30px; }
+
+.timeline { position: relative; display: grid; gap: 8px; padding-left: 44px; }
+.timeline::before, .timeline-fill { content: ""; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; }
+.timeline::before { background: var(--border); }
+.timeline-fill { background: linear-gradient(180deg, var(--green-accent), var(--blue)); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.timeline li { position: relative; padding: 18px 22px 20px; border-radius: 18px; background: rgba(255, 255, 255, .7); border: 1px solid rgba(214, 226, 236, .8); }
+.t-dot {
+  position: absolute; left: -44px; top: 20px; width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--border); transition: border-color .4s, background .4s, box-shadow .4s;
+}
+.t-dot::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--border); transition: background .4s; }
+.timeline li.is-active .t-dot { border-color: var(--green-accent); box-shadow: 0 0 0 6px rgba(26, 155, 75, .12); }
+.timeline li.is-active .t-dot::after { background: var(--green-accent); }
+.t-label { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+html[lang="bn"] .t-label { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.timeline h3 { margin: 4px 0 6px; font-family: var(--font-display); font-weight: 500; font-size: 21px; line-height: 1.3; }
+.timeline li > p:last-child { font-size: 15px; color: var(--muted); }
+
+/* ---------- Chamber ---------- */
+.chamber { padding: clamp(72px, 9vw, 120px) 0; background: var(--white); }
+.chamber .section-head { margin-bottom: 44px; }
+.chamber-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 20px; }
+.chamber-card { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: clamp(24px, 3vw, 36px); border-radius: 26px; border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow-sm); }
+.chamber-card h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; }
+.ch-info { display: grid; gap: 16px; }
+.ch-info li { display: flex; gap: 14px; }
+.ch-info svg { width: 22px; height: 22px; flex: none; margin-top: 2px; fill: none; stroke: var(--green-accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ch-info strong { display: block; color: var(--navy); font-weight: 650; }
+.ch-info span { display: block; color: var(--muted); font-size: 15px; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.week li {
+  display: grid; place-items: center; height: 44px; border-radius: 12px;
+  background: var(--sky); color: var(--navy); font-size: 13.5px; font-weight: 600;
+}
+.week li.off { background: var(--soft); color: #9AAABB; text-decoration: line-through; }
+.week li.is-today { background: var(--navy); color: #fff; box-shadow: 0 8px 18px -10px rgba(8, 61, 115, .8); }
+.week li.off.is-today { background: #F1F4F8; color: var(--muted); box-shadow: inset 0 0 0 2px var(--border); }
+.ch-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.ch-phones a { display: flex; flex-direction: column; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); text-decoration: none; transition: border-color .25s, background .25s; }
+.ch-phones a:hover { border-color: var(--blue); background: var(--sky); }
+.ch-phones span { font-size: 12.5px; color: var(--muted); }
+.ch-phones strong { font-size: 19px; color: var(--navy); letter-spacing: .02em; }
+
+.map-card { position: relative; margin: 0; overflow: hidden; border-radius: 26px; border: 1px solid var(--border); background: var(--sky); min-height: 380px; }
+.map-card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.road { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; }
+.road-main { stroke-width: 26; }
+.road.thin { stroke-width: 9; }
+.route { fill: none; stroke: var(--green-accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: .02 .025; }
+.js .route { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease) .4s; }
+.map-card.is-in .route { stroke-dashoffset: 0; }
+.map-label { font: 600 13px var(--font-body); fill: var(--muted); letter-spacing: .02em; }
+.pin-pulse { fill: rgba(11, 92, 171, .25); transform-box: fill-box; transform-origin: center; animation: pin 2.6s ease-out infinite; }
+.pin-pulse.p2 { animation-delay: 1.3s; }
+@keyframes pin { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+.map-card figcaption {
+  position: absolute; left: 18px; right: 18px; bottom: 18px;
+  padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, .94); box-shadow: var(--shadow-md);
+}
+.map-card figcaption strong { display: block; color: var(--navy); }
+.map-card figcaption span { font-size: 14px; color: var(--muted); }
+
+/* ---------- Videos ---------- */
+.videos { padding: clamp(72px, 9vw, 120px) 0; background: var(--soft); }
+.video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.video-card h3 { margin-top: 16px; font-size: 18px; font-weight: 650; line-height: 1.35; }
+.v-meta { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.thumb {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; cursor: pointer;
+  border: 0; border-radius: 20px;
+  background: radial-gradient(120% 120% at 100% 0%, var(--blue) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+  box-shadow: var(--shadow-md);
+}
+.thumb-art { position: absolute; right: -6%; bottom: -14%; width: 66%; opacity: .55; overflow: visible; }
+.thumb-art .lobe { fill: none; stroke: rgba(255, 255, 255, .5); }
+.thumb-art .airway, .thumb-art .trachea { stroke: rgba(155, 224, 181, .8); }
+.thumb-art .tip { fill: #9BE0B5; }
+.platform { position: absolute; top: 14px; left: 14px; z-index: 2; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25); }
+.platform.yt::before, .platform.fb::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.platform.yt::before { background: #FF4E45; }
+.platform.fb::before { background: #4C8DFF; }
+.play {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
+  width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; box-shadow: 0 0 0 0 rgba(255, 255, 255, .5);
+  transition: transform .4s var(--ease); animation: playPulse 2.8s ease-out infinite;
+}
+.play svg { width: 26px; height: 26px; fill: var(--navy); margin-left: 3px; }
+.thumb:hover .play { transform: scale(1.1); }
+@keyframes playPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .45); } 100% { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); } }
+.thumb .video-note { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 20px; text-align: center; color: #fff; font-size: 14.5px; background: rgba(6, 44, 84, .88); }
+
+/* ---------- Reviews ---------- */
+.reviews { padding: clamp(72px, 9vw, 120px) 0; background: var(--white); overflow: hidden; }
+.reviews .btn svg { fill: var(--green-accent); stroke: none; }
+.marquee {
+  position: relative; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { display: flex; gap: 18px; width: max-content; padding: 8px 0 12px; animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 9px)); } }
+.review { width: 340px; flex: none; margin: 0; padding: 24px; border-radius: 20px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 14px; }
+.stars { color: var(--green-accent); letter-spacing: 3px; font-size: 16px; }
+.review blockquote { margin: 0; font-size: 15.5px; color: #33475B; line-height: 1.6; font-style: italic; }
+html[lang="bn"] .review blockquote { font-style: normal; }
+.review figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--navy); font-weight: 700; }
+.review strong { display: block; font-size: 14.5px; color: var(--navy); }
+.review small { font-size: 12.5px; color: var(--muted); }
+
+/* ---------- Appointment ---------- */
+.appointment {
+  position: relative; overflow: hidden; isolation: isolate; color: #fff;
+  padding: clamp(72px, 9vw, 120px) 0;
+  background:
+    radial-gradient(700px 500px at 0% 0%, rgba(11, 92, 171, .6), rgba(11, 92, 171, 0) 70%),
+    radial-gradient(700px 500px at 100% 100%, rgba(26, 155, 75, .22), rgba(26, 155, 75, 0) 70%),
+    var(--navy);
+}
+.appt-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px 72px; align-items: center; }
+.appt-phones { display: flex; flex-direction: column; gap: 4px; margin-top: 34px; }
+.appt-phones span { font-size: 14px; color: rgba(255, 255, 255, .7); margin-bottom: 4px; }
+.appt-phones a { font-family: "Fraunces", Georgia, serif; font-size: clamp(28px, 3.2vw, 38px); font-weight: 500; color: #fff; text-decoration: none; letter-spacing: .01em; line-height: 1.25; width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease); }
+.appt-phones a:hover { background-size: 100% 1px; }
+html[lang="bn"] .appt-phones a { font-family: "Hind Siliguri", sans-serif; font-weight: 600; }
+.emergency { display: flex; gap: 12px; align-items: flex-start; margin-top: 34px; padding: 16px 18px; border-radius: 16px; background: rgba(214, 69, 69, .16); border: 1px solid rgba(214, 69, 69, .55); font-size: 14.5px; color: rgba(255, 255, 255, .92); max-width: 52ch; }
+.emergency svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #FF8A8A; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.form-card { position: relative; padding: clamp(22px, 3vw, 36px); border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .5); }
+.appt-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label, .field legend { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--soft); color: var(--ink);
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(11, 92, 171, .14); }
+.field.has-error input { border-color: var(--red); background: #FFF6F6; }
+.err { min-height: 0; font-size: 12.5px; color: var(--red); }
+.err:empty { display: none; }
+.segmented { border: 0; padding: 0; margin: 0; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.segmented legend { width: 100%; margin-bottom: 6px; padding: 0; }
+.segmented label { position: relative; cursor: pointer; }
+.segmented input { position: absolute; opacity: 0; inset: 0; min-height: 0; }
+.segmented span { display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); font-size: 14.5px; font-weight: 600; color: var(--muted); transition: all .2s; }
+.segmented input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.segmented input:focus-visible + span { box-shadow: 0 0 0 4px rgba(11, 92, 171, .2); }
+.form-foot { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 4px; }
+.form-foot small { font-size: 13px; color: var(--muted); }
+
+.form-success { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 32px 8px; }
+.form-success[hidden] { display: none; }
+.form-success svg { width: 72px; height: 72px; fill: none; stroke: var(--green-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.form-success circle { stroke-dasharray: 160; stroke-dashoffset: 160; animation: dash .9s var(--ease) forwards; }
+.form-success path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: dash .6s var(--ease) .6s forwards; }
+@keyframes dash { to { stroke-dashoffset: 0; } }
+.form-success h3 { font-family: var(--font-display); font-size: 26px; font-weight: 500; }
+.form-success p { color: var(--muted); max-width: 42ch; }
+
+/* ---------- FAQ ---------- */
+.faq { padding: clamp(72px, 9vw, 120px) 0; background: var(--white); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px 80px; align-items: start; }
+.faq-list { display: grid; gap: 12px; }
+.faq details { border: 1px solid var(--border); border-radius: 18px; background: #fff; transition: border-color .3s, box-shadow .3s, background .3s; }
+.faq details[open] { border-color: rgba(18, 127, 58, .3); background: linear-gradient(180deg, #fff, #FAFDFB); box-shadow: var(--shadow-sm); }
+.faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; cursor: pointer; font-weight: 650; font-size: 17px; color: var(--navy); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--sky)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7v10M7 12h10' stroke='%23083D73' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;
+  transition: transform .4s var(--ease), background-color .3s;
+}
+.faq details[open] summary::after { transform: rotate(45deg); background-color: var(--mint); }
+.faq details p { padding: 0 22px 22px; color: var(--muted); font-size: 15.5px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--navy-deep); color: rgba(255, 255, 255, .72); padding-top: 72px; font-size: 15px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1fr; gap: 36px; padding-bottom: 48px; }
+.footer-tag { margin-top: 18px; max-width: 34ch; }
+.site-footer h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #fff; margin-bottom: 16px; font-weight: 600; }
+html[lang="bn"] .site-footer h3 { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.site-footer ul { display: grid; gap: 10px; }
+.site-footer a { color: rgba(255, 255, 255, .8); text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-block: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 13px; color: rgba(255, 255, 255, .55); }
+.proto-tag { color: #9BE0B5; }
+
+/* ---------- Mobile action bar ---------- */
+.action-bar { display: none; }
+
+/* ---------- Reveal animations (only when JS is running) ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-stagger] > * { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease) calc(var(--i, 0) * 80ms + var(--d, 0s)), transform .9s var(--ease) calc(var(--i, 0) * 80ms + var(--d, 0s)); }
+.js [data-stagger].is-in > * { opacity: 1; transform: none; }
+.js .creds-grid li::after { --line: 0; }
+.js .creds-grid.is-in li::after { --line: 1; }
+/* JS removes data-reveal / data-stagger once the entrance finishes, so
+   hover transitions on cards are not delayed by the stagger timing. */
+
+/* Hero: word-by-word title + portrait mask reveal */
+.js .hero-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.js .hero-title .wi { display: inline-block; transform: translateY(108%); transition: transform 1.1s var(--ease) calc(var(--i) * 90ms + .25s); }
+.js .hero-title.is-in .wi { transform: none; }
+.js .hero-title .underline path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease) 1.1s; }
+.js .hero-title.is-in .underline path { stroke-dashoffset: 0; }
+.js .hero-visual .arch { clip-path: inset(100% 0 0 0 round 999px 999px 28px 28px); transition: clip-path 1.4s var(--ease) .2s; }
+.js .hero-visual .arch img { transform: scale(1.12); transition: transform 2s var(--ease) .2s; }
+.js .hero-visual.is-in .arch { clip-path: inset(0 0 0 0 round 999px 999px 28px 28px); }
+.js .hero-visual.is-in .arch img { transform: scale(1); }
+.js .hero-visual .arch-outline, .js .hero-visual .float-badge, .js .hero-visual .lung-card { opacity: 0; transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.js .hero-visual .float-badge, .js .hero-visual .lung-card { transform: translateY(16px); }
+.js .hero-visual.is-in .arch-outline { opacity: 1; transition-delay: 1s; }
+.js .hero-visual.is-in .float-badge { opacity: 1; transform: none; }
+.js .hero-visual.is-in .fb-1 { transition-delay: 1.15s; }
+.js .hero-visual.is-in .fb-2 { transition-delay: 1.3s; }
+.js .hero-visual.is-in .lung-card { opacity: 1; transform: none; transition-delay: .9s; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .nav-links { gap: 20px; }
+  .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  :root { --header-h: 64px; }
+  .nav-links { display: none; }
+  .menu-toggle { display: block; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "visual" "actions"; grid-template-rows: auto; }
+  .hero-visual { margin: 36px auto 8px; width: min(86%, 420px); }
+  .creds-top, .about-grid, .chamber-grid, .appt-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .creds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-copy { position: static; }
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .big-tree { width: 520px; right: -220px; top: 0; opacity: .7; }
+}
+@media (max-width: 720px) {
+  body { padding-bottom: 76px; }
+  .topbar-place, .topbar .status { display: none; }
+  .topbar-inner { justify-content: center; }
+  .nav-actions .btn { display: none; }
+  .brand-name { font-size: 15.5px; }
+  .brand-sub { font-size: 12px; }
+  .hero-title .pre { font-size: 13px; }
+  /* Phone: bring the portrait up right under the name; roles follow it. */
+  .hero-grid { grid-template-areas: "eyebrow" "title" "visual" "roles" "actions"; }
+  .hero-intro { display: contents; }
+  .eyebrow-pill { grid-area: eyebrow; justify-self: start; }
+  .hero-title { grid-area: title; margin: 16px 0 0; }
+  .hero-roles { grid-area: roles; margin-top: 8px; }
+  .hero-visual { width: min(88%, 360px); margin: 24px auto 28px; }
+  .fb-1 { right: -4%; }
+  .fb-2 { display: none; } /* would cover the face at phone width; degrees are listed below */
+  .lung-card { left: -4%; bottom: 3%; width: 232px; padding: 10px 12px 10px 10px; gap: 10px; }
+  .lung-card .lungs { width: 64px; }
+  .lung-card strong { font-size: 16px; }
+  .lung-card span { font-size: 12px; }
+  .cta-row .btn-lg { flex: 1 1 auto; }
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .svc-card { min-height: 0; padding: 18px 16px; }
+  .svc-card p { display: none; }
+  .svc-card h3 { font-size: 15.5px; }
+  .svc-num { display: none; }
+  .creds-grid { grid-template-columns: minmax(0, 1fr); }
+  .positions { grid-template-columns: minmax(0, 1fr); }
+  .stats > div { padding: 18px; }
+  .video-grid { grid-template-columns: minmax(0, 1fr); }
+  .appt-form { grid-template-columns: minmax(0, 1fr); }
+  .form-foot .btn { width: 100%; }
+  .map-card { min-height: 320px; }
+  .review { width: 290px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .split-head { margin-bottom: 32px; }
+
+  .action-bar {
+    position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 70;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    padding: 6px; border-radius: 18px;
+    background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); box-shadow: 0 16px 40px -16px rgba(8, 61, 115, .45);
+  }
+  .action-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; border-radius: 13px; text-decoration: none; font-size: 12.5px; font-weight: 650; }
+  .action-bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ab-call { background: var(--blue); color: #fff; }
+  .ab-wa { background: var(--mint); color: var(--green); }
+  .ab-book { background: var(--green); color: #fff; }
+}
+
+/* ---------- Reduced motion: everything visible, nothing moving ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
+  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
+  .rings, .airflow .streak { display: none; }
+}
+
+</style>
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "Prof. Dr. A.K.M. Mostafa Hossain",
+    "medicalSpecialty": "Pulmonary",
+    "description": "Chest, asthma and medicine specialist. Former Director, National Institute of Diseases of Chest & Hospital (NIDCH), Dhaka.",
+    "telephone": ["+8801790118855", "+8801790118866"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Room 610 (Lift 5), Gemcon Business Center, 255 New Circular Road, Malibagh Mor",
+      "addressLocality": "Dhaka",
+      "postalCode": "1217",
+      "addressCountry": "BD"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "16:00",
+      "closes": "21:00"
+    }]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============ Top bar ============ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-place">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        <span data-i18n="top.place">Medinova Malibagh · Room 610, Lift 5</span>
+      </p>
+      <div class="topbar-right">
+        <span class="status" data-status><span class="status-dot"></span><span class="status-text">Chamber hours: Sat–Thu, 4–9 PM</span></span>
+        <a class="topbar-phone" href="tel:+8801790118855"><span data-i18n="top.appt">Appointment:</span> <strong data-i18n="phone1">01790 11 88 55</strong></a>
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">বাংলা</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" data-header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Prof. Dr. A.K.M. Mostafa Hossain — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.5v6.5"/><path d="M12 10c-.8 1.4-2.2 2-3.6 2.4"/><path d="M12 10c.8 1.4 2.2 2 3.6 2.4"/><path d="M9.2 6.6C6.4 6.2 4 9.6 4 14.3c0 2.9 1 5.2 3.3 5.2 1.9 0 2.8-1.4 2.8-3.3V9.6"/><path d="M14.8 6.6c2.8-.4 5.2 3 5.2 7.7 0 2.9-1 5.2-3.3 5.2-1.9 0-2.8-1.4-2.8-3.3V9.6"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">Prof. Dr. A.K.M. Mostafa Hossain</span>
+          <span class="brand-sub" data-i18n="brand.sub">Chest, Asthma &amp; Medicine Specialist</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#chamber" data-i18n="nav.chamber">Chamber</a>
+        <a href="#videos" data-i18n="nav.videos">Videos</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-green btn-sm magnetic" href="#appointment" data-i18n="cta.book">Book appointment</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <span></span><span></span><span class="sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="container" aria-label="Mobile">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#chamber" data-i18n="nav.chamber">Chamber</a>
+        <a href="#videos" data-i18n="nav.videos">Videos</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a class="btn btn-green" href="#appointment" data-i18n="cta.book">Book appointment</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <svg class="airflow" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-60 470 C 260 380, 520 560, 860 450 S 1300 300, 1520 380"/>
+        <path d="M-60 520 C 300 450, 560 620, 900 500 S 1320 380, 1520 440"/>
+        <path d="M-60 140 C 240 220, 560 60, 900 150 S 1280 260, 1520 170"/>
+        <path class="streak" pathLength="1000" d="M-60 470 C 260 380, 520 560, 860 450 S 1300 300, 1520 380"/>
+        <path class="streak s2" pathLength="1000" d="M-60 140 C 240 220, 560 60, 900 150 S 1280 260, 1520 170"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-intro">
+          <p class="eyebrow-pill" data-reveal><span class="breath-dot"></span><span data-i18n="hero.eyebrow">Chest, Asthma &amp; Medicine Specialist</span></p>
+
+          <h1 class="hero-title" data-reveal>
+            <span class="pre" data-i18n="hero.pre">Prof. Dr.</span>
+            <span class="name" data-split data-i18n="hero.name">A.K.M. Mostafa <em>Hossain</em></span>
+          </h1>
+
+          <ul class="hero-roles" data-reveal style="--d:.5s">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/><path d="M12 8.5v3M10.5 10h3"/></svg>
+              <span data-i18n="hero.role1"><strong>Former Director,</strong> National Institute of Diseases of Chest &amp; Hospital (NIDCH), Dhaka</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l8-5 8 5-8 5-8-5z"/><path d="M7 12v4.5c1.5 1.3 3.2 2 5 2s3.5-.7 5-2V12"/></svg>
+              <span data-i18n="hero.role2"><strong>Head of Department,</strong> Respiratory Medicine, Dhaka Medical College &amp; Hospital</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" data-hero-visual>
+          <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="arch-outline" aria-hidden="true"></div>
+          <figure class="arch">
+            <img src="data:image/webp;base64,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" width="484" height="682" alt="Prof. Dr. A.K.M. Mostafa Hossain in a white coat with a stethoscope" fetchpriority="high">
+          </figure>
+
+          <div class="float-badge fb-1" aria-hidden="true"><strong>FRCP</strong><span data-i18n="badge.edin">Edinburgh, UK</span></div>
+          <div class="float-badge fb-2" aria-hidden="true"><strong>FCCP</strong><span data-i18n="badge.usa">United States</span></div>
+
+          <div class="lung-card">
+            <svg class="lungs" viewBox="0 0 200 180" data-lungs aria-hidden="true"></svg>
+            <div>
+              <strong data-i18n="lung.title">Breathe easier</strong>
+              <span data-i18n="lung.text">Specialist care for asthma, COPD &amp; lung disease</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <ul class="chips" data-stagger aria-label="Qualifications">
+            <li data-i18n="deg.mbbs">MBBS</li>
+            <li data-i18n="deg.dtcd">DTCD</li>
+            <li data-i18n="deg.md">MD (Chest)</li>
+            <li data-i18n="deg.frcp">FRCP (Edin)</li>
+            <li data-i18n="deg.fccp">FCCP (USA)</li>
+            <li data-i18n="deg.fwho">FWHO (Bangkok)</li>
+          </ul>
+
+          <div class="cta-row" data-reveal style="--d:.9s">
+            <a class="btn btn-green btn-lg magnetic" href="#appointment">
+              <span data-i18n="cta.book">Book appointment</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-blue btn-lg magnetic" href="tel:+8801790118855">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <span data-i18n="cta.call">Call now</span>
+            </a>
+          </div>
+
+          <ul class="hero-meta" data-reveal style="--d:1.05s">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="hero.days">Sat – Thu · 4 PM – 9 PM</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i18n="hero.place">Medinova, Malibagh, Dhaka</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Qualifications ============ -->
+    <section class="creds" id="qualifications">
+      <div class="container">
+        <div class="creds-top">
+          <div class="section-head on-dark" data-reveal>
+            <p class="eyebrow"><span class="breath-dot"></span><span data-i18n="creds.eyebrow">Qualifications</span></p>
+            <h2 data-i18n="creds.title">Trained at home. Recognised worldwide.</h2>
+            <p class="lead" data-i18n="creds.lead">Medical training in Bangladesh, with international fellowships from Edinburgh, the United States and the World Health Organization (Bangkok).</p>
+          </div>
+
+          <dl class="stats" data-stagger>
+            <div><dt data-i18n="stat.1">Degrees &amp; fellowships</dt><dd data-count="6">6</dd></div>
+            <div><dt data-i18n="stat.2">International fellowships</dt><dd data-count="3">3</dd></div>
+            <div><dt data-i18n="stat.3">Conditions treated</dt><dd data-count="10">10</dd></div>
+            <div><dt data-i18n="stat.4">Chamber days a week</dt><dd data-count="6">6</dd></div>
+          </dl>
+        </div>
+
+        <ol class="creds-grid" data-stagger>
+          <li><span class="abbr">MBBS</span><span class="full" data-i18n="c1.full">Bachelor of Medicine, Bachelor of Surgery</span><span class="from" data-i18n="c1.from">Medical degree</span></li>
+          <li><span class="abbr">DTCD</span><span class="full" data-i18n="c2.full">Diploma in Tuberculosis &amp; Chest Diseases</span><span class="from" data-i18n="c2.from">Postgraduate diploma</span></li>
+          <li><span class="abbr">MD <small>(Chest)</small></span><span class="full" data-i18n="c3.full">Doctor of Medicine in Chest Diseases</span><span class="from" data-i18n="c3.from">Postgraduate degree</span></li>
+          <li><span class="abbr">FRCP <small>(Edin)</small></span><span class="full" data-i18n="c4.full">Fellow of the Royal College of Physicians of Edinburgh</span><span class="from" data-i18n="c4.from">International fellowship · Edinburgh, UK</span></li>
+          <li><span class="abbr">FCCP <small>(USA)</small></span><span class="full" data-i18n="c5.full">Fellow of the American College of Chest Physicians</span><span class="from" data-i18n="c5.from">International fellowship · United States</span></li>
+          <li><span class="abbr">FWHO <small>(Bangkok)</small></span><span class="full" data-i18n="c6.full">World Health Organization Fellowship</span><span class="from" data-i18n="c6.from">International fellowship · Bangkok, Thailand</span></li>
+        </ol>
+
+        <div class="positions" data-stagger>
+          <article>
+            <p class="pos-label" data-i18n="p1.label">Former Director</p>
+            <h3 data-i18n="p1.title">National Institute of Diseases of Chest &amp; Hospital (NIDCH), Dhaka</h3>
+          </article>
+          <article>
+            <p class="pos-label" data-i18n="p2.label">Head of Department, Respiratory Medicine</p>
+            <h3 data-i18n="p2.title">Dhaka Medical College &amp; Hospital, Dhaka</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Services ============ -->
+    <section class="services" id="services">
+      <svg class="big-tree" viewBox="0 0 200 180" data-lungs="big" aria-hidden="true"></svg>
+      <div class="container">
+        <div class="split-head">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="breath-dot"></span><span data-i18n="svc.eyebrow">Services</span></p>
+            <h2 data-i18n="svc.title">Conditions treated &amp; consultation</h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.15s" data-i18n="svc.lead">Focused care for the lungs and airways, together with general internal medicine.</p>
+        </div>
+
+        <div class="services-grid" data-stagger>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">01</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5v6.5"/><path d="M12 10c-.8 1.4-2.2 2-3.6 2.4"/><path d="M12 10c.8 1.4 2.2 2 3.6 2.4"/><path d="M9.2 6.6C6.4 6.2 4 9.6 4 14.3c0 2.9 1 5.2 3.3 5.2 1.9 0 2.8-1.4 2.8-3.3V9.6"/><path d="M14.8 6.6c2.8-.4 5.2 3 5.2 7.7 0 2.9-1 5.2-3.3 5.2-1.9 0-2.8-1.4-2.8-3.3V9.6"/></svg></span>
+            <h3 data-i18n="s1.t">Asthma &amp; breathlessness</h3>
+            <p data-i18n="s1.d">Accurate diagnosis, inhaler plans and long-term asthma control.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">02</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/><circle cx="10.5" cy="11" r=".6"/><circle cx="13.6" cy="13.4" r=".6"/></svg></span>
+            <h3 data-i18n="s2.t">Pneumonia &amp; lung infections</h3>
+            <p data-i18n="s2.d">Assessment and treatment of pneumonia and chest infections.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">03</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M5.5 15.8l7.8-7.8a2.6 2.6 0 0 1 3.7 3.7l-7.8 7.8a2.6 2.6 0 0 1-3.7-3.7z"/><path d="M14.5 4.5l3.5-1M19.5 9l1.5-2.5"/><circle cx="10" cy="14" r=".6"/><circle cx="12.8" cy="11.2" r=".6"/></svg></span>
+            <h3 data-i18n="s3.t">Tuberculosis (TB)</h3>
+            <p data-i18n="s3.d">Diagnosis and full-course treatment of pulmonary TB.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">04</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M4 12h.5"/><path d="M8 9a4.2 4.2 0 0 1 0 6"/><path d="M11.5 6.5a7.8 7.8 0 0 1 0 11"/><path d="M15 4a11.5 11.5 0 0 1 0 16"/><path d="M18.5 7.5a8 8 0 0 1 0 9"/></svg></span>
+            <h3 data-i18n="s4.t">Chronic cough</h3>
+            <p data-i18n="s4.d">Finding the real cause of a cough that will not go away.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">05</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3"/><path d="M3 12.5h15a3 3 0 1 1-3 3"/><path d="M3 16.5h7"/></svg></span>
+            <h3 data-i18n="s5.t">COPD</h3>
+            <p data-i18n="s5.d">Breathing support and long-term care plans for COPD.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">06</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 3v6"/><path d="M12 9l-5 4.5M12 9l5 4.5"/><path d="M7 13.5L5 20M7 13.5l2.5 6M17 13.5l-2.5 6M17 13.5l2 6.5"/></svg></span>
+            <h3 data-i18n="s6.t">Bronchitis &amp; airway inflammation</h3>
+            <p data-i18n="s6.d">Relief and treatment for acute and chronic bronchitis.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">07</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.6"/><circle cx="17.5" cy="12" r="2.6"/><circle cx="12" cy="17.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="12" cy="12" r="1.4"/></svg></span>
+            <h3 data-i18n="s7.t">Allergic respiratory problems</h3>
+            <p data-i18n="s7.d">Identifying and controlling allergy-triggered breathing trouble.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">08</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 7.4 6 10.5a6 6 0 0 1-12 0c0-3.1 3-6.5 6-10.5z"/><path d="M8.6 14.6c1.1.8 2.3.8 3.4 0s2.3-.8 3.4 0"/></svg></span>
+            <h3 data-i18n="s8.t">Fluid around the lungs</h3>
+            <p data-i18n="s8.d">Finding the cause of pleural effusion and treating it.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">09</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <h3 data-i18n="s9.t">Chronic respiratory diseases</h3>
+            <p data-i18n="s9.d">Regular follow-up care for long-term lung conditions.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="svc-card" href="#appointment">
+            <span class="svc-num">10</span>
+            <span class="svc-icon"><svg viewBox="0 0 24 24"><path d="M10 4.5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg></span>
+            <h3 data-i18n="s10.t">Fever &amp; general medicine</h3>
+            <p data-i18n="s10.d">Fever and other internal medicine conditions.</p>
+            <span class="more"><span data-i18n="more">Learn more</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About + career ============ -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="breath-dot"></span><span data-i18n="about.eyebrow">About</span></p>
+            <h2 data-i18n="about.title">A career devoted to chest medicine</h2>
+          </div>
+          <p data-reveal style="--d:.1s" data-i18n="about.p1">Prof. Dr. A.K.M. Mostafa Hossain is a senior specialist in respiratory (chest) medicine. Prof. Hossain has served as Director of the National Institute of Diseases of Chest &amp; Hospital (NIDCH) and as Head of the Department of Respiratory Medicine at Dhaka Medical College &amp; Hospital.</p>
+          <p data-reveal style="--d:.2s" data-i18n="about.p2">Alongside medical training in Bangladesh, Prof. Hossain holds fellowships from the Royal College of Physicians of Edinburgh, the American College of Chest Physicians and the World Health Organization.</p>
+          <div class="cta-row" data-reveal style="--d:.3s">
+            <a class="btn btn-green magnetic" href="#appointment" data-i18n="cta.book">Book appointment</a>
+            <a class="btn btn-ghost" href="#qualifications" data-i18n="about.cta2">View qualifications</a>
+          </div>
+        </div>
+
+        <ol class="timeline" data-timeline>
+          <span class="timeline-fill" aria-hidden="true"></span>
+          <li data-reveal>
+            <span class="t-dot" aria-hidden="true"></span>
+            <p class="t-label" data-i18n="t1.l">Medical education</p>
+            <h3 data-i18n="t1.t">MBBS, DTCD &amp; MD (Chest)</h3>
+            <p data-i18n="t1.d">A medical degree, followed by postgraduate training in chest diseases.</p>
+          </li>
+          <li data-reveal>
+            <span class="t-dot" aria-hidden="true"></span>
+            <p class="t-label" data-i18n="t2.l">International fellowships</p>
+            <h3 data-i18n="t2.t">FRCP (Edinburgh) · FCCP (USA) · FWHO (Bangkok)</h3>
+            <p data-i18n="t2.d">Recognition from leading international bodies in medicine and chest diseases.</p>
+          </li>
+          <li data-reveal>
+            <span class="t-dot" aria-hidden="true"></span>
+            <p class="t-label" data-i18n="t3.l">Dhaka Medical College &amp; Hospital</p>
+            <h3 data-i18n="t3.t">Head of Department, Respiratory Medicine</h3>
+            <p data-i18n="t3.d">Leading the department's respiratory care and teaching.</p>
+          </li>
+          <li data-reveal>
+            <span class="t-dot" aria-hidden="true"></span>
+            <p class="t-label" data-i18n="t4.l">NIDCH, Dhaka</p>
+            <h3 data-i18n="t4.t">Director (former)</h3>
+            <p data-i18n="t4.d">National Institute of Diseases of Chest &amp; Hospital, the country's specialist institute for chest diseases.</p>
+          </li>
+          <li data-reveal>
+            <span class="t-dot" aria-hidden="true"></span>
+            <p class="t-label" data-i18n="t5.l">Today</p>
+            <h3 data-i18n="t5.t">Chamber at Medinova, Malibagh</h3>
+            <p data-i18n="t5.d">Seeing patients Saturday to Thursday, 4 PM to 9 PM.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Chamber ============ -->
+    <section class="chamber" id="chamber">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <p class="eyebrow"><span class="breath-dot"></span><span data-i18n="ch.eyebrow">Chamber</span></p>
+          <h2 data-i18n="ch.title">Visit the chamber</h2>
+        </div>
+
+        <div class="chamber-grid">
+          <article class="chamber-card" data-reveal>
+            <span class="status status-light" data-status><span class="status-dot"></span><span class="status-text">Chamber hours: Sat–Thu, 4–9 PM</span></span>
+            <h3 data-i18n="ch.org">Medinova Medical Services Ltd. — Malibagh Branch</h3>
+
+            <ul class="ch-info">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+                <div><strong data-i18n="ch.room">Room 610 (Lift 5)</strong><span data-i18n="ch.addr">Gemcon Business Center (Lift 2–6), 255 New Circular Road, Malibagh Mor, Dhaka-1217</span></div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                <div><strong data-i18n="ch.days">Saturday – Thursday</strong><span data-i18n="ch.hours">4 PM – 9 PM · Friday closed</span></div>
+              </li>
+            </ul>
+
+            <ol class="week" data-week aria-label="Weekly schedule">
+              <li data-day="6" data-i18n="d.sat">Sat</li>
+              <li data-day="0" data-i18n="d.sun">Sun</li>
+              <li data-day="1" data-i18n="d.mon">Mon</li>
+              <li data-day="2" data-i18n="d.tue">Tue</li>
+              <li data-day="3" data-i18n="d.wed">Wed</li>
+              <li data-day="4" data-i18n="d.thu">Thu</li>
+              <li data-day="5" class="off" data-i18n="d.fri">Fri</li>
+            </ol>
+
+            <div class="ch-phones">
+              <a href="tel:+8801790118855"><span data-i18n="ch.serial">Serial</span><strong data-i18n="phone1">01790 11 88 55</strong></a>
+              <a href="tel:+8801790118866"><span data-i18n="ch.serial">Serial</span><strong data-i18n="phone2">01790 11 88 66</strong></a>
+            </div>
+
+            <div class="cta-row">
+              <a class="btn btn-green magnetic" href="tel:+8801790118855" data-i18n="ch.call">Call for a serial</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Gemcon+Business+Center+Malibagh+Dhaka" target="_blank" rel="noopener" data-i18n="ch.dir">Get directions</a>
+            </div>
+          </article>
+
+          <figure class="map-card" data-reveal style="--d:.15s" aria-label="Location illustration: Malibagh Mor, Dhaka">
+            <svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <pattern id="blocks" width="44" height="44" patternUnits="userSpaceOnUse">
+                  <rect x="4" y="4" width="36" height="36" rx="6" fill="#DCEBF6"/>
+                </pattern>
+              </defs>
+              <rect width="520" height="440" fill="#EAF5FB"/>
+              <rect width="520" height="440" fill="url(#blocks)" opacity=".75"/>
+              <path class="road road-main" d="M-20 250 C 120 236, 260 262, 540 226"/>
+              <path class="road" d="M268 -20 C 262 120, 276 300, 262 460"/>
+              <path class="road thin" d="M-20 96 C 140 110, 330 80, 540 108"/>
+              <path class="road thin" d="M120 -20 L 150 460"/>
+              <path class="road thin" d="M420 -20 C 400 160, 432 300, 410 460"/>
+              <path class="route" pathLength="1" d="M60 420 C 110 340, 150 300, 200 262 S 250 244, 290 214"/>
+              <text x="24" y="232" class="map-label" data-i18n="map.road">New Circular Road</text>
+              <text x="282" y="286" class="map-label" data-i18n="map.mor">Malibagh Mor</text>
+              <g class="pin" transform="translate(290 214)">
+                <circle class="pin-pulse" r="18"/>
+                <circle class="pin-pulse p2" r="18"/>
+                <path d="M0 0c-14-14-20-22-20-32a20 20 0 0 1 40 0c0 10-6 18-20 32z" fill="#083D73"/>
+                <circle cy="-32" r="7" fill="#fff"/>
+              </g>
+            </svg>
+            <figcaption>
+              <strong data-i18n="map.cap">Gemcon Business Center</strong>
+              <span data-i18n="map.sub">Room 610 · Lift 5 · Malibagh Mor</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Videos ============ -->
+    <section class="videos" id="videos">
+      <div class="container">
+        <div class="split-head">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="breath-dot"></span><span data-i18n="v.eyebrow">Videos</span></p>
+            <h2 data-i18n="v.title">Health talks &amp; interviews</h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.15s" data-i18n="v.lead">Selected talks from YouTube and Facebook. Each video loads only when you press play, so the page stays fast on mobile data.</p>
+        </div>
+
+        <div class="video-grid" data-stagger>
+          <article class="video-card">
+            <button class="thumb" type="button" data-video aria-label="Play video">
+              <span class="platform yt">YouTube</span>
+              <svg class="thumb-art" viewBox="0 0 200 180" data-lungs="mini" aria-hidden="true"></svg>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <h3 data-i18n="v1.t">Asthma: causes, symptoms &amp; control</h3>
+            <p class="v-meta" data-i18n="v.meta">Sample title · real video link is added in the admin panel</p>
+          </article>
+          <article class="video-card">
+            <button class="thumb" type="button" data-video aria-label="Play video">
+              <span class="platform fb">Facebook</span>
+              <svg class="thumb-art" viewBox="0 0 200 180" data-lungs="mini" aria-hidden="true"></svg>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <h3 data-i18n="v2.t">COPD and smoking: what you should know</h3>
+            <p class="v-meta" data-i18n="v.meta">Sample title · real video link is added in the admin panel</p>
+          </article>
+          <article class="video-card">
+            <button class="thumb" type="button" data-video aria-label="Play video">
+              <span class="platform yt">YouTube</span>
+              <svg class="thumb-art" viewBox="0 0 200 180" data-lungs="mini" aria-hidden="true"></svg>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <h3 data-i18n="v3.t">Chronic cough: when to see a specialist</h3>
+            <p class="v-meta" data-i18n="v.meta">Sample title · real video link is added in the admin panel</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Reviews ============ -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="split-head">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="breath-dot"></span><span data-i18n="r.eyebrow">Reviews</span></p>
+            <h2 data-i18n="r.title">What patients say</h2>
+          </div>
+          <a class="btn btn-ghost" href="#" data-reveal style="--d:.15s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
+            <span data-i18n="r.cta">Read reviews on Google</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="marquee" data-reveal>
+        <div class="marquee-track">
+          <!-- Cards are duplicated by JS for a seamless loop. -->
+          <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote data-i18n="r.text">A consented patient review from Google or Facebook will appear here.</blockquote><figcaption><span class="avatar">P</span><span><strong data-i18n="r.who">Patient name</strong><small data-i18n="r.g">Sample · Google review</small></span></figcaption></figure>
+          <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote data-i18n="r.text">A consented patient review from Google or Facebook will appear here.</blockquote><figcaption><span class="avatar">P</span><span><strong data-i18n="r.who">Patient name</strong><small data-i18n="r.f">Sample · Facebook review</small></span></figcaption></figure>
+          <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote data-i18n="r.text">A consented patient review from Google or Facebook will appear here.</blockquote><figcaption><span class="avatar">P</span><span><strong data-i18n="r.who">Patient name</strong><small data-i18n="r.g">Sample · Google review</small></span></figcaption></figure>
+          <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote data-i18n="r.text">A consented patient review from Google or Facebook will appear here.</blockquote><figcaption><span class="avatar">P</span><span><strong data-i18n="r.who">Patient name</strong><small data-i18n="r.f">Sample · Facebook review</small></span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Appointment ============ -->
+    <section class="appointment" id="appointment">
+      <svg class="airflow light" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-60 520 C 300 450, 560 620, 900 500 S 1320 380, 1520 440"/>
+        <path d="M-60 120 C 240 200, 560 40, 900 130 S 1280 240, 1520 150"/>
+        <path class="streak" pathLength="1000" d="M-60 520 C 300 450, 560 620, 900 500 S 1320 380, 1520 440"/>
+      </svg>
+      <div class="container appt-grid">
+        <div class="appt-copy">
+          <div class="section-head on-dark" data-reveal>
+            <p class="eyebrow"><span class="breath-dot"></span><span data-i18n="a.eyebrow">Appointment</span></p>
+            <h2 data-i18n="a.title">Request a serial</h2>
+            <p class="lead" data-i18n="a.lead">Send your details and our team will call you to confirm your serial number.</p>
+          </div>
+
+          <div class="appt-phones" data-reveal style="--d:.15s">
+            <span data-i18n="a.or">Or call directly</span>
+            <a href="tel:+8801790118855" data-i18n="phone1">01790 11 88 55</a>
+            <a href="tel:+8801790118866" data-i18n="phone2">01790 11 88 66</a>
+          </div>
+
+          <p class="emergency" data-reveal style="--d:.25s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>
+            <span data-i18n="a.emergency"><strong>Emergency?</strong> Do not wait for a serial — call 999 or go to the nearest hospital emergency department.</span>
+          </p>
+        </div>
+
+        <div class="form-card" data-reveal style="--d:.1s">
+          <form class="appt-form" novalidate data-form>
+            <div class="field full">
+              <label for="f-name" data-i18n="f.name">Full name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+              <small class="err" data-err="name"></small>
+            </div>
+            <div class="field">
+              <label for="f-phone" data-i18n="f.phone">Mobile number</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" required>
+              <small class="err" data-err="phone"></small>
+            </div>
+            <div class="field">
+              <label for="f-age" data-i18n="f.age">Age</label>
+              <input id="f-age" name="age" type="number" min="0" max="120" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="f-gender" data-i18n="f.gender">Gender</label>
+              <select id="f-gender" name="gender">
+                <option value="" data-i18n="f.select">Select</option>
+                <option value="male" data-i18n="f.male">Male</option>
+                <option value="female" data-i18n="f.female">Female</option>
+                <option value="other" data-i18n="f.other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-date" data-i18n="f.date">Preferred date</label>
+              <input id="f-date" name="date" type="date" required>
+              <small class="err" data-err="date"></small>
+            </div>
+            <fieldset class="field full segmented">
+              <legend data-i18n="f.type">Visit type</legend>
+              <label><input type="radio" name="type" value="new" checked><span data-i18n="f.new">New patient</span></label>
+              <label><input type="radio" name="type" value="follow"><span data-i18n="f.follow">Follow-up</span></label>
+            </fieldset>
+            <div class="field full">
+              <label for="f-problem" data-i18n="f.problem">Main problem</label>
+              <textarea id="f-problem" name="problem" rows="3" data-i18n-ph="f.ph" placeholder="e.g. cough for 3 weeks, breathlessness at night"></textarea>
+            </div>
+            <div class="field full form-foot">
+              <button class="btn btn-green btn-lg magnetic" type="submit">
+                <span data-i18n="f.submit">Send request</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <small data-i18n="f.note">This is a request, not a confirmed appointment.</small>
+            </div>
+          </form>
+
+          <div class="form-success" hidden data-success tabindex="-1">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+            <h3 data-i18n="ok.t">Request received</h3>
+            <p data-i18n="ok.d">Prototype only — on the live site this request goes to the admin panel and the team calls you back to confirm your serial.</p>
+            <button class="btn btn-ghost" type="button" data-reset data-i18n="ok.again">Send another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="container faq-grid">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="breath-dot"></span><span data-i18n="q.eyebrow">FAQ</span></p>
+          <h2 data-i18n="q.title">Before your visit</h2>
+          <p class="lead" data-i18n="q.lead">Quick answers to the questions patients ask most often.</p>
+        </div>
+        <div class="faq-list" data-stagger>
+          <details open>
+            <summary data-i18n="q1.q">How do I get a serial?</summary>
+            <p data-i18n="q1.a">Call 01790 11 88 55 or 01790 11 88 66, or send a request with the form above. The team will call you back to confirm.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2.q">When is the chamber open?</summary>
+            <p data-i18n="q2.a">Saturday to Thursday, 4 PM to 9 PM. The chamber is closed on Friday.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3.q">Where exactly is the chamber?</summary>
+            <p data-i18n="q3.a">Room 610 (Lift 5), Gemcon Business Center, 255 New Circular Road, Malibagh Mor, Dhaka-1217.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4.q">What should I bring?</summary>
+            <p data-i18n="q4.a">Previous prescriptions, test reports, X-ray or CT films, and the medicines or inhalers you currently use.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand on-dark" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5v6.5"/><path d="M12 10c-.8 1.4-2.2 2-3.6 2.4"/><path d="M12 10c.8 1.4 2.2 2 3.6 2.4"/><path d="M9.2 6.6C6.4 6.2 4 9.6 4 14.3c0 2.9 1 5.2 3.3 5.2 1.9 0 2.8-1.4 2.8-3.3V9.6"/><path d="M14.8 6.6c2.8-.4 5.2 3 5.2 7.7 0 2.9-1 5.2-3.3 5.2-1.9 0-2.8-1.4-2.8-3.3V9.6"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name" data-i18n="brand.name">Prof. Dr. A.K.M. Mostafa Hossain</span>
+            <span class="brand-sub" data-i18n="brand.sub">Chest, Asthma &amp; Medicine Specialist</span>
+          </span>
+        </a>
+        <p class="footer-tag" data-i18n="ft.tag">Specialist care for the chest, lungs and airways.</p>
+      </div>
+      <div>
+        <h3 data-i18n="ft.links">Quick links</h3>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#videos" data-i18n="nav.videos">Videos</a></li>
+          <li><a href="#appointment" data-i18n="cta.book">Book appointment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="ft.chamber">Chamber</h3>
+        <ul>
+          <li data-i18n="ft.addr">Medinova Malibagh, Room 610 (Lift 5), 255 New Circular Road, Dhaka-1217</li>
+          <li data-i18n="ch.hours2">Sat – Thu · 4 PM – 9 PM</li>
+          <li><a href="tel:+8801790118855" data-i18n="phone1">01790 11 88 55</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="ft.follow">Follow</h3>
+        <ul class="social">
+          <li><a href="https://www.facebook.com/MedinovaMalibaghDhaka" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#" >YouTube · Medinova TV</a></li>
+          <li><a href="https://www.medinovamalibagh.com" target="_blank" rel="noopener">medinovamalibagh.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="ft.disc">Information on this website is for general awareness and is not a substitute for a medical consultation.</p>
+      <p>© <span data-year>2026</span> <span data-i18n="brand.name">Prof. Dr. A.K.M. Mostafa Hossain</span> · <span class="proto-tag">Phase 1 prototype</span></p>
+    </div>
+  </footer>
+
+  <!-- ============ Mobile action bar ============ -->
+  <nav class="action-bar" aria-label="Quick actions">
+    <a href="tel:+8801790118855" class="ab-call">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      <span data-i18n="ab.call">Call</span>
+    </a>
+    <a href="https://wa.me/8801790118855" class="ab-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.2 19z"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.3-.5-2.3-1.5-2.8-2.8l.9-1-1-2z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="#appointment" class="ab-book">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <span data-i18n="ab.book">Serial</span>
+    </a>
+  </nav>
+
+  <script>
+/* ==========================================================================
+   Phase 1 prototype — interactions & animations (vanilla JS, no deps).
+   In the Laravel build these move to resources/js as small modules.
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+  };
+
+  /* ------------------------------------------------------------------
+     1. Bangla dictionary. English lives in the HTML (works without JS);
+        English strings are captured from the DOM at start-up.
+     ------------------------------------------------------------------ */
+  const BN = {
+    'skip': 'মূল অংশে যান',
+    'top.place': 'মেডিনোভা মালিবাগ · রুম-৬১০, লিফট-৫',
+    'top.appt': 'অ্যাপয়েন্টমেন্ট:',
+    'phone1': '০১৭৯০ ১১ ৮৮ ৫৫',
+    'phone2': '০১৭৯০ ১১ ৮৮ ৬৬',
+    'brand.name': 'অধ্যাপক ডাঃ এ.কে.এম মোস্তফা হোসেন',
+    'brand.sub': 'বক্ষব্যাধি, অ্যাজমা ও মেডিসিন বিশেষজ্ঞ',
+    'nav.about': 'পরিচিতি', 'nav.services': 'চিকিৎসাসেবা', 'nav.chamber': 'চেম্বার',
+    'nav.videos': 'ভিডিও', 'nav.reviews': 'রিভিউ', 'nav.faq': 'প্রশ্নোত্তর',
+    'cta.book': 'অ্যাপয়েন্টমেন্ট নিন', 'cta.call': 'কল করুন',
+
+    'hero.eyebrow': 'বক্ষব্যাধি, অ্যাজমা ও মেডিসিন বিশেষজ্ঞ',
+    'hero.pre': 'অধ্যাপক ডাঃ',
+    'hero.name': 'এ.কে.এম মোস্তফা <em>হোসেন</em>',
+    'hero.role1': '<strong>পরিচালক (প্রাক্তন),</strong> জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল, ঢাকা',
+    'hero.role2': '<strong>বিভাগীয় প্রধান,</strong> রেসপিরেটরি মেডিসিন (বক্ষব্যাধি মেডিসিন), ঢাকা মেডিকেল কলেজ ও হাসপাতাল',
+    'hero.days': 'শনি – বৃহস্পতিবার · বিকাল ৪টা – রাত ৯টা',
+    'hero.place': 'মেডিনোভা, মালিবাগ, ঢাকা',
+    'deg.mbbs': 'এমবিবিএস', 'deg.dtcd': 'ডিটিসিডি', 'deg.md': 'এমডি (চেস্ট)',
+    'deg.frcp': 'এফআরসিপি (এডিন)', 'deg.fccp': 'এফসিসিপি (আমেরিকা)', 'deg.fwho': 'এফডব্লিউএইচও (ব্যাংকক)',
+    'badge.edin': 'এডিনবরা, যুক্তরাজ্য', 'badge.usa': 'যুক্তরাষ্ট্র',
+    'lung.title': 'সহজ হোক প্রতিটি নিঃশ্বাস',
+    'lung.text': 'অ্যাজমা, সিওপিডি ও ফুসফুসের রোগের বিশেষায়িত চিকিৎসা',
+
+    'creds.eyebrow': 'যোগ্যতা',
+    'creds.title': 'দেশে প্রশিক্ষিত, বিশ্বজুড়ে স্বীকৃত।',
+    'creds.lead': 'বাংলাদেশে চিকিৎসা শিক্ষা, সঙ্গে এডিনবরা, যুক্তরাষ্ট্র ও বিশ্ব স্বাস্থ্য সংস্থা (ব্যাংকক) থেকে আন্তর্জাতিক ফেলোশিপ।',
+    'stat.1': 'ডিগ্রি ও ফেলোশিপ', 'stat.2': 'আন্তর্জাতিক ফেলোশিপ', 'stat.3': 'রোগের চিকিৎসা', 'stat.4': 'সপ্তাহে চেম্বার দিন',
+    'c1.full': 'ব্যাচেলর অব মেডিসিন অ্যান্ড ব্যাচেলর অব সার্জারি', 'c1.from': 'চিকিৎসা স্নাতক',
+    'c2.full': 'ডিপ্লোমা ইন টিউবারকিউলোসিস অ্যান্ড চেস্ট ডিজিজেস', 'c2.from': 'স্নাতকোত্তর ডিপ্লোমা',
+    'c3.full': 'ডক্টর অব মেডিসিন (বক্ষব্যাধি)', 'c3.from': 'স্নাতকোত্তর ডিগ্রি',
+    'c4.full': 'ফেলো, রয়্যাল কলেজ অব ফিজিশিয়ানস অব এডিনবরা', 'c4.from': 'আন্তর্জাতিক ফেলোশিপ · এডিনবরা, যুক্তরাজ্য',
+    'c5.full': 'ফেলো, আমেরিকান কলেজ অব চেস্ট ফিজিশিয়ানস', 'c5.from': 'আন্তর্জাতিক ফেলোশিপ · যুক্তরাষ্ট্র',
+    'c6.full': 'বিশ্ব স্বাস্থ্য সংস্থা (WHO) ফেলোশিপ', 'c6.from': 'আন্তর্জাতিক ফেলোশিপ · ব্যাংকক, থাইল্যান্ড',
+    'p1.label': 'পরিচালক (প্রাক্তন)', 'p1.title': 'জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল (NIDCH), ঢাকা',
+    'p2.label': 'বিভাগীয় প্রধান, রেসপিরেটরি মেডিসিন', 'p2.title': 'ঢাকা মেডিকেল কলেজ ও হাসপাতাল, ঢাকা',
+
+    'svc.eyebrow': 'চিকিৎসাসেবা',
+    'svc.title': 'যেসব বিষয়ে চিকিৎসা ও পরামর্শ দেওয়া হয়',
+    'svc.lead': 'ফুসফুস ও শ্বাসনালির রোগের বিশেষায়িত চিকিৎসা, সঙ্গে সাধারণ মেডিসিন।',
+    'more': 'বিস্তারিত',
+    's1.t': 'অ্যাজমা ও শ্বাসকষ্ট', 's1.d': 'অ্যাজমার সঠিক নির্ণয়, ইনহেলার পরিকল্পনা ও দীর্ঘমেয়াদি নিয়ন্ত্রণ।',
+    's2.t': 'নিউমোনিয়া ও ফুসফুসের সংক্রমণ', 's2.d': 'নিউমোনিয়া ও বুকের সংক্রমণের পরীক্ষা ও চিকিৎসা।',
+    's3.t': 'যক্ষ্মা (TB)', 's3.d': 'ফুসফুসের যক্ষ্মা নির্ণয় ও পূর্ণ মেয়াদি চিকিৎসা।',
+    's4.t': 'দীর্ঘস্থায়ী কাশি', 's4.d': 'দীর্ঘদিনের কাশির প্রকৃত কারণ খুঁজে চিকিৎসা।',
+    's5.t': 'সিওপিডি (COPD)', 's5.d': 'সিওপিডি রোগীদের শ্বাস-প্রশ্বাসের সহায়তা ও দীর্ঘমেয়াদি চিকিৎসা পরিকল্পনা।',
+    's6.t': 'ব্রংকাইটিস ও শ্বাসনালির প্রদাহ', 's6.d': 'তীব্র ও দীর্ঘমেয়াদি ব্রংকাইটিসের চিকিৎসা।',
+    's7.t': 'অ্যালার্জিজনিত শ্বাসতন্ত্রের সমস্যা', 's7.d': 'অ্যালার্জিজনিত শ্বাসকষ্টের কারণ নির্ণয় ও নিয়ন্ত্রণ।',
+    's8.t': 'ফুসফুসে পানি জমা', 's8.d': 'প্লুরাল ইফিউশন বা ফুসফুসে পানি জমার কারণ নির্ণয় ও চিকিৎসা।',
+    's9.t': 'শ্বাসতন্ত্রের দীর্ঘমেয়াদি রোগ', 's9.d': 'দীর্ঘমেয়াদি ফুসফুসের রোগের নিয়মিত ফলো-আপ ও পরিচর্যা।',
+    's10.t': 'জ্বর ও অন্যান্য মেডিসিন রোগ', 's10.d': 'জ্বর ও অন্যান্য মেডিসিন রোগের চিকিৎসা।',
+
+    'about.eyebrow': 'পরিচিতি',
+    'about.title': 'বক্ষব্যাধি চিকিৎসায় নিবেদিত একটি পেশাজীবন',
+    'about.p1': 'অধ্যাপক ডাঃ এ.কে.এম মোস্তফা হোসেন একজন অভিজ্ঞ বক্ষব্যাধি (রেসপিরেটরি মেডিসিন) বিশেষজ্ঞ। তিনি জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতালের (NIDCH) পরিচালক এবং ঢাকা মেডিকেল কলেজ ও হাসপাতালের রেসপিরেটরি মেডিসিন বিভাগের প্রধান হিসেবে দায়িত্ব পালন করেছেন।',
+    'about.p2': 'দেশে চিকিৎসা শিক্ষার পাশাপাশি তিনি রয়্যাল কলেজ অব ফিজিশিয়ানস অব এডিনবরা, আমেরিকান কলেজ অব চেস্ট ফিজিশিয়ানস এবং বিশ্ব স্বাস্থ্য সংস্থা থেকে ফেলোশিপ অর্জন করেছেন।',
+    'about.cta2': 'যোগ্যতা দেখুন',
+    't1.l': 'চিকিৎসা শিক্ষা', 't1.t': 'এমবিবিএস, ডিটিসিডি ও এমডি (চেস্ট)', 't1.d': 'চিকিৎসা স্নাতক ডিগ্রির পর বক্ষব্যাধি বিষয়ে স্নাতকোত্তর প্রশিক্ষণ।',
+    't2.l': 'আন্তর্জাতিক ফেলোশিপ', 't2.t': 'এফআরসিপি (এডিনবরা) · এফসিসিপি (আমেরিকা) · এফডব্লিউএইচও (ব্যাংকক)', 't2.d': 'চিকিৎসা ও বক্ষব্যাধি বিষয়ে শীর্ষস্থানীয় আন্তর্জাতিক প্রতিষ্ঠানের স্বীকৃতি।',
+    't3.l': 'ঢাকা মেডিকেল কলেজ ও হাসপাতাল', 't3.t': 'বিভাগীয় প্রধান, রেসপিরেটরি মেডিসিন', 't3.d': 'বিভাগের বক্ষব্যাধি চিকিৎসা ও শিক্ষাদানে নেতৃত্ব।',
+    't4.l': 'NIDCH, ঢাকা', 't4.t': 'পরিচালক (প্রাক্তন)', 't4.d': 'জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল — বক্ষব্যাধি চিকিৎসার দেশের বিশেষায়িত প্রতিষ্ঠান।',
+    't5.l': 'বর্তমানে', 't5.t': 'মেডিনোভা, মালিবাগে চেম্বার', 't5.d': 'শনিবার থেকে বৃহস্পতিবার, বিকাল ৪টা থেকে রাত ৯টা পর্যন্ত রোগী দেখেন।',
+
+    'ch.eyebrow': 'চেম্বার',
+    'ch.title': 'চেম্বারের ঠিকানা ও সময়',
+    'ch.org': 'মেডিনোভা মেডিকেল সার্ভিসেস লিঃ — মালিবাগ শাখা',
+    'ch.room': 'রুম-৬১০ (লিফট-৫)',
+    'ch.addr': 'জেমকন বিজনেস সেন্টার (লিফটের ২-৬), ২৫৫, নিউ সার্কুলার রোড, মালিবাগ মোড়, ঢাকা-১২১৭',
+    'ch.days': 'শনিবার – বৃহস্পতিবার',
+    'ch.hours': 'বিকাল ৪টা – রাত ৯টা · শুক্রবার বন্ধ',
+    'ch.hours2': 'শনি – বৃহস্পতিবার · বিকাল ৪টা – রাত ৯টা',
+    'ch.serial': 'সিরিয়াল',
+    'ch.call': 'সিরিয়ালের জন্য কল করুন',
+    'ch.dir': 'দিকনির্দেশনা',
+    'd.sat': 'শনি', 'd.sun': 'রবি', 'd.mon': 'সোম', 'd.tue': 'মঙ্গল', 'd.wed': 'বুধ', 'd.thu': 'বৃহঃ', 'd.fri': 'শুক্র',
+    'map.road': 'নিউ সার্কুলার রোড', 'map.mor': 'মালিবাগ মোড়',
+    'map.cap': 'জেমকন বিজনেস সেন্টার', 'map.sub': 'রুম-৬১০ · লিফট-৫ · মালিবাগ মোড়',
+
+    'v.eyebrow': 'ভিডিও',
+    'v.title': 'স্বাস্থ্য বিষয়ক আলোচনা ও সাক্ষাৎকার',
+    'v.lead': 'ইউটিউব ও ফেসবুক থেকে নির্বাচিত ভিডিও। প্লে চাপলেই কেবল ভিডিও লোড হয়, তাই মোবাইল ডেটাতেও পেজ দ্রুত থাকে।',
+    'v1.t': 'অ্যাজমা: কারণ, লক্ষণ ও নিয়ন্ত্রণ',
+    'v2.t': 'সিওপিডি ও ধূমপান: যা জানা জরুরি',
+    'v3.t': 'দীর্ঘস্থায়ী কাশি: কখন বিশেষজ্ঞ দেখাবেন',
+    'v.meta': 'নমুনা শিরোনাম · আসল ভিডিও লিংক অ্যাডমিন প্যানেল থেকে যুক্ত হবে',
+
+    'r.eyebrow': 'রিভিউ',
+    'r.title': 'রোগীদের মতামত',
+    'r.cta': 'গুগলে রিভিউ দেখুন',
+    'r.text': 'গুগল বা ফেসবুক থেকে রোগীর অনুমতিসহ রিভিউ এখানে দেখানো হবে।',
+    'r.who': 'রোগীর নাম',
+    'r.g': 'নমুনা · গুগল রিভিউ',
+    'r.f': 'নমুনা · ফেসবুক রিভিউ',
+
+    'a.eyebrow': 'অ্যাপয়েন্টমেন্ট',
+    'a.title': 'সিরিয়ালের অনুরোধ করুন',
+    'a.lead': 'আপনার তথ্য পাঠান, আমাদের প্রতিনিধি কল করে আপনার সিরিয়াল নম্বর নিশ্চিত করবেন।',
+    'a.or': 'অথবা সরাসরি কল করুন',
+    'a.emergency': '<strong>জরুরি অবস্থা?</strong> সিরিয়ালের অপেক্ষা করবেন না — ৯৯৯-এ কল করুন অথবা নিকটস্থ হাসপাতালের জরুরি বিভাগে যান।',
+    'f.name': 'পূর্ণ নাম', 'f.phone': 'মোবাইল নম্বর', 'f.age': 'বয়স', 'f.gender': 'লিঙ্গ',
+    'f.select': 'নির্বাচন করুন', 'f.male': 'পুরুষ', 'f.female': 'নারী', 'f.other': 'অন্যান্য',
+    'f.date': 'পছন্দের তারিখ', 'f.type': 'ভিজিটের ধরন', 'f.new': 'নতুন রোগী', 'f.follow': 'ফলো-আপ',
+    'f.problem': 'প্রধান সমস্যা', 'f.ph': 'যেমন: ৩ সপ্তাহ ধরে কাশি, রাতে শ্বাসকষ্ট',
+    'f.submit': 'অনুরোধ পাঠান', 'f.note': 'এটি একটি অনুরোধ, নিশ্চিত অ্যাপয়েন্টমেন্ট নয়।',
+    'ok.t': 'অনুরোধ পাওয়া গেছে',
+    'ok.d': 'এটি প্রোটোটাইপ — লাইভ সাইটে অনুরোধটি অ্যাডমিন প্যানেলে যাবে এবং প্রতিনিধি কল করে আপনার সিরিয়াল নিশ্চিত করবেন।',
+    'ok.again': 'আরেকটি অনুরোধ পাঠান',
+
+    'q.eyebrow': 'প্রশ্নোত্তর',
+    'q.title': 'চেম্বারে আসার আগে',
+    'q.lead': 'রোগীদের সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নের দ্রুত উত্তর।',
+    'q1.q': 'কীভাবে সিরিয়াল নেব?',
+    'q1.a': '০১৭৯০ ১১ ৮৮ ৫৫ অথবা ০১৭৯০ ১১ ৮৮ ৬৬ নম্বরে কল করুন, অথবা উপরের ফর্মে অনুরোধ পাঠান। প্রতিনিধি কল করে নিশ্চিত করবেন।',
+    'q2.q': 'চেম্বার কখন খোলা থাকে?',
+    'q2.a': 'শনিবার থেকে বৃহস্পতিবার, বিকাল ৪টা থেকে রাত ৯টা পর্যন্ত। শুক্রবার চেম্বার বন্ধ।',
+    'q3.q': 'চেম্বারটি ঠিক কোথায়?',
+    'q3.a': 'রুম-৬১০ (লিফট-৫), জেমকন বিজনেস সেন্টার, ২৫৫ নিউ সার্কুলার রোড, মালিবাগ মোড়, ঢাকা-১২১৭।',
+    'q4.q': 'সাথে কী আনতে হবে?',
+    'q4.a': 'আগের প্রেসক্রিপশন, পরীক্ষার রিপোর্ট, এক্স-রে বা সিটি স্ক্যান ফিল্ম এবং বর্তমানে ব্যবহৃত ওষুধ বা ইনহেলার।',
+
+    'ft.tag': 'বক্ষ, ফুসফুস ও শ্বাসনালির রোগের বিশেষায়িত চিকিৎসা।',
+    'ft.links': 'দ্রুত লিংক', 'ft.chamber': 'চেম্বার', 'ft.follow': 'ফলো করুন',
+    'ft.addr': 'মেডিনোভা মালিবাগ, রুম-৬১০ (লিফট-৫), ২৫৫ নিউ সার্কুলার রোড, ঢাকা-১২১৭',
+    'ft.disc': 'এই ওয়েবসাইটের তথ্য সাধারণ সচেতনতার জন্য; এটি চিকিৎসকের পরামর্শের বিকল্প নয়।',
+    'ab.call': 'কল', 'ab.book': 'সিরিয়াল',
+  };
+
+  const UI = {
+    en: {
+      open: 'Chamber open now · until 9 PM',
+      laterToday: 'Opens today at 4 PM',
+      tomorrow: 'Closed now · opens tomorrow at 4 PM',
+      saturday: 'Closed today (Friday) · opens Saturday at 4 PM',
+      satAfterThu: 'Closed now · opens Saturday at 4 PM',
+      errName: 'Please enter the patient’s name.',
+      errPhone: 'Enter a valid Bangladeshi mobile number (e.g. 01712345678).',
+      errDate: 'Please choose a date.',
+      errPast: 'Please choose today or a later date.',
+      errFriday: 'The chamber is closed on Friday. Please pick another day.',
+      videoNote: 'On the live site, the YouTube / Facebook video plays here. Only this card loads the player.',
+      langBtn: 'বাংলা',
+      langLabel: 'বাংলায় দেখুন',
+    },
+    bn: {
+      open: 'চেম্বার এখন খোলা · রাত ৯টা পর্যন্ত',
+      laterToday: 'আজ বিকাল ৪টায় খুলবে',
+      tomorrow: 'এখন বন্ধ · আগামীকাল বিকাল ৪টায় খুলবে',
+      saturday: 'আজ শুক্রবার বন্ধ · শনিবার বিকাল ৪টায় খুলবে',
+      satAfterThu: 'এখন বন্ধ · শনিবার বিকাল ৪টায় খুলবে',
+      errName: 'অনুগ্রহ করে রোগীর নাম লিখুন।',
+      errPhone: 'সঠিক মোবাইল নম্বর দিন (যেমন 01712345678)।',
+      errDate: 'অনুগ্রহ করে একটি তারিখ বেছে নিন।',
+      errPast: 'আজ বা পরের কোনো তারিখ বেছে নিন।',
+      errFriday: 'শুক্রবার চেম্বার বন্ধ। অন্য দিন বেছে নিন।',
+      videoNote: 'লাইভ সাইটে এখানে ইউটিউব / ফেসবুক ভিডিও চলবে। শুধু এই কার্ডেই প্লেয়ার লোড হয়।',
+      langBtn: 'English',
+      langLabel: 'View in English',
+    },
+  };
+
+  let lang = 'en';
+  const toBnDigits = (s) => String(s).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+
+  /* ------------------------------------------------------------------
+     2. Lung / bronchial-tree drawing (seeded, so it is identical on
+        every load). Used in the hero card, services background and
+        video thumbnails.
+     ------------------------------------------------------------------ */
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const LOBE_L = 'M88 34C66 24 38 46 28 80C18 114 20 150 40 163C58 174 84 166 89 148C93 128 93 80 88 34Z';
+  const LOBE_R = 'M112 34C134 24 162 46 172 80C182 114 180 150 160 163C142 174 116 166 111 148C107 128 107 80 112 34Z';
+
+  function seeded(seed) {
+    return () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  }
+
+  function grow(x, y, a, len, depth, max, out, tips, rnd) {
+    // a = 0 points straight down; positive a bends toward +x.
+    const x2 = x + Math.sin(a) * len;
+    const y2 = y + Math.cos(a) * len;
+    const bend = (rnd() - 0.5) * len * 0.3;
+    const cx = (x + x2) / 2 + Math.cos(a) * bend;
+    const cy = (y + y2) / 2 - Math.sin(a) * bend;
+    out.push({ d: `M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, depth });
+    if (depth >= max) { tips.push([x2, y2, depth]); return; }
+    const spread = 0.34 + rnd() * 0.2;
+    const k = 0.7 + rnd() * 0.08;
+    grow(x2, y2, a - spread, len * k, depth + 1, max, out, tips, rnd);
+    grow(x2, y2, a + spread * (0.9 + rnd() * 0.25), len * k, depth + 1, max, out, tips, rnd);
+  }
+
+  function buildLungs(svg, variant) {
+    const rnd = seeded(variant === 'big' ? 1234 : 4242);
+    const maxDepth = variant === 'mini' ? 3 : variant === 'big' ? 5 : 4;
+    const branches = [];
+    const tips = [];
+    // Left lung: lower + upper lobe airways. Right lung mirrors it.
+    grow(84, 86, -0.5, 24, 1, maxDepth, branches, tips, rnd);
+    grow(84, 84, -2.25, 15, 2, maxDepth, branches, tips, rnd);
+    grow(116, 86, 0.5, 24, 1, maxDepth, branches, tips, rnd);
+    grow(116, 84, 2.25, 15, 2, maxDepth, branches, tips, rnd);
+
+    const uid = Math.random().toString(36).slice(2, 8);
+    const widthFor = (d) => Math.max(0.7, 2.4 - d * 0.38);
+
+    let html = `<defs><clipPath id="lc-${uid}"><path d="${LOBE_L}"/><path d="${LOBE_R}"/></clipPath></defs>`;
+    html += '<g class="breathe">';
+    html += `<path class="lobe draw" pathLength="1" style="--dl:.1s" d="${LOBE_L}"/>`;
+    html += `<path class="lobe draw" pathLength="1" style="--dl:.25s" d="${LOBE_R}"/>`;
+    html += `<g clip-path="url(#lc-${uid})">`;
+    branches.forEach((b) => {
+      html += `<path class="airway draw" pathLength="1" stroke-width="${widthFor(b.depth).toFixed(2)}" style="--dl:${(0.7 + b.depth * 0.22).toFixed(2)}s" d="${b.d}"/>`;
+    });
+    tips.forEach(([x, y, d]) => {
+      html += `<circle class="tip" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${variant === 'big' ? 1.3 : 1.9}" style="--dl:${(1.5 + d * 0.15).toFixed(2)}s"/>`;
+    });
+    html += '</g>';
+    html += '<path class="trachea draw" pathLength="1" style="--dl:0s" d="M100 4V64"/>';
+    html += '<path class="trachea draw" pathLength="1" style="--dl:.45s" d="M100 64C97 74 91 80 84 86"/>';
+    html += '<path class="trachea draw" pathLength="1" style="--dl:.45s" d="M100 64C103 74 109 80 116 86"/>';
+    html += '</g>';
+    svg.classList.add('lungs');
+    svg.innerHTML = html;
+  }
+
+  $$('svg[data-lungs]').forEach((svg) => buildLungs(svg, svg.dataset.lungs || 'card'));
+
+  /* ------------------------------------------------------------------
+     3. Hero title: split into words for a masked rise-in.
+     ------------------------------------------------------------------ */
+  const UNDERLINE = '<svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C42 3 92 2 140 5S188 9 197 4"/></svg>';
+
+  function splitWords(el) {
+    let i = 0;
+    const frag = document.createDocumentFragment();
+    Array.from(el.childNodes).forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        node.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', i++);
+          wi.textContent = part; w.appendChild(wi); frag.appendChild(w);
+        });
+      } else {
+        const w = document.createElement('span'); w.className = 'w';
+        const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', i++);
+        if (node.tagName === 'EM') node.insertAdjacentHTML('beforeend', UNDERLINE);
+        wi.appendChild(node); w.appendChild(wi); frag.appendChild(w);
+      }
+    });
+    el.textContent = '';
+    el.appendChild(frag);
+    el.setAttribute('aria-label', el.textContent.trim());
+  }
+
+  /* ------------------------------------------------------------------
+     4. Language switch (EN ⇄ বাংলা)
+     ------------------------------------------------------------------ */
+  const i18nEls = $$('[data-i18n]');
+  i18nEls.forEach((el) => { el.dataset.en = el.innerHTML; });
+  $$('[data-i18n-ph]').forEach((el) => { el.dataset.enPh = el.getAttribute('placeholder') || ''; });
+  const langBtn = $('[data-lang-toggle]');
+
+  function applyLang(next, animate) {
+    lang = next;
+    document.documentElement.lang = next;
+    i18nEls.forEach((el) => {
+      const key = el.dataset.i18n;
+      el.innerHTML = next === 'bn' && BN[key] != null ? BN[key] : el.dataset.en;
+    });
+    $$('[data-i18n-ph]').forEach((el) => {
+      el.setAttribute('placeholder', next === 'bn' ? (BN[el.dataset.i18nPh] || el.dataset.enPh) : el.dataset.enPh);
+    });
+    langBtn.textContent = UI[next].langBtn;
+    langBtn.setAttribute('aria-label', UI[next].langLabel);
+
+    const title = $('.hero-title');
+    const name = $('[data-split]');
+    splitWords(name);
+    if (animate && !reduceMotion) {
+      title.classList.remove('is-in');
+      void title.offsetWidth; // restart the word animation
+      title.classList.add('is-in');
+    }
+    renderCounters(true);
+    updateStatus();
+    $$('[data-err]').forEach((e) => { e.textContent = ''; });
+    $$('.field.has-error').forEach((f) => f.classList.remove('has-error'));
+  }
+
+  langBtn.addEventListener('click', () => {
+    const next = lang === 'en' ? 'bn' : 'en';
+    store.set('lang', next);
+    applyLang(next, true);
+  });
+
+  /* ------------------------------------------------------------------
+     5. Live chamber status (Asia/Dhaka) + today in the weekly grid
+     ------------------------------------------------------------------ */
+  function dhakaNow() {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Dhaka', weekday: 'short', hour: 'numeric', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value;
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    return { day, hour: Number(get('hour')), iso: `${get('year')}-${get('month')}-${get('day')}` };
+  }
+
+  function updateStatus() {
+    const { day, hour } = dhakaNow();
+    const t = UI[lang];
+    const isOpenDay = day !== 5;
+    let text; let open = false;
+    if (isOpenDay && hour >= 16 && hour < 21) { text = t.open; open = true; }
+    else if (isOpenDay && hour < 16) text = t.laterToday;
+    else if (day === 5) text = t.saturday;
+    else if (day === 4) text = t.satAfterThu;
+    else text = t.tomorrow;
+    $$('[data-status]').forEach((s) => {
+      s.classList.toggle('is-open', open);
+      s.querySelector('.status-text').textContent = text;
+    });
+    $$('[data-week] li').forEach((li) => li.classList.toggle('is-today', Number(li.dataset.day) === day));
+  }
+
+  /* ------------------------------------------------------------------
+     6. Counters
+     ------------------------------------------------------------------ */
+  const counters = $$('[data-count]');
+  function renderCounters(final) {
+    counters.forEach((c) => {
+      const n = final || c.dataset.done ? c.dataset.count : c.textContent;
+      c.textContent = lang === 'bn' ? toBnDigits(n) : n;
+    });
+  }
+  function runCounter(el) {
+    const target = Number(el.dataset.count);
+    if (reduceMotion) { el.dataset.done = '1'; renderCounters(true); return; }
+    const start = performance.now();
+    const dur = 1400;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = lang === 'bn' ? toBnDigits(v) : v;
+      if (p < 1) requestAnimationFrame(tick); else el.dataset.done = '1';
+    };
+    el.textContent = lang === 'bn' ? '০' : '0';
+    requestAnimationFrame(tick);
+  }
+
+  /* ------------------------------------------------------------------
+     7. Scroll reveals
+     ------------------------------------------------------------------ */
+  $$('[data-stagger]').forEach((g) => Array.from(g.children).forEach((c, i) => c.style.setProperty('--i', i)));
+
+  function settle(el) {
+    // Drop the reveal hooks once the entrance is over so hover
+    // transitions are not slowed by stagger delays.
+    const kids = el.hasAttribute('data-stagger') ? el.children.length : 1;
+    const delay = parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0;
+    setTimeout(() => {
+      el.removeAttribute('data-reveal');
+      el.removeAttribute('data-stagger');
+    }, reduceMotion ? 0 : delay * 1000 + kids * 80 + 1100);
+  }
+
+  function reveal(el) {
+    el.classList.add('is-in');
+    if (el.matches('[data-lungs]')) el.classList.add('is-drawn');
+    $$('svg[data-lungs]', el).forEach((s) => s.classList.add('is-drawn'));
+    $$('[data-count]', el).forEach(runCounter);
+    if (el.matches('[data-reveal], [data-stagger]') && !el.classList.contains('hero-title')) settle(el);
+  }
+
+  const watched = $$('[data-reveal], [data-stagger], [data-hero-visual], .big-tree, .map-card, .thumb-art');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    watched.forEach(reveal);
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        reveal(e.target);
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    watched.forEach((el) => io.observe(el));
+  }
+
+  /* ------------------------------------------------------------------
+     8. Scroll-linked: header, progress bar, timeline fill
+     ------------------------------------------------------------------ */
+  const header = $('[data-header]');
+  const progress = $('.scroll-progress');
+  const timeline = $('[data-timeline]');
+  const tItems = timeline ? $$('li', timeline) : [];
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle('is-scrolled', y > 8);
+    progress.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : 0);
+
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      const focus = window.innerHeight * 0.6;
+      const p = Math.min(1, Math.max(0, (focus - r.top) / r.height));
+      timeline.style.setProperty('--p', p.toFixed(4));
+      tItems.forEach((li) => {
+        li.classList.toggle('is-active', li.getBoundingClientRect().top + 30 < focus);
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  /* ------------------------------------------------------------------
+     9. Pointer effects (desktop only): magnetic buttons, card spotlight
+     ------------------------------------------------------------------ */
+  if (finePointer && !reduceMotion) {
+    $$('.magnetic').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        btn.style.transform = `translate(${(dx * 8).toFixed(1)}px, ${(dy * 8).toFixed(1)}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+    $$('.svc-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+  // Icons redraw on hover via pathLength-normalised strokes.
+  $$('.svc-icon :is(path, circle)').forEach((p) => p.setAttribute('pathLength', '1'));
+
+  /* ------------------------------------------------------------------
+     10. Mobile menu
+     ------------------------------------------------------------------ */
+  const menuBtn = $('[data-menu-toggle]');
+  const menu = $('#mobile-menu');
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  /* ------------------------------------------------------------------
+     11. Reviews marquee: duplicate cards for a seamless loop
+     ------------------------------------------------------------------ */
+  const track = $('.marquee-track');
+  if (track && !reduceMotion) {
+    Array.from(track.children).forEach((c) => {
+      const clone = c.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      $$('[data-i18n]', clone).forEach((el) => { i18nEls.push(el); el.dataset.en = el.innerHTML; });
+      track.appendChild(clone);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     12. Video facades (the real build swaps in the iframe on click)
+     ------------------------------------------------------------------ */
+  $$('[data-video]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.querySelector('.video-note')) return;
+      const note = document.createElement('span');
+      note.className = 'video-note';
+      note.textContent = UI[lang].videoNote;
+      btn.appendChild(note);
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     13. Appointment form (front-end only in the prototype)
+     ------------------------------------------------------------------ */
+  const form = $('[data-form]');
+  const success = $('[data-success]');
+  const dateInput = $('#f-date');
+  dateInput.min = dhakaNow().iso;
+
+  function setErr(name, msg) {
+    const slot = $(`[data-err="${name}"]`);
+    slot.textContent = msg || '';
+    slot.closest('.field').classList.toggle('has-error', Boolean(msg));
+    return !msg;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = UI[lang];
+    const data = new FormData(form);
+    // Normalise Bangla digits and +880 / 880 prefixes before validating.
+    const phone = String(data.get('phone') || '')
+      .replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d))
+      .replace(/[\s-]/g, '')
+      .replace(/^(\+?88)/, '');
+    const date = String(data.get('date') || '');
+
+    let ok = setErr('name', String(data.get('name') || '').trim().length < 2 ? t.errName : '');
+    ok = setErr('phone', /^01[3-9]\d{8}$/.test(phone) ? '' : t.errPhone) && ok;
+
+    let dateMsg = '';
+    if (!date) dateMsg = t.errDate;
+    else if (date < dateInput.min) dateMsg = t.errPast;
+    else if (new Date(`${date}T12:00:00`).getDay() === 5) dateMsg = t.errFriday;
+    ok = setErr('date', dateMsg) && ok;
+
+    if (!ok) { const bad = $('.field.has-error input', form); if (bad) bad.focus(); return; }
+
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+  });
+
+  $('[data-reset]').addEventListener('click', () => {
+    form.reset();
+    success.hidden = true;
+    form.hidden = false;
+    $('#f-name').focus();
+  });
+
+  /* ------------------------------------------------------------------
+     Boot
+     ------------------------------------------------------------------ */
+  $$('[data-year]').forEach((y) => { y.textContent = new Date().getFullYear(); });
+  const saved = store.get('lang');
+  applyLang(saved === 'bn' ? 'bn' : 'en', false);
+  onScroll();
+  setInterval(updateStatus, 60 * 1000);
+})();
+
+</script>
+</body>
+</html>

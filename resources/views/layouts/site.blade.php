@@ -1,50 +1,213 @@
 @php
-    $seo = app(\App\Settings\SeoSettings::class);
-    $locale = app()->getLocale();
+    use App\Support\BangladeshPhone;
+    use App\Support\Locales;
+
+    $pageTitle = trim($__env->yieldContent('title'));
+    $pageTitle = $pageTitle !== '' ? $pageTitle.' | '.$doctor->fullName() : $seo->title();
+    $pageDescription = trim($__env->yieldContent('description')) ?: $seo->description();
+    $nav = [
+        'about' => 'about',
+        'services' => 'services.*',
+        'chamber' => 'chamber',
+        'videos' => 'videos',
+        'articles' => 'articles.*',
+        'faq' => 'faq',
+    ];
+    $isActive = fn (string $pattern) => request()->routeIs($locale.'.'.$pattern);
+    $primaryPhone = $general->primary_phone;
+    $whatsapp = $general->whatsapp_number;
+    $announcement = $general->announcement($locale);
+    $siteData = [
+        'locale' => $locale,
+        'timezone' => config('site.timezone'),
+        'schedule' => $mainChamber?->schedule ?? [],
+        'closedWeekdays' => $mainChamber
+            ? array_values(array_filter(range(0, 6), fn ($d) => ! $mainChamber->isOpenOn($d)))
+            : config('site.appointments.closed_weekdays'),
+        'days' => __('site.days.long'),
+        'strings' => [
+            ...__('site.status'),
+            'err_name' => __('site.form.err_name'),
+            'err_phone' => __('site.form.err_phone'),
+            'err_date' => __('site.form.err_date'),
+            'err_past' => __('site.form.err_past'),
+            'err_closed' => __('site.form.err_closed'),
+        ],
+    ];
 @endphp
 <!doctype html>
 <html lang="{{ $locale }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? $seo->title() }}</title>
-    <meta name="description" content="{{ $description ?? $seo->description() }}">
-    @unless ($seo->allow_indexing)
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    @if ($seo->allow_indexing)
+        <link rel="canonical" href="{{ url()->current() }}">
+    @else
         <meta name="robots" content="noindex, nofollow">
-    @endunless
+    @endif
     @foreach (config('site.locales') as $code => $meta)
-        <link rel="alternate" hreflang="{{ $meta['hreflang'] }}" href="{{ \App\Support\Locales::switchUrl($code) }}">
+        <link rel="alternate" hreflang="{{ $meta['hreflang'] }}" href="{{ Locales::switchUrl($code) }}">
     @endforeach
-    <link rel="alternate" hreflang="x-default" href="{{ \App\Support\Locales::switchUrl(\App\Support\Locales::default()) }}">
+    <link rel="alternate" hreflang="x-default" href="{{ Locales::switchUrl($defaultLocale) }}">
+    @if ($seo->google_site_verification)
+        <meta name="google-site-verification" content="{{ $seo->google_site_verification }}">
+    @endif
+
     <meta name="theme-color" content="#083D73">
-    {{-- Phase 3 replaces this with the full design system from /prototype. --}}
-    <style>
-        :root { --navy:#083D73; --green:#127F3A; --sky:#EAF5FB; --ink:#14263A; --muted:#5B6B7C; --border:#D6E2EC; }
-        body { margin:0; font-family: Inter, "Hind Siliguri", system-ui, sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
-        .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
-        header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); }
-        h1, h2 { color: var(--navy); line-height:1.2; }
-        a { color:#0B5CAB; }
-        .pill { display:inline-block; padding:4px 12px; border-radius:999px; background:var(--sky); color:var(--navy); font-size:14px; margin:0 6px 6px 0; }
-        .muted { color: var(--muted); }
-        .card { border:1px solid var(--border); border-radius:16px; padding:20px; margin-top:16px; }
-        .lang a { margin-left:12px; }
-        .lang a[aria-current] { font-weight:700; text-decoration:none; color: var(--navy); }
-    </style>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ $doctor->portraitUrl('large') }}">
+    <meta property="og:locale" content="{{ $locale === 'bn' ? 'bn_BD' : 'en_US' }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/site.css') }}">
+    @stack('head')
+    <script>document.documentElement.classList.add('js');</script>
+
+    @if ($seo->ga4_measurement_id)
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $seo->ga4_measurement_id }}"></script>
+        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',@json($seo->ga4_measurement_id),{anonymize_ip:true});</script>
+    @endif
 </head>
 <body>
-    <div class="wrap">
-        <header>
-            <strong>{{ $doctor->fullName() }}</strong>
-            <nav class="lang" aria-label="Language">
-                @foreach (config('site.locales') as $code => $meta)
-                    <a href="{{ \App\Support\Locales::switchUrl($code) }}" hreflang="{{ $meta['hreflang'] }}" @if ($code === $locale) aria-current="true" @endif>{{ $meta['native'] }}</a>
+    <a class="skip-link" href="#main">{{ __('site.skip') }}</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    @if ($announcement)
+        <div class="announcement" role="status">{{ $announcement }}</div>
+    @endif
+
+    {{-- Top bar --}}
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <p class="topbar-place">
+                <x-ui-icon name="pin" />
+                <span>{{ $mainChamber?->room ? $mainChamber->room.' · ' : '' }}{{ $chamberHours[0] ?? '' }}</span>
+            </p>
+            <div class="topbar-right">
+                @if ($chamberStatus)
+                    <span class="status {{ $chamberStatus['open'] ? 'is-open' : '' }}" data-status><span class="status-dot"></span><span class="status-text">{{ $chamberStatus['text'] }}</span></span>
+                @endif
+                <a class="topbar-phone" href="tel:{{ BangladeshPhone::toE164($primaryPhone) }}">{{ __('site.top.appointment') }} <strong>{{ BangladeshPhone::format($primaryPhone, $locale) }}</strong></a>
+                @foreach ($otherLocales as $code => $meta)
+                    <a class="lang-toggle" href="{{ Locales::switchUrl($code) }}" hreflang="{{ $meta['hreflang'] }}" lang="{{ $code }}">{{ $meta['native'] }}</a>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
+    {{-- Header --}}
+    <header class="site-header" data-header>
+        <div class="container nav">
+            <a class="brand" href="{{ localized_route('home') }}">
+                <span class="brand-mark" aria-hidden="true"><x-ui-icon name="lungs" /></span>
+                <span class="brand-text">
+                    <span class="brand-name">{{ $doctor->fullName() }}</span>
+                    <span class="brand-sub">{{ $doctor->specialty }}</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="{{ __('site.main_nav') }}">
+                @foreach ($nav as $key => $pattern)
+                    <a href="{{ localized_route($key === 'services' ? 'services.index' : ($key === 'articles' ? 'articles.index' : $key)) }}" @if ($isActive($pattern)) aria-current="page" @endif>{{ __('site.nav.'.$key) }}</a>
                 @endforeach
             </nav>
-        </header>
-        <main>
-            @yield('content')
-        </main>
-    </div>
+
+            <div class="nav-actions">
+                <a class="btn btn-green btn-sm magnetic" href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+                    <span></span><span></span><span class="sr-only">{{ __('site.menu') }}</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu" hidden>
+            <nav class="container" aria-label="{{ __('site.menu') }}">
+                @foreach ($nav as $key => $pattern)
+                    <a href="{{ localized_route($key === 'services' ? 'services.index' : ($key === 'articles' ? 'articles.index' : $key)) }}" @if ($isActive($pattern)) aria-current="page" @endif>{{ __('site.nav.'.$key) }}</a>
+                @endforeach
+                @foreach ($otherLocales as $code => $meta)
+                    <a href="{{ Locales::switchUrl($code) }}" hreflang="{{ $meta['hreflang'] }}" lang="{{ $code }}">{{ $meta['native'] }}</a>
+                @endforeach
+                <a class="btn btn-green" href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        @yield('content')
+    </main>
+
+    {{-- Footer --}}
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="brand on-dark" href="{{ localized_route('home') }}">
+                    <span class="brand-mark" aria-hidden="true"><x-ui-icon name="lungs" /></span>
+                    <span class="brand-text">
+                        <span class="brand-name">{{ $doctor->fullName() }}</span>
+                        <span class="brand-sub">{{ $doctor->specialty }}</span>
+                    </span>
+                </a>
+                <p class="footer-tag">{{ __('site.footer.tag') }}</p>
+            </div>
+            <div>
+                <h2>{{ __('site.footer.links') }}</h2>
+                <ul>
+                    <li><a href="{{ localized_route('about') }}">{{ __('site.nav.about') }}</a></li>
+                    <li><a href="{{ localized_route('services.index') }}">{{ __('site.nav.services') }}</a></li>
+                    <li><a href="{{ localized_route('reviews') }}">{{ __('site.nav.reviews') }}</a></li>
+                    <li><a href="{{ localized_route('faq') }}">{{ __('site.nav.faq') }}</a></li>
+                    <li><a href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>{{ __('site.footer.chamber') }}</h2>
+                <ul>
+                    @if ($mainChamber)
+                        <li>{{ $mainChamber->name }}@if ($mainChamber->room), {{ $mainChamber->room }}@endif</li>
+                        <li>{{ $mainChamber->address }}</li>
+                    @endif
+                    @foreach ($chamberHours as $line)
+                        <li>{{ $line }}</li>
+                    @endforeach
+                    @foreach ($phones as $phone)
+                        <li><a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::format($phone, $locale) }}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+            <div>
+                <h2>{{ __('site.footer.follow') }}</h2>
+                <ul>
+                    @if ($general->facebook_url)<li><a href="{{ $general->facebook_url }}" target="_blank" rel="noopener">Facebook</a></li>@endif
+                    @if ($general->youtube_url)<li><a href="{{ $general->youtube_url }}" target="_blank" rel="noopener">YouTube</a></li>@endif
+                    @if ($general->google_reviews_url)<li><a href="{{ $general->google_reviews_url }}" target="_blank" rel="noopener">Google</a></li>@endif
+                    @if ($general->chamber_website_url)<li><a href="{{ $general->chamber_website_url }}" target="_blank" rel="noopener">{{ parse_url($general->chamber_website_url, PHP_URL_HOST) }}</a></li>@endif
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>{{ __('site.footer.disclaimer') }}</p>
+            <p>© {{ local_digits(now()->year) }} {{ $doctor->fullName() }}</p>
+        </div>
+    </footer>
+
+    {{-- Phone action bar --}}
+    <nav class="action-bar" aria-label="{{ __('site.quick_actions') }}">
+        <a href="tel:{{ BangladeshPhone::toE164($primaryPhone) }}" class="ab-call"><x-ui-icon name="phone" /><span>{{ __('site.bar.call') }}</span></a>
+        @if ($whatsapp)
+            <a href="https://wa.me/{{ ltrim(BangladeshPhone::toE164($whatsapp), '+') }}" class="ab-wa" target="_blank" rel="noopener"><x-ui-icon name="whatsapp" /><span>{{ __('site.bar.whatsapp') }}</span></a>
+        @endif
+        <a href="{{ localized_route('appointment') }}" class="ab-book"><x-ui-icon name="calendar" /><span>{{ __('site.bar.book') }}</span></a>
+    </nav>
+
+    <script>window.SITE = @json($siteData);</script>
+    <script src="{{ asset_v('assets/js/site.js') }}" defer></script>
 </body>
 </html>

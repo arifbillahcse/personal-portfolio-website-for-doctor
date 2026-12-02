@@ -1,0 +1,186 @@
+<?php
+
+// Interface text for the public site. Content (names, services, bio, …)
+// comes from the database and is edited in the admin panel.
+
+return [
+    'skip' => 'Skip to content',
+    'home' => 'Home',
+    'menu' => 'Menu',
+    'main_nav' => 'Main navigation',
+    'quick_actions' => 'Quick actions',
+
+    'nav' => [
+        'about' => 'About',
+        'services' => 'Services',
+        'chamber' => 'Chamber',
+        'videos' => 'Videos',
+        'reviews' => 'Reviews',
+        'articles' => 'Health tips',
+        'faq' => 'FAQ',
+    ],
+
+    'cta' => [
+        'book' => 'Book appointment',
+        'call' => 'Call now',
+        'call_serial' => 'Call for a serial',
+        'directions' => 'Get directions',
+        'learn_more' => 'Learn more',
+        'all_services' => 'All services',
+        'view_qualifications' => 'View qualifications',
+        'read_more' => 'Read more',
+        'all_articles' => 'All articles',
+        'google_reviews' => 'Read reviews on Google',
+        'back_home' => 'Back to the homepage',
+    ],
+
+    'top' => ['appointment' => 'Appointment:'],
+
+    'status' => [
+        'open' => 'Chamber open now · until :time',
+        'opens_today' => 'Opens today at :time',
+        'opens_tomorrow' => 'Closed now · opens tomorrow at :time',
+        'opens_on' => 'Closed now · opens :day at :time',
+        'closed' => 'Chamber hours',
+    ],
+
+    'days' => [
+        'short' => [0 => 'Sun', 1 => 'Mon', 2 => 'Tue', 3 => 'Wed', 4 => 'Thu', 5 => 'Fri', 6 => 'Sat'],
+        'long' => [0 => 'Sunday', 1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday'],
+    ],
+
+    'hero' => [
+        'lung_title' => 'Breathe easier',
+        'lung_text' => 'Specialist care for asthma, COPD & lung disease',
+    ],
+
+    'creds' => [
+        'eyebrow' => 'Qualifications',
+        'title' => 'Trained at home. Recognised worldwide.',
+        'lead' => 'Medical training in Bangladesh, with international fellowships from Edinburgh, the United States and the World Health Organization (Bangkok).',
+        'stat_qualifications' => 'Degrees & fellowships',
+        'stat_fellowships' => 'International fellowships',
+        'stat_services' => 'Conditions treated',
+        'stat_days' => 'Chamber days a week',
+        'type' => ['degree' => 'Degree', 'fellowship' => 'International fellowship', 'membership' => 'Membership', 'award' => 'Award'],
+        'former' => 'Former',
+        'current' => 'Current',
+    ],
+
+    'services' => [
+        'eyebrow' => 'Services',
+        'title' => 'Conditions treated & consultation',
+        'lead' => 'Focused care for the lungs and airways, together with general internal medicine.',
+        'symptoms' => 'Common symptoms',
+        'cta_title' => 'Need a consultation?',
+        'cta_text' => 'Request a serial online or call the chamber.',
+        'other' => 'Other conditions',
+        'body_pending' => 'Detailed information about this condition will be added soon. For advice about your own situation, please visit the chamber.',
+    ],
+
+    'about' => [
+        'eyebrow' => 'About',
+        'title' => 'A career devoted to chest medicine',
+        'education' => 'Medical education',
+        'fellowships' => 'International fellowships',
+        'today' => 'Today',
+        'seeing_patients' => 'Seeing patients :hours.',
+        'registration' => 'BMDC registration no. :number',
+    ],
+
+    'chamber' => [
+        'eyebrow' => 'Chamber',
+        'title' => 'Visit the chamber',
+        'serial' => 'Serial',
+        'hours' => 'Chamber hours',
+        'closed' => 'Closed',
+        'map_caption' => 'Location',
+    ],
+
+    'videos' => [
+        'eyebrow' => 'Videos',
+        'title' => 'Health talks & interviews',
+        'lead' => 'Selected talks from YouTube and Facebook. Each video loads only when you press play, so the page stays fast on mobile data.',
+        'play' => 'Play video: :title',
+        'empty' => 'Videos will be added soon.',
+    ],
+
+    'reviews' => [
+        'eyebrow' => 'Reviews',
+        'title' => 'What patients say',
+        'stars' => ':count out of 5',
+        'empty' => 'Patient reviews will appear here soon.',
+        'source' => ['google' => 'Google review', 'facebook' => 'Facebook', 'in_person' => 'Patient feedback', 'other' => 'Patient feedback'],
+    ],
+
+    'articles' => [
+        'eyebrow' => 'Health tips',
+        'title' => 'Health articles',
+        'lead' => 'Clear, practical information about lung and chest health, written or reviewed by the doctor.',
+        'reviewed' => 'Medically reviewed by :name on :date',
+        'published' => 'Published :date',
+        'empty' => 'Articles are coming soon.',
+    ],
+
+    'appointment' => [
+        'eyebrow' => 'Appointment',
+        'title' => 'Request a serial',
+        'lead' => 'Send your details and our team will call you to confirm your serial number.',
+        'or_call' => 'Or call directly',
+        'emergency' => '<strong>Emergency?</strong> Do not wait for a serial — call :number or go to the nearest hospital emergency department.',
+        'note' => 'This is a request, not a confirmed appointment.',
+        'success_title' => 'Request received',
+        'success_text' => 'Your reference is :reference. Our team will call you on :phone to confirm your serial number.',
+        'send_another' => 'Send another request',
+    ],
+
+    'form' => [
+        'name' => 'Full name',
+        'phone' => 'Mobile number',
+        'age' => 'Age',
+        'gender' => 'Gender',
+        'select' => 'Select',
+        'male' => 'Male',
+        'female' => 'Female',
+        'other' => 'Other',
+        'date' => 'Preferred date',
+        'chamber' => 'Chamber',
+        'type' => 'Visit type',
+        'new' => 'New patient',
+        'follow_up' => 'Follow-up',
+        'problem' => 'Main problem',
+        'problem_placeholder' => 'e.g. cough for 3 weeks, breathlessness at night',
+        'submit' => 'Send request',
+        'website' => 'Leave this field empty',
+        'err_name' => 'Please enter the patient’s name.',
+        'err_phone' => 'Enter a valid Bangladeshi mobile number (e.g. 01712345678).',
+        'err_date' => 'Please choose a date.',
+        'err_past' => 'Please choose today or a later date.',
+        'err_far' => 'Please choose a date within the next :days days.',
+        'err_closed' => 'The chamber is closed on that day. Please pick another day.',
+        'err_age' => 'Please enter a valid age.',
+        'err_problem' => 'Please keep this under :max characters.',
+        'err_throttle' => 'Too many requests. Please call the chamber instead.',
+    ],
+
+    'faq' => [
+        'eyebrow' => 'FAQ',
+        'title' => 'Before your visit',
+        'lead' => 'Quick answers to the questions patients ask most often.',
+    ],
+
+    'footer' => [
+        'tag' => 'Specialist care for the chest, lungs and airways.',
+        'links' => 'Quick links',
+        'chamber' => 'Chamber',
+        'follow' => 'Follow',
+        'disclaimer' => 'Information on this website is for general awareness and is not a substitute for a medical consultation.',
+    ],
+
+    'bar' => ['call' => 'Call', 'whatsapp' => 'WhatsApp', 'book' => 'Serial'],
+
+    'not_found' => [
+        'title' => 'Page not found',
+        'text' => 'The page you are looking for has moved or no longer exists.',
+    ],
+];

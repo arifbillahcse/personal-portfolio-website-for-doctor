@@ -7,9 +7,9 @@ panel.
 | Phase | Status |
 |---|---|
 | 1. Design prototype | Done. See `prototype/` |
-| 2. Laravel foundation: data model, admin panel, roles, languages, settings, media | **Done** |
-| 3. Public pages built from the prototype design | Next |
-| 4. Serial request form, notifications | |
+| 2. Laravel foundation: data model, admin panel, roles, languages, settings, media | Done |
+| 3. Public pages built from the prototype design, working serial request form | **Done** |
+| 4. Notifications (email/SMS) for serial requests, Cloudflare Turnstile | Next |
 | 5. Videos, reviews, gallery on the site | |
 | 6. SEO: structured data, sitemap, page copy | |
 | 7. QA, performance, security hardening | |
@@ -76,6 +76,29 @@ password from the profile menu.
   language, for the switcher and the hreflang tags.
 - Admin forms show one tab per language. English is required; empty Bangla
   fields fall back to English on the site.
+
+## Public site
+
+| URL (English / Bangla) | Page |
+|---|---|
+| `/` · `/bn` | Home: hero, qualifications, services, career, chamber, videos*, reviews*, serial form, FAQ |
+| `/about` | Biography, portrait, career timeline |
+| `/services`, `/services/{slug}` | All conditions; one page per condition |
+| `/chamber` | Address, weekly hours, live open/closed status, map link |
+| `/videos`, `/reviews` | Shown on the homepage too once content exists (*) |
+| `/articles`, `/articles/{slug}` | Health articles (published and not scheduled) |
+| `/faq`, `/appointment` | FAQ; serial request form |
+
+- Design and motion come from `prototype/`: `public/assets/css/site.css` and
+  `public/assets/js/site.js`, served with `asset_v()` cache-busting. No build step.
+- Interface text is in `lang/en/site.php` and `lang/bn/site.php`; content comes from the admin panel.
+- Rich text from the admin editor is sanitised before display.
+- Videos load as click-to-play thumbnails; YouTube plays through `youtube-nocookie.com`.
+- The serial form validates on the server (Bangladeshi mobile, open chamber day,
+  today to 30 days ahead), has a honeypot field and per-IP rate limits, and does
+  not create duplicates for the same phone and day.
+- Until a real portrait is uploaded in Admin → Profile & photo, the flyer
+  crop in `public/assets/img/doctor-placeholder.webp` is shown.
 
 ## Content model
 

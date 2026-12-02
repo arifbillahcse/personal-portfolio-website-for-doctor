@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Public site — interactions & animations (vanilla JS, no build step).
+   Content and language are rendered by Laravel; this file only adds
+   motion, the live "open now" badge, video embeds and form helpers.
+   Server data arrives in window.SITE (see layouts/site.blade.php).
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SITE = window.SITE || { locale: 'en', schedule: [], strings: {}, days: {}, closedWeekdays: [] };
+  const bn = SITE.locale === 'bn';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+  const toBn = (s) => String(s).replace(/\d/g, (d) => BN_DIGITS[d]);
+  const digits = (s) => (bn ? toBn(s) : String(s));
+
+  /* ---------- 1. Lung / bronchial-tree drawing (seeded) ---------- */
+  const LOBE_L = 'M88 34C66 24 38 46 28 80C18 114 20 150 40 163C58 174 84 166 89 148C93 128 93 80 88 34Z';
+  const LOBE_R = 'M112 34C134 24 162 46 172 80C182 114 180 150 160 163C142 174 116 166 111 148C107 128 107 80 112 34Z';
+  const seeded = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+  function grow(x, y, a, len, depth, max, out, tips, rnd) {
+    const x2 = x + Math.sin(a) * len;
+    const y2 = y + Math.cos(a) * len;
+    const bend = (rnd() - 0.5) * len * 0.3;
+    const cx = (x + x2) / 2 + Math.cos(a) * bend;
+    const cy = (y + y2) / 2 - Math.sin(a) * bend;
+    out.push({ d: `M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, depth });
+    if (depth >= max) { tips.push([x2, y2, depth]); return; }
+    const spread = 0.34 + rnd() * 0.2;
+    const k = 0.7 + rnd() * 0.08;
+    grow(x2, y2, a - spread, len * k, depth + 1, max, out, tips, rnd);
+    grow(x2, y2, a + spread * (0.9 + rnd() * 0.25), len * k, depth + 1, max, out, tips, rnd);
+  }
+
+  function buildLungs(svg, variant) {
+    const rnd = seeded(variant === 'big' ? 1234 : 4242);
+    const maxDepth = variant === 'mini' ? 3 : variant === 'big' ? 5 : 4;
+    const branches = []; const tips = [];
+    grow(84, 86, -0.5, 24, 1, maxDepth, branches, tips, rnd);
+    grow(84, 84, -2.25, 15, 2, maxDepth, branches, tips, rnd);
+    grow(116, 86, 0.5, 24, 1, maxDepth, branches, tips, rnd);
+    grow(116, 84, 2.25, 15, 2, maxDepth, branches, tips, rnd);
+    const uid = Math.random().toString(36).slice(2, 8);
+    const w = (d) => Math.max(0.7, 2.4 - d * 0.38);
+    let html = `<defs><clipPath id="lc-${uid}"><path d="${LOBE_L}"/><path d="${LOBE_R}"/></clipPath></defs><g class="breathe">`;
+    html += `<path class="lobe draw" pathLength="1" style="--dl:.1s" d="${LOBE_L}"/><path class="lobe draw" pathLength="1" style="--dl:.25s" d="${LOBE_R}"/>`;
+    html += `<g clip-path="url(#lc-${uid})">`;
+    branches.forEach((b) => { html += `<path class="airway draw" pathLength="1" stroke-width="${w(b.depth).toFixed(2)}" style="--dl:${(0.7 + b.depth * 0.22).toFixed(2)}s" d="${b.d}"/>`; });
+    tips.forEach(([x, y, d]) => { html += `<circle class="tip" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${variant === 'big' ? 1.3 : 1.9}" style="--dl:${(1.5 + d * 0.15).toFixed(2)}s"/>`; });
+    html += '</g><path class="trachea draw" pathLength="1" style="--dl:0s" d="M100 4V64"/>';
+    html += '<path class="trachea draw" pathLength="1" style="--dl:.45s" d="M100 64C97 74 91 80 84 86"/>';
+    html += '<path class="trachea draw" pathLength="1" style="--dl:.45s" d="M100 64C103 74 109 80 116 86"/></g>';
+    svg.classList.add('lungs');
+    svg.innerHTML = html;
+  }
+  $$('svg[data-lungs]').forEach((svg) => buildLungs(svg, svg.dataset.lungs || 'card'));
+
+  /* ---------- 2. Hero title: masked word-by-word rise ---------- */
+  const UNDERLINE = '<svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C42 3 92 2 140 5S188 9 197 4"/></svg>';
+  function splitWords(el) {
+    const label = el.textContent.trim().replace(/\s+/g, ' ');
+    const words = label.split(' ');
+    el.innerHTML = '';
+    words.forEach((word, i) => {
+      const w = document.createElement('span'); w.className = 'w';
+      const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', i);
+      if (i === words.length - 1 && words.length > 1) {
+        const em = document.createElement('em'); em.textContent = word; em.insertAdjacentHTML('beforeend', UNDERLINE); wi.appendChild(em);
+      } else { wi.textContent = word; }
+      w.appendChild(wi); el.appendChild(w);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    el.setAttribute('aria-label', label);
+  }
+  $$('[data-split]').forEach(splitWords);
+
+  /* ---------- 3. Live chamber status (Asia/Dhaka) ---------- */
+  function timeLabel(hhmm) {
+    const [h, m] = hhmm.slice(0, 5).split(':').map(Number);
+    const h12 = h % 12 || 12;
+    const mm = String(m).padStart(2, '0');
+    if (bn) {
+      const period = h < 4 ? 'রাত' : h < 6 ? 'ভোর' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকাল' : h < 20 ? 'সন্ধ্যা' : 'রাত';
+      return `${period} ${toBn(m === 0 ? `${h12}টা` : `${h12}:${mm}`)}`;
+    }
+    return `${m === 0 ? h12 : `${h12}:${mm}`} ${h < 12 ? 'AM' : 'PM'}`;
+  }
+  function dhakaNow() {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: SITE.timezone || 'Asia/Dhaka', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value;
+    return {
+      day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday')),
+      time: `${get('hour')}:${get('minute')}`,
+      iso: `${get('year')}-${get('month')}-${get('day')}`,
+    };
+  }
+  const hoursFor = (day) => {
+    const s = (SITE.schedule || []).find((x) => Number(x.day) === day);
+    return s ? { opens: s.opens.slice(0, 5), closes: s.closes.slice(0, 5) } : null;
+  };
+  const fill = (tpl, vars) => Object.keys(vars).reduce((t, k) => t.replace(`:${k}`, vars[k]), tpl);
+  function updateStatus() {
+    if (!SITE.schedule || !SITE.schedule.length) return;
+    const { day, time } = dhakaNow();
+    const t = SITE.strings;
+    const today = hoursFor(day);
+    let text; let open = false;
+    if (today && time >= today.opens && time < today.closes) { open = true; text = fill(t.open, { time: timeLabel(today.closes) }); }
+    else if (today && time < today.opens) text = fill(t.opens_today, { time: timeLabel(today.opens) });
+    else {
+      for (let o = 1; o <= 7; o += 1) {
+        const d = (day + o) % 7; const h = hoursFor(d);
+        if (h) { text = o === 1 ? fill(t.opens_tomorrow, { time: timeLabel(h.opens) }) : fill(t.opens_on, { day: SITE.days[d], time: timeLabel(h.opens) }); break; }
+      }
+    }
+    if (!text) return;
+    $$('[data-status]').forEach((s) => { s.classList.toggle('is-open', open); const el = $('.status-text', s); if (el) el.textContent = text; });
+    $$('[data-week] li').forEach((li) => li.classList.toggle('is-today', Number(li.dataset.day) === day));
+  }
+
+  /* ---------- 4. Counters ---------- */
+  function runCounter(el) {
+    const target = Number(el.dataset.count);
+    if (reduceMotion || !target) { el.textContent = digits(target); return; }
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / 1400);
+      el.textContent = digits(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = digits(0);
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- 5. Scroll reveals ---------- */
+  $$('[data-stagger]').forEach((g) => Array.from(g.children).forEach((c, i) => c.style.setProperty('--i', i)));
+  function settle(el) {
+    const kids = el.hasAttribute('data-stagger') ? el.children.length : 1;
+    const delay = parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0;
+    setTimeout(() => { el.removeAttribute('data-reveal'); el.removeAttribute('data-stagger'); }, reduceMotion ? 0 : delay * 1000 + kids * 80 + 1100);
+  }
+  function reveal(el) {
+    el.classList.add('is-in');
+    if (el.matches('[data-lungs]')) el.classList.add('is-drawn');
+    $$('svg[data-lungs]', el).forEach((s) => s.classList.add('is-drawn'));
+    $$('[data-count]', el).forEach(runCounter);
+    if (el.matches('[data-reveal], [data-stagger]') && !el.classList.contains('hero-title')) settle(el);
+  }
+  const watched = $$('[data-reveal], [data-stagger], [data-hero-visual], .big-tree, .map-card, .thumb-art');
+  if (reduceMotion || !('IntersectionObserver' in window)) watched.forEach(reveal);
+  else {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    watched.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- 6. Scroll-linked: header, progress, timeline ---------- */
+  const header = $('[data-header]');
+  const progress = $('.scroll-progress');
+  const timeline = $('[data-timeline]');
+  const tItems = timeline ? $$('li', timeline) : [];
+  let ticking = false;
+  function onScroll() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (header) header.classList.toggle('is-scrolled', y > 8);
+    if (progress) progress.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : 0);
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      const focus = window.innerHeight * 0.6;
+      timeline.style.setProperty('--p', Math.min(1, Math.max(0, (focus - r.top) / r.height)).toFixed(4));
+      tItems.forEach((li) => li.classList.toggle('is-active', li.getBoundingClientRect().top + 30 < focus));
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  /* ---------- 7. Pointer effects (desktop) ---------- */
+  if (finePointer && !reduceMotion) {
+    $$('.magnetic').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(1)}px, ${(((e.clientY - r.top) / r.height - 0.5) * 8).toFixed(1)}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+    $$('.svc-card').forEach((card) => card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }));
+  }
+  $$('.svc-icon :is(path, circle)').forEach((p) => p.setAttribute('pathLength', '1'));
+
+  /* ---------- 8. Mobile menu ---------- */
+  const menuBtn = $('[data-menu-toggle]');
+  const menu = $('#mobile-menu');
+  if (menuBtn && menu) {
+    const setMenu = (open) => { menuBtn.setAttribute('aria-expanded', String(open)); menu.hidden = !open; };
+    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  }
+
+  /* ---------- 9. Reviews marquee: duplicate for a seamless loop ---------- */
+  const track = $('.marquee-track');
+  if (track && !reduceMotion && track.children.length > 2) {
+    Array.from(track.children).forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); track.appendChild(k); });
+  } else if (track) { track.classList.add('is-static'); }
+
+  /* ---------- 10. Video facades → privacy-friendly embeds on click ---------- */
+  $$('[data-video]').forEach((btn) => btn.addEventListener('click', () => {
+    const { platform, videoId, videoUrl } = btn.dataset;
+    let src = '';
+    if (platform === 'youtube' && videoId) src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+    if (platform === 'facebook' && videoUrl) src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(videoUrl)}&autoplay=1&show_text=false`;
+    if (!src) { window.open(videoUrl, '_blank', 'noopener'); return; }
+    const frame = document.createElement('iframe');
+    frame.src = src;
+    frame.title = btn.getAttribute('aria-label') || 'Video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.className = 'video-frame';
+    btn.replaceWith(frame);
+  }));
+
+  /* ---------- 11. Appointment form helpers (server validates too) ---------- */
+  const form = $('[data-form]');
+  if (form) {
+    const dateInput = $('input[name="preferred_date"]', form);
+    const t = SITE.strings;
+    const setErr = (name, msg) => {
+      const slot = $(`[data-err="${name}"]`, form);
+      if (!slot) return !msg;
+      slot.textContent = msg || '';
+      slot.closest('.field').classList.toggle('has-error', Boolean(msg));
+      return !msg;
+    };
+    if (dateInput && !dateInput.min) dateInput.min = dhakaNow().iso;
+    form.addEventListener('submit', (e) => {
+      const phone = String($('input[name="phone"]', form).value || '')
+        .replace(/[০-৯]/g, (d) => BN_DIGITS.indexOf(d)).replace(/[\s-]/g, '').replace(/^(\+?88|0088)/, '');
+      const date = dateInput ? dateInput.value : '';
+      let ok = setErr('patient_name', $('input[name="patient_name"]', form).value.trim().length < 2 ? t.err_name : '');
+      ok = setErr('phone', /^01[3-9]\d{8}$/.test(phone) ? '' : t.err_phone) && ok;
+      let dateMsg = '';
+      if (!date) dateMsg = t.err_date;
+      else if (dateInput.min && date < dateInput.min) dateMsg = t.err_past;
+      else if ((SITE.closedWeekdays || []).includes(new Date(`${date}T12:00:00`).getDay())) dateMsg = t.err_closed;
+      ok = setErr('preferred_date', dateMsg) && ok;
+      if (!ok) {
+        e.preventDefault();
+        const bad = $('.field.has-error input', form);
+        if (bad) bad.focus();
+        return;
+      }
+      const submit = $('button[type="submit"]', form);
+      if (submit) { submit.disabled = true; submit.classList.add('is-loading'); }
+    });
+  }
+  const success = $('[data-success]');
+  if (success) success.focus();
+
+  /* ---------- Boot ---------- */
+  onScroll();
+  updateStatus();
+  setInterval(updateStatus, 60 * 1000);
+})();

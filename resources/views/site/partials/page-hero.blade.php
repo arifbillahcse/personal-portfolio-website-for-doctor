@@ -1,0 +1,19 @@
+{{-- Inner page header. Params: $title, $lead (optional), $crumbs (optional: [label => url]) --}}
+<section class="page-hero">
+    <svg class="airflow" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-60 300 C 260 220, 520 380, 860 290 S 1300 160, 1520 230"/>
+        <path class="streak" pathLength="1000" d="M-60 300 C 260 220, 520 380, 860 290 S 1300 160, 1520 230"/>
+    </svg>
+    <div class="container">
+        <ol class="breadcrumb" data-reveal>
+            <li><a href="{{ localized_route('home') }}">{{ __('site.home') }}</a></li>
+            @foreach ($crumbs ?? [] as $label => $url)
+                <li>@if ($url)<a href="{{ $url }}">{{ $label }}</a>@else<span aria-current="page">{{ $label }}</span>@endif</li>
+            @endforeach
+        </ol>
+        <h1 data-reveal style="--d:.05s">{{ $title }}</h1>
+        @isset($lead)
+            <p class="lead" data-reveal style="--d:.15s">{{ $lead }}</p>
+        @endisset
+    </div>
+</section>

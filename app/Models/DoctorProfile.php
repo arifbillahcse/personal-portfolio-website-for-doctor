@@ -33,6 +33,14 @@ class DoctorProfile extends Model implements HasMedia
         ]);
     }
 
+    /** Portrait URL (resized WebP), or the flyer crop until a real photo is uploaded. */
+    public function portraitUrl(string $conversion = 'large'): string
+    {
+        $media = $this->getFirstMedia('portrait');
+
+        return $media ? $media->getUrl($conversion) : asset('assets/img/doctor-placeholder.webp');
+    }
+
     public function fullName(): string
     {
         return trim($this->title_prefix.' '.$this->name);

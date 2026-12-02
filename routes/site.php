@@ -1,10 +1,23 @@
 <?php
 
-use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\AppointmentController;
+use App\Http\Controllers\Site\ArticleController;
+use App\Http\Controllers\Site\PageController;
+use App\Http\Controllers\Site\ServiceController;
 use Illuminate\Support\Facades\Route;
 
-// Public pages. Registered once per locale by routes/web.php.
-// Phase 3 adds: about, services, services/{service}, chamber, videos,
-// reviews, articles, articles/{article}, faq, contact, appointment.
+// Public pages. Registered once per locale by routes/web.php, so every
+// name here exists as "en.*" and "bn.*". Use localized_route('…') in views.
 
-Route::get('/', HomeController::class)->name('home');
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('about', [PageController::class, 'about'])->name('about');
+Route::get('services', [ServiceController::class, 'index'])->name('services.index');
+Route::get('services/{slug}', [ServiceController::class, 'show'])->name('services.show')->where('slug', '[a-z0-9-]+');
+Route::get('chamber', [PageController::class, 'chamber'])->name('chamber');
+Route::get('videos', [PageController::class, 'videos'])->name('videos');
+Route::get('reviews', [PageController::class, 'reviews'])->name('reviews');
+Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('articles.show')->where('slug', '[a-z0-9-]+');
+Route::get('faq', [PageController::class, 'faq'])->name('faq');
+Route::get('appointment', [AppointmentController::class, 'create'])->name('appointment');
+Route::post('appointment', [AppointmentController::class, 'store'])->name('appointment.store')->middleware('throttle:appointments');

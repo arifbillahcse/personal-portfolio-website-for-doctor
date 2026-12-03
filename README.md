@@ -12,8 +12,8 @@ panel.
 | 4. Staff email, patient confirmation SMS, Cloudflare Turnstile | Done |
 | 5. Photo gallery with lightbox, bulk upload, review summary, Google review QR poster | Done |
 | 6. SEO: structured data, sitemap, robots.txt, bilingual condition pages | Done |
-| 7. Performance, accessibility, security hardening | **Done** |
-| 8. Deployment | Next |
+| 7. Performance, accessibility, security hardening | Done |
+| 8. Deployment kit, backups, launch check, CI | **Done** (server setup pending: see `docs/DEPLOYMENT.md`) |
 
 ## Stack
 
@@ -252,11 +252,28 @@ guest), bilingual routing, hreflang and noindex, admin forms (bilingual save,
 required English, review consent, phone bookings, confirm action), phone and
 YouTube URL parsing, opening hours in Dhaka time, and data pruning.
 
-## Production notes (detailed in Phase 8)
+## Production
 
-- `php artisan schedule:run` every minute (cron) for pruning.
-- A queue worker (Supervisor) for image conversions and, from Phase 4, emails.
-- `php artisan storage:link`; `php artisan optimize` on each deploy.
+Full step-by-step guide: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (Ubuntu + Nginx + PHP 8.3-FPM + MySQL, Cloudflare, CloudPanel notes, launch checklist).
+
+| File | Purpose |
+|---|---|
+| `deploy/nginx/doctor-site.conf` | Nginx site: HTTPS, gzip, long caching for `/assets` and `/fonts`, PHP only via `index.php` |
+| `deploy/supervisor/doctor-site-worker.conf` | Queue worker (emails, SMS, photo resizing) |
+| `deploy/cron/doctor-site` | Scheduler: backups, pruning, heartbeat |
+| `deploy/deploy.sh` | Update in place: maintenance mode → pull (fast-forward only) → composer → migrate → caches → worker restart → live → `site:check` |
+| `deploy/scripts/cloudflare-real-ip.sh` | Real visitor IPs behind Cloudflare, from Cloudflare's official IP lists |
+| `.github/workflows/tests.yml` | Pint and the test suite on every push to `main` |
+
+- **`php artisan site:check`:** launch and health checklist. `FAIL` means it must
+  be fixed (exit code 1); `WARN` lines are to-dos. It covers env, database,
+  migrations, storage link, cron heartbeat, queue backlog, failed jobs,
+  backups, fonts, admin user, portrait, doctor review and indexing.
+- **Backups (`spatie/laravel-backup`):** nightly at 02:30 Dhaka time. The
+  database and uploaded photos go into an AES-256 encrypted zip
+  (`BACKUP_ARCHIVE_PASSWORD`), stored on the `backups` disk plus any
+  off-server disks in `BACKUP_DISKS`. Failures are emailed to
+  `BACKUP_NOTIFY_EMAIL`. Restore uses 7-Zip (see the guide).
 
 ## Repository layout
 

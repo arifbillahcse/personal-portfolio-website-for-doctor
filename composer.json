@@ -16,6 +16,7 @@
         "filament/spatie-laravel-settings-plugin": "^5.12",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
+        "spatie/laravel-backup": "^10.0",
         "spatie/laravel-medialibrary": "^11.23",
         "spatie/laravel-settings": "^3.10",
         "spatie/laravel-translatable": "^6.11"

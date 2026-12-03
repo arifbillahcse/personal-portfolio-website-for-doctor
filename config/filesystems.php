@@ -38,6 +38,13 @@ return [
             'report' => false,
         ],
 
+        // Daily backups (config/backup.php). Kept outside public/, never web-served.
+        'backups' => [
+            'driver' => 'local',
+            'root' => storage_path('app/backups'),
+            'throw' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

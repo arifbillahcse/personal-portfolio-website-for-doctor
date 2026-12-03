@@ -1,0 +1,9 @@
+# Laravel scheduler: old-request pruning, daily backups, backup checks.
+#
+# Install (runs as the web user, same as the queue worker):
+#   sudo cp deploy/cron/doctor-site /etc/cron.d/doctor-site
+#   (edit the path and user if different)
+#
+# Check it runs: `php artisan site:check` reports when the scheduler last ran.
+
+* * * * * www-data cd /var/www/doctor-site && /usr/bin/php artisan schedule:run >> /dev/null 2>&1

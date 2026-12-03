@@ -88,6 +88,11 @@ class DailySerialList extends Page
             'day' => $day,
             'listed' => $listed,
             'pendingCount' => $requests->where('status', AppointmentStatus::Pending)->count(),
+            'patientCancelled' => $requests
+                ->where('status', AppointmentStatus::Cancelled)
+                ->whereNotNull('cancelled_by_patient_at')
+                ->sortBy('serial_number')
+                ->values(),
             'chamber' => $chamber,
             'hours' => $chamber?->hoursFor($day->dayOfWeek),
             'closed' => $chamber && ! $chamber->isOpenOn($day->dayOfWeek),

@@ -9,7 +9,7 @@ and routine work: [`MAINTENANCE.md`](MAINTENANCE.md).
 | Area | Delivered |
 |---|---|
 | Public site | English at `/` and Bangla at `/bn`: home, about, 10 condition pages, chamber with live open/closed status, videos, reviews, gallery, health articles, FAQ |
-| Serial requests | Form on every page; reference `SR-YYMMDD-XXXX`; staff email; patient SMS on confirmation; patient can check status at `/serial-status` |
+| Serial requests | Form on every page; reference `SR-YYMMDD-XXXX`; staff email; patient SMS on confirmation; reminder SMS the evening before with a cancel link; patient can check status at `/serial-status` |
 | Reception | Appointments list, phone bookings, Confirm / Seen actions, printable daily serial list (A4) |
 | Admin | Filament panel at `/admin`: all content in both languages, photos, settings, users. Roles `admin` and `staff` |
 | SEO | Structured data (Physician, MedicalClinic, FAQ, articles), sitemap, robots.txt, hreflang, social share card, local SEO plan |
@@ -65,7 +65,8 @@ with the client. The client owns them, not the developer.
    FAIL.
 2. Log in as admin and clear the **Before launch** list, except indexing.
 3. Send a test serial request from a phone. Check the staff email arrives,
-   confirm it in admin and check the SMS.
+   confirm it in admin and check the SMS. For a test reminder, confirm a
+   serial for tomorrow and run `php artisan site:send-reminders --dry-run`.
 4. Turn on **Allow Google to index this website** (Admin → Settings → SEO).
 5. Submit `https://<domain>/sitemap.xml` in Search Console.
 6. Check the share preview by pasting the domain into a WhatsApp chat and

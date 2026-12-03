@@ -14,6 +14,16 @@
         </div>
     @endif
 
+    @if ($patientCancelled->isNotEmpty())
+        <div class="no-print dsl-note">
+            Cancelled by the patient (reminder SMS link):
+            @foreach ($patientCancelled as $c)
+                <strong>serial {{ $c->serial_number ?? '—' }}</strong> ({{ $c->reference }}){{ $loop->last ? '.' : ',' }}
+            @endforeach
+            These serials are free for other patients.
+        </div>
+    @endif
+
     <div class="dsl-sheet">
         <header>
             <div>

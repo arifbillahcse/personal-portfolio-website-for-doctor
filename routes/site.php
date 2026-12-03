@@ -3,6 +3,7 @@
 use App\Http\Controllers\Site\AppointmentController;
 use App\Http\Controllers\Site\ArticleController;
 use App\Http\Controllers\Site\PageController;
+use App\Http\Controllers\Site\SerialManageController;
 use App\Http\Controllers\Site\SerialStatusController;
 use App\Http\Controllers\Site\ServiceController;
 use Illuminate\Support\Facades\Route;
@@ -26,3 +27,6 @@ Route::get('appointment', [AppointmentController::class, 'create'])->name('appoi
 Route::post('appointment', [AppointmentController::class, 'store'])->name('appointment.store')->middleware('throttle:appointments');
 Route::get('serial-status', [SerialStatusController::class, 'show'])->name('serial-status');
 Route::post('serial-status', [SerialStatusController::class, 'lookup'])->name('serial-status.lookup')->middleware('throttle:serial-status');
+// Short link in the reminder SMS: see the serial, cancel if the patient cannot come.
+Route::get('r/{token}', [SerialManageController::class, 'show'])->name('serial.manage')->where('token', '[a-z0-9]{10}')->middleware('throttle:serial-manage');
+Route::post('r/{token}', [SerialManageController::class, 'cancel'])->name('serial.manage.cancel')->where('token', '[a-z0-9]{10}')->middleware('throttle:serial-manage');

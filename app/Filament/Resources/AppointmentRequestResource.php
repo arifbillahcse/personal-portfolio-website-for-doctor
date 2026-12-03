@@ -112,10 +112,14 @@ class AppointmentRequestResource extends Resource
                 TextColumn::make('phone')->searchable()
                     ->url(fn (AppointmentRequest $r) => 'tel:'.BangladeshPhone::toE164($r->phone)),
                 TextColumn::make('preferred_date')->label('Preferred day')->date('D, d M')->sortable(),
-                TextColumn::make('status')->badge()->sortable(),
+                TextColumn::make('status')->badge()->sortable()
+                    ->description(fn (AppointmentRequest $r) => $r->cancelled_by_patient_at ? 'by patient (SMS link)' : null),
                 TextColumn::make('serial_number')->label('Serial')->placeholder('—')
-                    ->icon(fn (AppointmentRequest $r) => $r->confirmation_sms_sent_at ? Heroicon::OutlinedChatBubbleBottomCenterText : null)
-                    ->tooltip(fn (AppointmentRequest $r) => $r->confirmation_sms_sent_at ? 'SMS sent '.$r->confirmation_sms_sent_at->diffForHumans() : null),
+                    ->icon(fn (AppointmentRequest $r) => $r->confirmation_sms_sent_at || $r->reminder_sms_sent_at ? Heroicon::OutlinedChatBubbleBottomCenterText : null)
+                    ->tooltip(fn (AppointmentRequest $r) => collect([
+                        $r->confirmation_sms_sent_at ? 'Confirmation SMS sent '.$r->confirmation_sms_sent_at->diffForHumans() : null,
+                        $r->reminder_sms_sent_at ? 'Reminder SMS sent '.$r->reminder_sms_sent_at->diffForHumans() : null,
+                    ])->filter()->implode(' · ') ?: null),
                 TextColumn::make('created_at')->label('Received')->since()->sortable(),
             ])
             ->filters([

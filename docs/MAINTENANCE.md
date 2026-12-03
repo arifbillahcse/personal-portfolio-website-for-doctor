@@ -8,6 +8,7 @@ server in the app directory (`/var/www/doctor-site`).
 | When (Dhaka time) | What |
 |---|---|
 | Every minute | Scheduler heartbeat (checked by `site:check`) |
+| Every 15 minutes | Reminder SMS for tomorrow's confirmed patients, only in the evening window set in admin and only when switched on |
 | 02:30 daily | Encrypted backup: database + uploaded photos |
 | 03:15 daily | Delete finished serial requests older than 365 days |
 | 03:30 daily | Remove old backups (keeps 7 days in full, then daily/weekly/monthly) |

@@ -175,6 +175,21 @@ return [
         'another' => 'Check another serial',
     ],
 
+    'serial_manage' => [
+        'title' => 'Your serial',
+        'lead' => 'Details of your serial at the chamber.',
+        'confirmed' => 'Your serial number is :serial.',
+        'cant_come' => 'Can’t come? Please cancel, so another patient can have your serial.',
+        'confirm' => 'I cannot come on :date. Cancel my serial.',
+        'err_confirm' => 'Tick the box to confirm that you want to cancel.',
+        'cancel' => 'Cancel my serial',
+        'cancelled_now' => 'Your serial has been cancelled. Thank you for letting us know.',
+        'cancelled' => 'This serial has been cancelled.',
+        'inactive' => 'This link is no longer active.',
+        'book_again' => 'To get a new serial, send a request or call :phone.',
+        'change' => 'To change the day instead, call :phone.',
+    ],
+
     'form' => [
         'name' => 'Full name',
         'phone' => 'Mobile number',
@@ -228,7 +243,11 @@ return [
     ],
 
     'sms' => [
-        // Keep short: one SMS is 160 Latin or 70 Bangla characters.
+        // Keep short: one SMS is 160 Latin or 70 Bangla characters (67 per part
+        // when longer). Reminders must stay within 2 Bangla parts (134).
         'confirmed' => 'Serial confirmed: no. :serial, :date, from :time at :place. Ref :reference. To change, call :phone',
+        'confirmed_no_time' => 'Serial confirmed: no. :serial, :date at :place. Ref :reference. To change, call :phone',
+        'reminder' => 'Reminder: your serial no. :serial is tomorrow (:date) from :time. Can\'t come? Cancel: :link',
+        'reminder_no_time' => 'Reminder: your serial no. :serial is tomorrow (:date). Can\'t come? Cancel: :link',
     ],
 ];

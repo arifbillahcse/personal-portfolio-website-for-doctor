@@ -25,6 +25,12 @@ class GeneralSettings extends Settings
     /** Text patients their serial number when staff confirm (needs an SMS gateway). */
     public bool $sms_confirmations_enabled;
 
+    /** Text confirmed patients a reminder the evening before their visit. */
+    public bool $sms_reminders_enabled;
+
+    /** When reminders start going out, "HH:MM" in Dhaka time. */
+    public string $sms_reminder_time;
+
     public ?string $facebook_url;
 
     public ?string $youtube_url;

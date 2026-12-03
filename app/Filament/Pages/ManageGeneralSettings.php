@@ -5,11 +5,13 @@ namespace App\Filament\Pages;
 use App\Filament\Concerns\AdminOnly;
 use App\Settings\GeneralSettings;
 use BackedEnum;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use UnitEnum;
@@ -50,10 +52,21 @@ class ManageGeneralSettings extends SettingsPage
                     ->helperText('Staff who should get an email for each website request.'),
             ]),
             Section::make('SMS to patients')
-                ->description('When on, the "Confirm" button in Serial requests can text the patient their serial number. Needs an SMS gateway set up on the server (SMS_DRIVER=http in .env); each message costs money.')
+                ->description('Needs an SMS gateway set up on the server (SMS_DRIVER=http in .env). '.(config('sms.driver') === 'http' ? 'Gateway: configured.' : 'Gateway: not configured — messages are only written to the log.').' Each message costs money.')
+                ->columns(2)
                 ->schema([
                     Toggle::make('sms_confirmations_enabled')->label('Offer confirmation SMS')
-                        ->helperText(config('sms.driver') === 'http' ? 'Gateway: configured.' : 'Gateway: not configured — messages are only written to the log.'),
+                        ->helperText('The "Confirm" button in Serial requests can text the patient their serial number.')
+                        ->columnSpanFull(),
+                    Toggle::make('sms_reminders_enabled')->label('Send a reminder the evening before')
+                        ->helperText('Confirmed patients get their serial number, the time and a link to cancel if they cannot come. Bangla texts are 2 SMS parts.')
+                        ->live(),
+                    Select::make('sms_reminder_time')->label('Start sending at (Dhaka time)')
+                        ->options(['17:00' => '5:00 PM', '18:00' => '6:00 PM', '19:00' => '7:00 PM', '20:00' => '8:00 PM', '21:00' => '9:00 PM'])
+                        ->required()
+                        ->selectablePlaceholder(false)
+                        ->visible(fn (Get $get) => (bool) $get('sms_reminders_enabled'))
+                        ->helperText('Patients who got their confirmation SMS the same day are not texted again.'),
                 ]),
             Section::make('Links')->columns(2)->schema([
                 TextInput::make('facebook_url')->label('Facebook page')->url(),

@@ -27,6 +27,9 @@ class AppointmentRequest extends Model
         return [
             'preferred_date' => 'date',
             'confirmed_at' => 'datetime',
+            'confirmation_sms_sent_at' => 'datetime',
+            'reminder_sms_sent_at' => 'datetime',
+            'cancelled_by_patient_at' => 'datetime',
             'status' => AppointmentStatus::class,
             'visit_type' => VisitType::class,
             'gender' => Gender::class,
@@ -71,6 +74,36 @@ class AppointmentRequest extends Model
     public function handler(): BelongsTo
     {
         return $this->belongsTo(User::class, 'handled_by');
+    }
+
+    /**
+     * The code in the reminder SMS link (/r/{token}). 10 characters from a
+     * 31-character alphabet without look-alikes (about 50 bits), and the page is
+     * rate-limited, so it cannot be guessed.
+     */
+    public function manageToken(): string
+    {
+        if ($this->manage_token === null) {
+            do {
+                $token = collect(range(1, 10))
+                    ->map(fn () => Str::of('abcdefghjkmnpqrstuvwxyz23456789')->charAt(random_int(0, 30)))
+                    ->implode('');
+            } while (static::query()->where('manage_token', $token)->exists());
+
+            // Only set it if no other process did first, then use whichever won.
+            static::query()->whereKey($this->getKey())->whereNull('manage_token')->update(['manage_token' => $token]);
+            $this->manage_token = static::query()->whereKey($this->getKey())->value('manage_token');
+            $this->syncOriginalAttribute('manage_token');
+        }
+
+        return $this->manage_token;
+    }
+
+    /** Whether the patient may still cancel from the SMS link: confirmed, and the visit is today or later. */
+    public function isCancellableByPatient(): bool
+    {
+        return $this->status === AppointmentStatus::Confirmed
+            && $this->preferred_date->toDateString() >= now(config('site.timezone'))->toDateString();
     }
 
     public function scopePending(Builder $query): Builder

@@ -67,6 +67,12 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
+        // Reminder SMS links: plenty for a patient, far too few to guess codes.
+        RateLimiter::for('serial-manage', fn (Request $request) => [
+            Limit::perMinute(20)->by('sm:'.$request->ip()),
+            Limit::perDay(200)->by('sm-day:'.$request->ip()),
+        ]);
+
         RateLimiter::for('appointments', function (Request $request) {
             $tooMany = fn () => back()->withInput()->withErrors(['form' => __('site.form.err_throttle')]);
 

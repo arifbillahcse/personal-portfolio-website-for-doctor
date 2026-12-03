@@ -16,7 +16,8 @@ panel.
 | 8. Deployment kit, backups, launch check, CI | Done (server setup pending: see `docs/DEPLOYMENT.md`) |
 | 9. Growth & handover: draft articles, conversion tracking, monthly report, guides | Done |
 | 10. Reception tools: patient serial status page, printable daily serial list | Done |
-| 11. Polish & handover: icons, share card, dashboard, handover guide | **Done**. See [`docs/HANDOVER.md`](docs/HANDOVER.md) |
+| 11. Polish & handover: icons, share card, dashboard, handover guide | Done. See [`docs/HANDOVER.md`](docs/HANDOVER.md) |
+| 12. Reminder SMS the evening before, with a cancel link for the patient | **Done** |
 
 ## Stack
 
@@ -145,6 +146,36 @@ password from the profile menu.
   is set in Settings → Contact & links.
 - `APP_URL` must match the real domain, because image URLs are built from it.
 
+## Reminder SMS (Phase 12)
+
+- **What the patient gets:** the evening before the visit, a text with the
+  serial number, day, start time and a short link (`/r/{code}`, `/bn/r/{code}`).
+  Example (2 SMS parts in Bangla, 1 in English):
+  > রিমাইন্ডার: আগামীকাল (৬ ডিসেম্বর) বিকাল ৪টা থেকে সিরিয়াল নং ১২। আসতে না পারলে বাতিল: https://example.com/bn/r/k3q8x2m7pa
+- **When:** `site:send-reminders` runs every 15 minutes. It sends from the time
+  set in admin (5–9 PM, default 7 PM) for 3 hours, never after 22:30.
+  - Each visit gets at most one reminder, even if the gateway fails or two
+    servers run the scheduler (cache lock plus `reminder_sms_sent_at`).
+  - Patients who got their confirmation SMS the same day are skipped.
+  - `php artisan site:send-reminders --dry-run` lists who would be texted and
+    the exact text.
+- **Cancel link page:**
+  - Shows the serial, day, time and chamber, but never the name, phone or problem.
+  - Cancelling needs a POST with a ticked box, so link previews in WhatsApp or
+    Messenger and accidental taps cannot cancel.
+  - The link stops working once the visit day has passed or the patient is
+    marked seen. The 10-character code (about 50 bits) is rate-limited to
+    20 requests per minute and 200 per day per IP.
+- **Staff side:**
+  - A patient cancellation sets the request to Cancelled, adds a staff note
+    and emails the staff list.
+  - It shows as "by patient (SMS link)" in Serial requests and as a note on
+    the daily serial list, so the serial can be given to someone else.
+  - The monthly report counts reminders sent and patient cancellations.
+- **Cost:** with about 30 confirmed patients a day, reminders add about 60
+  Bangla SMS parts a day. Keep the domain under 24 characters so a Bangla
+  reminder stays at 2 parts.
+
 ## Polish and handover (Phase 11)
 
 - **Icons:** SVG favicon, `favicon.ico`, Apple touch icon and a web app
@@ -203,6 +234,8 @@ password from the profile menu.
 |---|---|---|
 | Email to staff | Each new website request (not duplicates, not phone bookings) | Recipients in Admin → Settings → Contact & links; a mailer in `.env` (`MAIL_*`) |
 | SMS to the patient | Only when staff press **Confirm** and leave "Text the serial number" ticked | Turn on in Admin → Settings → Contact & links; gateway in `.env` (`SMS_*`) |
+| Reminder SMS | The evening before the visit, to confirmed patients, with a cancel link | Turn on and pick the time in Admin → Settings → Contact & links |
+| Email to staff | When a patient cancels from the reminder link | Same recipients as new requests |
 | Cloudflare Turnstile | Every form submission, when keys are set | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` |
 
 - Both email and SMS go through the **queue**, so production needs a queue worker (Phase 8).

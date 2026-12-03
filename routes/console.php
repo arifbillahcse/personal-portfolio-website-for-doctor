@@ -13,6 +13,10 @@ Schedule::command('backup:run')->dailyAt('02:30')->timezone(config('site.timezon
 Schedule::command('backup:clean')->dailyAt('03:30')->timezone(config('site.timezone'));
 Schedule::command('backup:monitor')->dailyAt('09:00')->timezone(config('site.timezone'));
 
+// Evening-before reminder SMS to confirmed patients. The action itself
+// checks the on/off setting and the sending window (Admin → Settings).
+Schedule::command('site:send-reminders')->everyFifteenMinutes()->timezone(config('site.timezone'))->onOneServer()->withoutOverlapping();
+
 // Monthly report to the staff email list (counts only, no patient data).
 Schedule::command('site:report --email')->monthlyOn(1, '09:10')->timezone(config('site.timezone'));
 

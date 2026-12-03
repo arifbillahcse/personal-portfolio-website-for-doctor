@@ -60,6 +60,8 @@ final class MonthlyReport
             'Bangla page' => (clone $base)->where('locale', 'bn')->count(),
             'English page' => (clone $base)->where('locale', 'en')->count(),
             'Confirmation SMS sent' => (clone $base)->whereNotNull('confirmation_sms_sent_at')->count(),
+            'Reminder SMS sent' => (clone $base)->whereNotNull('reminder_sms_sent_at')->count(),
+            'Cancelled by patient (SMS link)' => (clone $base)->whereNotNull('cancelled_by_patient_at')->count(),
         ];
     }
 

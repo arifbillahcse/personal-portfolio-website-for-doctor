@@ -45,6 +45,17 @@ class AppServiceProvider extends ServiceProvider
 
         // Public serial-request form: a few per IP, so a bot cannot flood
         // the reception desk with fake requests.
+        // Serial status lookups: enough for a patient, too few to guess
+        // reference/phone pairs.
+        RateLimiter::for('serial-status', function (Request $request) {
+            $tooMany = fn () => back()->withInput()->withErrors(['reference' => __('site.form.err_throttle')]);
+
+            return [
+                Limit::perMinute(10)->by('ss:'.$request->ip())->response($tooMany),
+                Limit::perDay(60)->by('ss-day:'.$request->ip())->response($tooMany),
+            ];
+        });
+
         RateLimiter::for('appointments', function (Request $request) {
             $tooMany = fn () => back()->withInput()->withErrors(['form' => __('site.form.err_throttle')]);
 

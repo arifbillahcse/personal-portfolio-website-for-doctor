@@ -182,6 +182,7 @@
                     <li><a href="{{ localized_route('gallery') }}">{{ __('site.nav.gallery') }}</a></li>
                     <li><a href="{{ localized_route('faq') }}">{{ __('site.nav.faq') }}</a></li>
                     <li><a href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a></li>
+                    <li><a href="{{ localized_route('serial-status') }}">{{ __('site.serial_status.check_link') }}</a></li>
                 </ul>
             </div>
             <div>

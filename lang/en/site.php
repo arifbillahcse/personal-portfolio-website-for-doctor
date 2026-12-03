@@ -151,6 +151,30 @@ return [
         'send_another' => 'Send another request',
     ],
 
+    'status_labels' => ['pending' => 'Waiting for confirmation', 'confirmed' => 'Confirmed', 'completed' => 'Seen', 'cancelled' => 'Cancelled', 'no_show' => 'Missed'],
+
+    'serial_status' => [
+        'title' => 'Check your serial',
+        'lead' => 'Enter the reference number from your request and the mobile number you used.',
+        'reference' => 'Reference number',
+        'submit' => 'Check status',
+        'not_found' => 'No request was found for this reference and mobile number. Please check both, or call the chamber.',
+        'err_reference' => 'Enter the reference number, for example SR-261205-AB12.',
+        'status' => 'Status',
+        'serial' => 'Serial number',
+        'date' => 'Date',
+        'time' => 'Time',
+        'chamber' => 'Chamber',
+        'from_time' => 'from :time',
+        'pending' => 'Request received — our team will call you to confirm your serial.',
+        'confirmed' => 'Confirmed — your serial number is :serial.',
+        'completed' => 'Visit completed. Thank you.',
+        'closed' => 'This request is closed. Please call the chamber for a new serial.',
+        'save_reference' => 'Keep this reference. You can check your serial status any time on the "Check your serial" page.',
+        'check_link' => 'Check your serial',
+        'another' => 'Check another serial',
+    ],
+
     'form' => [
         'name' => 'Full name',
         'phone' => 'Mobile number',

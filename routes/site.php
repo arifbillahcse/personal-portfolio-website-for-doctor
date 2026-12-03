@@ -3,6 +3,7 @@
 use App\Http\Controllers\Site\AppointmentController;
 use App\Http\Controllers\Site\ArticleController;
 use App\Http\Controllers\Site\PageController;
+use App\Http\Controllers\Site\SerialStatusController;
 use App\Http\Controllers\Site\ServiceController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,3 +24,5 @@ Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('article
 Route::get('faq', [PageController::class, 'faq'])->name('faq');
 Route::get('appointment', [AppointmentController::class, 'create'])->name('appointment');
 Route::post('appointment', [AppointmentController::class, 'store'])->name('appointment.store')->middleware('throttle:appointments');
+Route::get('serial-status', [SerialStatusController::class, 'show'])->name('serial-status');
+Route::post('serial-status', [SerialStatusController::class, 'lookup'])->name('serial-status.lookup')->middleware('throttle:serial-status');

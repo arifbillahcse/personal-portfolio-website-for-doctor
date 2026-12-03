@@ -890,3 +890,17 @@ html[lang="bn"] .sub-heading { font-weight: 700; }
 .page-hero .breadcrumb { animation: heroRise .8s var(--ease) both; }
 .page-hero .page-title { animation: heroRise 1s var(--ease) .05s both; }
 .page-hero .page-lead { animation: heroRise 1s var(--ease) .12s both; }
+
+/* ---------- Serial status ---------- */
+.status-card { padding: 26px 28px; border-radius: 22px; background: #fff; border: 1px solid var(--border); border-left: 6px solid var(--blue); box-shadow: var(--shadow-sm); }
+.status-card.status-confirmed, .status-card.status-completed { border-left-color: var(--green-accent); }
+.status-card.status-cancelled, .status-card.status-no_show { border-left-color: var(--muted); }
+.status-message { font-family: var(--font-display); font-size: 22px; line-height: 1.35; color: var(--navy); }
+html[lang="bn"] .status-message { font-weight: 600; }
+.status-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 20px 0 0; }
+.status-facts dt { font-size: 13px; color: var(--muted); }
+.status-facts dd { margin: 2px 0 0; font-weight: 600; color: var(--ink); }
+.status-facts .big dd { font-family: "Fraunces", Georgia, serif; font-size: 44px; line-height: 1; color: var(--green); }
+html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif; }
+@media (max-width: 520px) { .status-facts { grid-template-columns: minmax(0, 1fr); } }
+.status-card:focus { outline: none; box-shadow: 0 0 0 3px rgba(11, 92, 171, .15), var(--shadow-sm); }

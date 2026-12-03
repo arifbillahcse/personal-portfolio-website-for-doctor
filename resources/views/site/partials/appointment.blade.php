@@ -43,7 +43,11 @@
                         'reference' => '<strong>'.e($done['reference']).'</strong>',
                         'phone' => '<strong>'.e(BangladeshPhone::format((string) $done['phone'], $locale)).'</strong>',
                     ]) !!}</p>
-                    <a class="btn btn-ghost" href="{{ localized_route('appointment') }}#request">{{ __('site.appointment.send_another') }}</a>
+                    <p class="muted" style="font-size:14px">{{ __('site.serial_status.save_reference') }}</p>
+                    <div class="cta-row" style="justify-content:center">
+                        <a class="btn btn-blue" href="{{ localized_route('serial-status', ['ref' => $done['reference']]) }}">{{ __('site.serial_status.check_link') }}</a>
+                        <a class="btn btn-ghost" href="{{ localized_route('appointment') }}#request">{{ __('site.appointment.send_another') }}</a>
+                    </div>
                 </div>
             @else
                 <form class="appt-form" method="post" action="{{ localized_route('appointment.store') }}" novalidate data-form>

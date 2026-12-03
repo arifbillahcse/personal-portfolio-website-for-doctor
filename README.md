@@ -14,7 +14,8 @@ panel.
 | 6. SEO: structured data, sitemap, robots.txt, bilingual condition pages | Done |
 | 7. Performance, accessibility, security hardening | Done |
 | 8. Deployment kit, backups, launch check, CI | Done (server setup pending: see `docs/DEPLOYMENT.md`) |
-| 9. Growth & handover: draft articles, conversion tracking, monthly report, guides | **Done** |
+| 9. Growth & handover: draft articles, conversion tracking, monthly report, guides | Done |
+| 10. Reception tools: patient serial status page, printable daily serial list | **Done** |
 
 ## Stack
 
@@ -90,6 +91,7 @@ password from the profile menu.
 | `/gallery` | Photo gallery with a keyboard/swipe lightbox |
 | `/articles`, `/articles/{slug}` | Health articles (published and not scheduled) |
 | `/faq`, `/appointment` | FAQ; serial request form |
+| `/serial-status` | Patient checks status and serial number with reference + mobile (rate-limited, noindex, no personal details shown) |
 
 - Design and motion come from `prototype/`: `public/assets/css/site.css` and
   `public/assets/js/site.js`, served with `asset_v()` cache-busting. No build step.
@@ -141,6 +143,21 @@ password from the profile menu.
   desk. Real Google reviews are the strongest local SEO signal. The review link
   is set in Settings → Contact & links.
 - `APP_URL` must match the real domain, because image URLs are built from it.
+
+## Reception tools (Phase 10)
+
+- **Check my serial (`/serial-status`, `/bn/serial-status`):** both the
+  reference and the mobile number must match. The patient sees the status,
+  serial number, day, start time and chamber, but never their name or
+  problem. Lookups use POST, so phone numbers stay out of URLs and logs, and
+  are rate-limited to 10 per minute and 60 per day per IP. The request
+  confirmation screen links to it with the reference pre-filled.
+- **Daily serial list (Admin → Appointments → Daily serial list):**
+  - Shows the day's confirmed and seen patients in serial order, with age/sex,
+    visit type, mobile, staff notes and a "Seen" box.
+  - Has day navigation, a warning about requests still pending, and closed-day
+    detection.
+  - Prints a clean A4 sheet. Staff and admins can use it.
 
 ## Growth and handover (Phase 9)
 

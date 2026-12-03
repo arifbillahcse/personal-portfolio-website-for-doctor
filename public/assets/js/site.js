@@ -295,8 +295,11 @@
       if (submit) { submit.disabled = true; submit.classList.add('is-loading'); }
     });
   }
+  // Move focus to a confirmation/result so screen readers announce it.
+  // Only [data-success] (a sent serial request) counts as a conversion below.
   const success = $('[data-success]');
-  if (success) success.focus();
+  const focusTarget = success || $('[data-focus]');
+  if (focusTarget) focusTarget.focus();
 
   /* ---------- 12. Conversion events for Google Analytics ----------
      Only when GA4 is configured (gtag exists). No phone numbers, names or

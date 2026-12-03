@@ -48,7 +48,20 @@ class DeploymentTest extends TestCase
         User::factory()->admin()->create();
         Cache::forever('site:scheduler-heartbeat', now()->toIso8601String());
 
-        [$code, $output] = $this->siteCheck();
+        // A fresh checkout (CI) has no public/storage link yet; create it
+        // for this test and remove it again only if we made it.
+        $madeLink = ! file_exists(public_path('storage'));
+        if ($madeLink) {
+            Artisan::call('storage:link');
+        }
+
+        try {
+            [$code, $output] = $this->siteCheck();
+        } finally {
+            if ($madeLink && is_link(public_path('storage'))) {
+                unlink(public_path('storage'));
+            }
+        }
 
         $this->assertSame(0, $code, $output);
         $this->assertMatchesRegularExpression('/OK\s*\|\s*Scheduler \(cron\)/', $output);

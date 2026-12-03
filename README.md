@@ -13,7 +13,8 @@ panel.
 | 5. Photo gallery with lightbox, bulk upload, review summary, Google review QR poster | Done |
 | 6. SEO: structured data, sitemap, robots.txt, bilingual condition pages | Done |
 | 7. Performance, accessibility, security hardening | Done |
-| 8. Deployment kit, backups, launch check, CI | **Done** (server setup pending: see `docs/DEPLOYMENT.md`) |
+| 8. Deployment kit, backups, launch check, CI | Done (server setup pending: see `docs/DEPLOYMENT.md`) |
+| 9. Growth & handover: draft articles, conversion tracking, monthly report, guides | **Done** |
 
 ## Stack
 
@@ -140,6 +141,26 @@ password from the profile menu.
   desk. Real Google reviews are the strongest local SEO signal. The review link
   is set in Settings → Contact & links.
 - `APP_URL` must match the real domain, because image URLs are built from it.
+
+## Growth and handover (Phase 9)
+
+- **Health articles:** four bilingual draft articles in `database/content/articles.php`
+  (inhaler technique, Dhaka air pollution, COPD from cooking smoke, TB myths).
+  `php artisan site:seed-articles` adds them as **drafts** and skips existing
+  slugs. In Admin → Health articles, **Preview → বাংলা / English** opens a
+  signed, 2-hour, noindex preview for the doctor's review.
+- **Conversion tracking (GA4):** `call_click`, `whatsapp_click`,
+  `directions_click` (with where on the page) and `generate_lead` (serial
+  request sent). They are only sent when a GA4 ID is set, and never include
+  personal data.
+- **Monthly report:** `php artisan site:report [--month=YYYY-MM] [--email]`
+  shows serial requests (website vs phone, confirmation rate, language, new
+  vs follow-up, SMS sent, busiest days) and content activity. Counts only. It
+  is emailed to the staff list on the 1st of each month.
+- **Guides:**
+  - [`docs/ADMIN-GUIDE.md`](docs/ADMIN-GUIDE.md): admin guide in Bangla for the chamber staff and doctor.
+  - [`docs/LOCAL-SEO.md`](docs/LOCAL-SEO.md): Google Business Profile, Search Console, GA4 key events, reviews, content, monthly checks.
+  - [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md): automatic jobs, weekly/monthly/quarterly tasks, troubleshooting.
 
 ## Notifications and anti-spam
 

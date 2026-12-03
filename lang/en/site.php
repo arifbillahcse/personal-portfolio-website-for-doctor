@@ -121,6 +121,7 @@ return [
         'reviewed' => 'Medically reviewed by :name on :date',
         'published' => 'Published :date',
         'empty' => 'Articles are coming soon.',
+        'preview_banner' => 'Preview — this article is not public yet.',
     ],
 
     'gallery' => [

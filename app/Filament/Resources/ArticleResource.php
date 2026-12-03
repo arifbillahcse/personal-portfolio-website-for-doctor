@@ -9,6 +9,8 @@ use App\Filament\Support\Translatable;
 use App\Models\Article;
 use App\Models\ArticleCategory;
 use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -26,6 +28,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use UnitEnum;
 
@@ -86,7 +89,23 @@ class ArticleResource extends Resource
                 TextColumn::make('published_at')->dateTime('d M Y')->sortable(),
             ])
             ->filters([SelectFilter::make('status')->options(ArticleStatus::class)])
-            ->recordActions([EditAction::make()])
+            ->recordActions([
+                ActionGroup::make(collect(config('site.locales'))->map(
+                    fn (array $meta, string $locale) => Action::make('preview_'.$locale)
+                        ->label('Preview ('.$meta['native'].')')
+                        ->icon(Heroicon::OutlinedEye)
+                        // Signed, 2-hour link: lets the doctor read a draft before it is published.
+                        ->url(fn (Article $record) => URL::temporarySignedRoute(
+                            $locale.'.articles.preview', now()->addHours(2), ['slug' => $record->slug],
+                        ))
+                        ->openUrlInNewTab(),
+                )->values()->all())
+                    ->label('Preview')
+                    ->icon(Heroicon::OutlinedEye)
+                    ->color('gray')
+                    ->button(),
+                EditAction::make(),
+            ])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 

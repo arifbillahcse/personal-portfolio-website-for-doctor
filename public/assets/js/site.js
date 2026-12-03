@@ -298,6 +298,28 @@
   const success = $('[data-success]');
   if (success) success.focus();
 
+  /* ---------- 12. Conversion events for Google Analytics ----------
+     Only when GA4 is configured (gtag exists). No phone numbers, names or
+     other personal data are sent — just which action happened and where. */
+  const sendEvent = (name, params = {}) => {
+    if (typeof window.gtag === 'function') window.gtag('event', name, { language: SITE.locale, ...params });
+  };
+  const placeOf = (el) => {
+    const zone = el.closest('[id], .topbar, .site-header, .action-bar, .site-footer');
+    if (!zone) return 'page';
+    if (zone.id) return zone.id;
+    return ['topbar', 'site-header', 'action-bar', 'site-footer'].find((c) => zone.classList.contains(c)) || 'page';
+  };
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('tel:')) sendEvent('call_click', { link_location: placeOf(link) });
+    else if (href.includes('wa.me/')) sendEvent('whatsapp_click', { link_location: placeOf(link) });
+    else if (href.includes('google.com/maps')) sendEvent('directions_click', { link_location: placeOf(link) });
+  });
+  if (success) sendEvent('generate_lead', { form_name: 'serial_request' });
+
   /* ---------- Boot ---------- */
   onScroll();
   updateStatus();

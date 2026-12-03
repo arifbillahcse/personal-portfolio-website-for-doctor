@@ -18,6 +18,7 @@ Route::get('videos', [PageController::class, 'videos'])->name('videos');
 Route::get('reviews', [PageController::class, 'reviews'])->name('reviews');
 Route::get('gallery', [PageController::class, 'gallery'])->name('gallery');
 Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('articles/{slug}/preview', [ArticleController::class, 'preview'])->name('articles.preview')->middleware('signed')->where('slug', '[a-z0-9-]+');
 Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('articles.show')->where('slug', '[a-z0-9-]+');
 Route::get('faq', [PageController::class, 'faq'])->name('faq');
 Route::get('appointment', [AppointmentController::class, 'create'])->name('appointment');

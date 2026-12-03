@@ -118,6 +118,7 @@ return [
         'reviewed' => ':name কর্তৃক যাচাইকৃত, :date',
         'published' => 'প্রকাশিত :date',
         'empty' => 'শিগগিরই লেখা প্রকাশিত হবে।',
+        'preview_banner' => 'প্রিভিউ — এই লেখাটি এখনো প্রকাশিত হয়নি।',
     ],
 
     'gallery' => [

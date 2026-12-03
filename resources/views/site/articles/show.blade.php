@@ -12,7 +12,14 @@
     {{ \App\Support\Seo\JsonLd::script(\App\Support\Seo\JsonLd::article($article)) }}
 @endpush
 
+@if ($preview ?? false)
+    @section('noindex', '1')
+@endif
+
 @section('content')
+    @if ($preview ?? false)
+        <div class="announcement" role="status">{{ __('site.articles.preview_banner') }}</div>
+    @endif
     @include('site.partials.page-hero', [
         'title' => $article->title,
         'lead' => $article->excerpt,
@@ -21,7 +28,9 @@
     <section class="page-section">
         <div class="container two-col">
             <article>
-                <p class="article-meta" style="margin-bottom:20px">{{ __('site.articles.published', ['date' => $date($article->published_at)]) }}</p>
+                @if ($article->published_at)
+                    <p class="article-meta" style="margin-bottom:20px">{{ __('site.articles.published', ['date' => $date($article->published_at)]) }}</p>
+                @endif
                 @if ($article->medically_reviewed_at)
                     <p class="reviewed-badge" style="margin-bottom:24px"><x-ui-icon name="check" />{{ __('site.articles.reviewed', ['name' => $doctor->fullName(), 'date' => $date($article->medically_reviewed_at)]) }}</p>
                 @endif

@@ -60,11 +60,23 @@
     @endif
 
     <meta name="theme-color" content="#083D73">
+    <link rel="icon" href="{{ asset('icons/icon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $pageDescription }}">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ $doctor->portraitUrl('large') }}">
+    @if ($shareCard = \App\Support\ShareCard::url())
+        <meta property="og:image" content="{{ $shareCard }}">
+        <meta property="og:image:width" content="{{ \App\Support\ShareCard::WIDTH }}">
+        <meta property="og:image:height" content="{{ \App\Support\ShareCard::HEIGHT }}">
+        <meta property="og:image:alt" content="{{ $doctor->fullName() }} — {{ $doctor->specialty }}">
+        <meta name="twitter:image" content="{{ $shareCard }}">
+    @else
+        <meta property="og:image" content="{{ $doctor->portraitUrl('large') }}">
+    @endif
     <meta property="og:locale" content="{{ $locale === 'bn' ? 'bn_BD' : 'en_US' }}">
     <meta property="og:site_name" content="{{ $doctor->fullName() }}">
     <meta name="twitter:card" content="summary_large_image">

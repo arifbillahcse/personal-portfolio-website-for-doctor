@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\Support\BrandColors;
 use App\Filament\Support\InitialsAvatarProvider;
 use App\Filament\Widgets\AppointmentStats;
+use App\Filament\Widgets\LaunchChecklistWidget;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -35,6 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->brandName('Dr. Mostafa Hossain — Admin')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
+            ->favicon(asset('icons/icon.svg'))
             ->colors([
                 'primary' => BrandColors::navy(),
                 'success' => BrandColors::green(),
@@ -60,6 +62,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->widgets([
                 AppointmentStats::class,
+                LaunchChecklistWidget::class,
                 AccountWidget::class,
             ])
             ->middleware([

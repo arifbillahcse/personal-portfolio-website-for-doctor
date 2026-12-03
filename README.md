@@ -15,7 +15,8 @@ panel.
 | 7. Performance, accessibility, security hardening | Done |
 | 8. Deployment kit, backups, launch check, CI | Done (server setup pending: see `docs/DEPLOYMENT.md`) |
 | 9. Growth & handover: draft articles, conversion tracking, monthly report, guides | Done |
-| 10. Reception tools: patient serial status page, printable daily serial list | **Done** |
+| 10. Reception tools: patient serial status page, printable daily serial list | Done |
+| 11. Polish & handover: icons, share card, dashboard, handover guide | **Done**. See [`docs/HANDOVER.md`](docs/HANDOVER.md) |
 
 ## Stack
 
@@ -143,6 +144,23 @@ password from the profile menu.
   desk. Real Google reviews are the strongest local SEO signal. The review link
   is set in Settings → Contact & links.
 - `APP_URL` must match the real domain, because image URLs are built from it.
+
+## Polish and handover (Phase 11)
+
+- **Icons:** SVG favicon, `favicon.ico`, Apple touch icon and a web app
+  manifest with normal and maskable icons (`public/icons`, `public/site.webmanifest`).
+- **Social share card:** a 1200×630 image drawn with GD from the name,
+  degrees, chamber and portrait (`App\Support\ShareCard`), used as
+  `og:image` / `twitter:image`. It is stored in `storage/app/public/share`
+  and redrawn when the profile, degrees, chamber or portrait change. Font:
+  Inter in `resources/fonts` (SIL Open Font License, see `OFL.txt`).
+- **Dashboard:** "Chamber today" (open/closed now, patients on today's list,
+  links to the daily serial list), call-backs waiting, requests this week,
+  and for admins a **Before launch** checklist that links to each missing
+  item and hides itself once everything is done.
+- **Handover:** [`docs/HANDOVER.md`](docs/HANDOVER.md) lists what the client
+  still has to provide, the accounts to create in the client's name, and the
+  launch-day steps.
 
 ## Reception tools (Phase 10)
 

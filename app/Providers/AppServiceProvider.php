@@ -4,13 +4,17 @@ namespace App\Providers;
 
 use App\Http\Controllers\SeoController;
 use App\Models\Article;
+use App\Models\Chamber;
+use App\Models\DoctorProfile;
 use App\Models\GalleryItem;
+use App\Models\Qualification;
 use App\Models\Service;
 use App\Models\Testimonial;
 use App\Models\Video;
 use App\Services\Sms\HttpSmsGateway;
 use App\Services\Sms\LogSmsGateway;
 use App\Services\Sms\SmsGateway;
+use App\Support\ShareCard;
 use App\View\Composers\SiteComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -18,6 +22,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,6 +44,12 @@ class AppServiceProvider extends ServiceProvider
         foreach ([Service::class, Article::class, Video::class, Testimonial::class, GalleryItem::class] as $model) {
             $model::saved(fn () => SeoController::flush());
             $model::deleted(fn () => SeoController::flush());
+        }
+
+        // The share card shows profile, degrees, chamber and the portrait.
+        foreach ([DoctorProfile::class, Qualification::class, Chamber::class, Media::class] as $model) {
+            $model::saved(fn () => ShareCard::forget());
+            $model::deleted(fn () => ShareCard::forget());
         }
 
         View::composer(['layouts.site', 'site.*', 'errors::404'], SiteComposer::class);

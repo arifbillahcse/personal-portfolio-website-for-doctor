@@ -1,0 +1,17 @@
+# Only used when the whole project sits in the domain's web folder
+# (e.g. cPanel public_html). Every request is sent into public/, so .env,
+# app/, storage/, vendor/ and .git can never be downloaded.
+# Pointing the document root at public/ is still the better setup:
+# see docs/DEPLOYMENT.md, "cPanel".
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# No mod_rewrite: refuse everything rather than expose the source code.
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

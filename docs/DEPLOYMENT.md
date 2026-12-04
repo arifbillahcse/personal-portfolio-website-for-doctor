@@ -228,6 +228,39 @@ Practise a restore once before launch.
 
 Steps 3, 6, 7 and 8 are the same.
 
+## cPanel (shared hosting or WHM)
+
+Laravel must be served from `public/`. Two ways:
+
+- **Recommended:** keep the project outside the web folder and make
+  `public_html` a link to its `public/` folder:
+  `mv ~/public_html ~/doctor-site && ln -s ~/doctor-site/public ~/public_html`.
+- **Project inside `public_html`:** clone it straight into `public_html`. The
+  `.htaccess` in the project root sends every request into `public/`, so the
+  source and `.env` are never served. Check after each deploy:
+  `curl -s -o /dev/null -w '%{http_code}\n' https://your-domain.com/.env`
+  must print `404`.
+
+Then:
+
+1. Set PHP 8.3 in MultiPHP Manager. Install Composer in `~/bin` if it is missing.
+2. Create the MySQL database, user and a `noreply@` mailbox in cPanel.
+   Set `DB_HOST=localhost` and `MAIL_HOST=mail.your-domain.com`, port 465,
+   `MAIL_SCHEME=smtps`.
+3. Run sections 3 and First run above (without `sudo`).
+4. cPanel has no Supervisor, so run the queue worker from cron. In Cron Jobs,
+   add both lines "once per minute":
+
+   ```
+   cd ~/public_html && /opt/cpanel/ea-php83/root/usr/bin/php artisan schedule:run >> /dev/null 2>&1
+   cd ~/public_html && /opt/cpanel/ea-php83/root/usr/bin/php artisan queue:work --stop-when-empty --max-time=55 >> /dev/null 2>&1
+   ```
+
+   (Use `~/doctor-site` instead of `~/public_html` with the recommended layout.)
+5. If the project folder is moved, re-create the storage link and the caches,
+   because both hold absolute paths:
+   `rm public/storage && php artisan storage:link && php artisan optimize:clear && php artisan optimize`.
+
 ---
 
 # Launch checklist

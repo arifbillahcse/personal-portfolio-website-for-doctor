@@ -175,7 +175,7 @@
     {{-- Footer --}}
     <footer class="site-footer">
         <div class="container footer-grid">
-            <div>
+            <div class="footer-brand">
                 <a class="brand on-dark" href="{{ localized_route('home') }}">
                     <span class="brand-mark" aria-hidden="true"><x-ui-icon name="lungs" /></span>
                     <span class="brand-text">
@@ -185,7 +185,7 @@
                 </a>
                 <p class="footer-tag">{{ __('site.footer.tag') }}</p>
             </div>
-            <div>
+            <div class="footer-links">
                 <h2>{{ __('site.footer.links') }}</h2>
                 <ul>
                     <li><a href="{{ localized_route('about') }}">{{ __('site.nav.about') }}</a></li>
@@ -197,7 +197,7 @@
                     <li><a href="{{ localized_route('serial-status') }}">{{ __('site.serial_status.check_link') }}</a></li>
                 </ul>
             </div>
-            <div>
+            <div class="footer-chamber">
                 <h2>{{ __('site.footer.chamber') }}</h2>
                 <ul>
                     @if ($mainChamber)
@@ -212,7 +212,7 @@
                     @endforeach
                 </ul>
             </div>
-            <div>
+            <div class="footer-follow">
                 <h2>{{ __('site.footer.follow') }}</h2>
                 <ul>
                     @if ($general->facebook_url)<li><a href="{{ $general->facebook_url }}" target="_blank" rel="noopener">Facebook</a></li>@endif

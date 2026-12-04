@@ -223,9 +223,8 @@
             </div>
         </div>
         <div class="container footer-bottom">
-            <p>{{ __('site.footer.disclaimer') }}</p>
-            <p>© {{ local_digits(now()->year) }} {{ $doctor->fullName() }}
-                <span class="footer-credit"><span class="sep" aria-hidden="true">· </span>{!! __('site.footer.credit', ['company' => '<a href="https://softorio.com/" target="_blank" rel="noopener">Softorio</a>']) !!}</span></p>
+            <p>© {{ local_digits(now()->year) }} {{ $doctor->fullName() }}</p>
+            <p class="footer-credit">{!! __('site.footer.credit', ['company' => '<a href="https://softorio.com/" target="_blank" rel="noopener">Softorio</a>']) !!}</p>
         </div>
     </footer>
 

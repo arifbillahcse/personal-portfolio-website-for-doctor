@@ -45,7 +45,7 @@ class AppointmentFormTest extends TestCase
     {
         $response = $this->post('/appointment', $this->valid());
 
-        $response->assertRedirect(url('/appointment').'#request');
+        $response->assertRedirect(url('/appointment').'#serial-form');
         $request = AppointmentRequest::sole();
         $this->assertSame('01712345678', $request->phone);
         $this->assertSame(45, $request->age);
@@ -58,7 +58,7 @@ class AppointmentFormTest extends TestCase
 
     public function test_bangla_page_stores_bangla_locale_and_shows_bangla_errors(): void
     {
-        $this->post('/bn/appointment', $this->valid())->assertRedirect(url('/bn/appointment').'#request');
+        $this->post('/bn/appointment', $this->valid())->assertRedirect(url('/bn/appointment').'#serial-form');
         $this->assertSame('bn', AppointmentRequest::sole()->locale);
 
         $this->from('/bn/appointment')->post('/bn/appointment', $this->valid(['phone' => '12345']))
@@ -116,17 +116,17 @@ class AppointmentFormTest extends TestCase
         $this->get('/appointment')->assertSee('name="_token"', false)->assertSee('name="website"', false);
     }
 
-    public function test_appointment_page_opens_on_the_form(): void
+    public function test_book_buttons_jump_to_the_form_below_the_page_header(): void
     {
         $html = $this->get('/appointment')->assertOk()->getContent();
 
-        $this->assertStringNotContainsString('class="page-hero"', $html);
-        $this->assertSame(1, substr_count($html, '<h1'));
-        $this->assertStringContainsString('class="appointment is-page"', $html);
-        $this->assertLessThan(strpos($html, 'class="appt-phones"'), strpos($html, '<h1'));
-        $this->assertStringContainsString('"BreadcrumbList"', $html);
+        // The page header stays; the form card is the jump target.
+        $this->assertStringContainsString('class="page-hero"', $html);
+        $this->assertStringContainsString('id="serial-form"', $html);
+        $this->assertStringContainsString('href="'.url('/appointment').'#serial-form"', $html);
+        $this->get('/bn')->assertSee('href="'.url('/bn/appointment').'#serial-form"', false);
 
-        // Elsewhere the section keeps its h2 under the page's own heading.
-        $this->get('/')->assertSee('class="appointment"', false)->assertDontSee('appointment is-page', false);
+        // A rejected request goes back to the form, not the top of the page.
+        $this->from('/')->post('/appointment', ['patient_name' => ''])->assertRedirect(url('/').'#serial-form');
     }
 }

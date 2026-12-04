@@ -19,6 +19,12 @@ class StoreAppointmentRequest extends FormRequest
         return true;
     }
 
+    /** Back to the form itself, wherever it was sent from (the home page has it too), with the errors in view. */
+    protected function getRedirectUrl(): string
+    {
+        return strtok(parent::getRedirectUrl(), '#').'#serial-form';
+    }
+
     protected function prepareForValidation(): void
     {
         $this->merge([

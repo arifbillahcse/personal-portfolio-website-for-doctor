@@ -72,7 +72,7 @@
                     </div>
                     <div class="field full form-foot">
                         <button class="btn btn-green btn-lg" type="submit">{{ $result ? __('site.serial_status.another') : __('site.serial_status.submit') }}</button>
-                        <a href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a>
+                        <a href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
                     </div>
                 </form>
             </div>

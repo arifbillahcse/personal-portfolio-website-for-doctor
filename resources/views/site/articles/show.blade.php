@@ -43,7 +43,7 @@
                 <div class="side-card dark">
                     <h2>{{ __('site.services.cta_title') }}</h2>
                     <p>{{ __('site.services.cta_text') }}</p>
-                    <div class="cta-row"><a class="btn btn-green" href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a></div>
+                    <div class="cta-row"><a class="btn btn-green" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a></div>
                 </div>
                 @if ($related->isNotEmpty())
                     <nav class="side-card">

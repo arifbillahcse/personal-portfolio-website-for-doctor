@@ -146,7 +146,7 @@
             </nav>
 
             <div class="nav-actions">
-                <a class="btn btn-green btn-sm magnetic" href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a>
+                <a class="btn btn-green btn-sm magnetic" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
                 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
                     <span></span><span></span><span class="sr-only">{{ __('site.menu') }}</span>
                 </button>
@@ -163,7 +163,7 @@
                 @foreach ($otherLocales as $code => $meta)
                     <a href="{{ Locales::switchUrl($code) }}" hreflang="{{ $meta['hreflang'] }}" lang="{{ $code }}">{{ $meta['native'] }}</a>
                 @endforeach
-                <a class="btn btn-green" href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a>
+                <a class="btn btn-green" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
             </nav>
         </div>
     </header>
@@ -193,7 +193,7 @@
                     <li><a href="{{ localized_route('reviews') }}">{{ __('site.nav.reviews') }}</a></li>
                     <li><a href="{{ localized_route('gallery') }}">{{ __('site.nav.gallery') }}</a></li>
                     <li><a href="{{ localized_route('faq') }}">{{ __('site.nav.faq') }}</a></li>
-                    <li><a href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a></li>
+                    <li><a href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a></li>
                     <li><a href="{{ localized_route('serial-status') }}">{{ __('site.serial_status.check_link') }}</a></li>
                 </ul>
             </div>
@@ -234,7 +234,7 @@
         @if ($whatsapp)
             <a href="https://wa.me/{{ ltrim(BangladeshPhone::toE164($whatsapp), '+') }}" class="ab-wa" target="_blank" rel="noopener"><x-ui-icon name="whatsapp" /><span>{{ __('site.bar.whatsapp') }}</span></a>
         @endif
-        <a href="{{ localized_route('appointment') }}" class="ab-book"><x-ui-icon name="calendar" /><span>{{ __('site.bar.book') }}</span></a>
+        <a href="{{ localized_route('appointment') }}#serial-form" class="ab-book"><x-ui-icon name="calendar" /><span>{{ __('site.bar.book') }}</span></a>
     </nav>
 
     <script nonce="{{ Vite::cspNonce() }}">window.SITE = @json($siteData);</script>

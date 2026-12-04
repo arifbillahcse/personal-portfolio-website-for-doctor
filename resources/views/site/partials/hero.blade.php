@@ -72,7 +72,7 @@
             @endif
 
             <div class="cta-row" data-reveal style="--d:.9s">
-                <a class="btn btn-green btn-lg magnetic" href="{{ localized_route('appointment') }}">
+                <a class="btn btn-green btn-lg magnetic" href="{{ localized_route('appointment') }}#serial-form">
                     <span>{{ __('site.cta.book') }}</span><x-ui-icon name="arrow" />
                 </a>
                 <a class="btn btn-blue btn-lg magnetic" href="tel:{{ \App\Support\BangladeshPhone::toE164($general->primary_phone) }}">

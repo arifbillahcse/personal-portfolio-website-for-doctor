@@ -31,7 +31,7 @@
                     <p data-reveal style="--d:.1s">{{ $doctor->short_bio }}</p>
                 @endif
                 <div class="cta-row" data-reveal style="--d:.3s">
-                    <a class="btn btn-green magnetic" href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a>
+                    <a class="btn btn-green magnetic" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
                     <a class="btn btn-ghost" href="{{ localized_route('about') }}">{{ __('site.cta.read_more') }}</a>
                 </div>
             </div>

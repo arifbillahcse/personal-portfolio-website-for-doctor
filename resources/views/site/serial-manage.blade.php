@@ -70,7 +70,7 @@
                     <p class="muted" style="margin-top:16px">{!! __('site.serial_manage.change', ['phone' => $phoneLink]) !!}</p>
                 @else
                     <p>{!! __('site.serial_manage.book_again', ['phone' => $phoneLink]) !!}</p>
-                    <p style="margin-top:16px"><a class="btn btn-green" href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a></p>
+                    <p style="margin-top:16px"><a class="btn btn-green" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a></p>
                 @endif
             </div>
         </div>

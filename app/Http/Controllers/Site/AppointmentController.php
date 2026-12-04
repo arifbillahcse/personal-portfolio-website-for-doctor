@@ -26,7 +26,7 @@ class AppointmentController extends Controller
 
     public function store(StoreAppointmentRequest $request): RedirectResponse
     {
-        $back = Locales::route('appointment').'#request';
+        $back = Locales::route('appointment').'#serial-form';
 
         // Honeypot: real visitors never see or fill this field. Bots get the
         // normal success screen so they learn nothing, but nothing is saved.

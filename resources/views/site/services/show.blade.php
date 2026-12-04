@@ -47,7 +47,7 @@
                     <h2>{{ __('site.services.cta_title') }}</h2>
                     <p>{{ __('site.services.cta_text') }}</p>
                     <div class="cta-row">
-                        <a class="btn btn-green" href="{{ localized_route('appointment') }}">{{ __('site.cta.book') }}</a>
+                        <a class="btn btn-green" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
                         <a class="btn btn-blue" href="tel:{{ \App\Support\BangladeshPhone::toE164($general->primary_phone) }}">{{ __('site.cta.call') }}</a>
                     </div>
                 </div>

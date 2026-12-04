@@ -29,7 +29,7 @@ class GrowthToolsTest extends TestCase
 
     public function test_draft_articles_are_seeded_but_never_public(): void
     {
-        $this->assertSame(4, Article::where('status', ArticleStatus::Draft)->count());
+        $this->assertSame(6, Article::where('status', ArticleStatus::Draft)->count());
         $this->assertSame(0, Article::live()->count());
 
         $tb = Article::firstWhere('slug', 'tuberculosis-myths-and-facts');
@@ -51,6 +51,32 @@ class GrowthToolsTest extends TestCase
 
         $this->assertSame('Edited title', Article::firstWhere('slug', 'how-to-use-an-inhaler-correctly')->getTranslation('title', 'en'));
         $this->assertSame(1, $seeder->created, 'only the deleted one is re-added');
+    }
+
+    public function test_publish_option_puts_the_bundled_drafts_live(): void
+    {
+        // The admin's own choices are left alone.
+        Article::firstWhere('slug', 'tuberculosis-myths-and-facts')->delete();
+
+        $this->artisan('site:seed-articles', ['--publish' => true])
+            ->expectsOutput('Added 1 draft article(s).')
+            ->expectsOutput('Published 6 article(s).')
+            ->assertSuccessful();
+
+        $this->assertSame(6, Article::live()->count());
+        $this->assertNull(Article::firstWhere('slug', 'pneumonia-warning-signs')->medically_reviewed_at, 'not marked as doctor-reviewed');
+        $this->assertTrue(
+            Article::firstWhere('slug', 'how-to-use-an-inhaler-correctly')->published_at
+                ->lt(Article::firstWhere('slug', 'pneumonia-warning-signs')->published_at),
+            'dates spread out in file order',
+        );
+
+        $this->get('/articles')->assertOk()->assertSee('Pneumonia: warning signs you should not ignore')->assertSee('class="ac-ph"', false);
+        $this->get('/bn/articles/asthma-attack-what-to-do')->assertOk()->assertSee('অ্যাজমার টান উঠলে কী করবেন');
+        $this->get('/sitemap.xml')->assertSee('asthma-attack-what-to-do');
+
+        // Running it again publishes nothing more.
+        $this->artisan('site:seed-articles', ['--publish' => true])->expectsOutput('Published 0 article(s).');
     }
 
     public function test_seeded_article_seo_fields_fit_the_admin_limits(): void

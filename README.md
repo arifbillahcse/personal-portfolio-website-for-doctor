@@ -217,10 +217,14 @@ password from the profile menu.
 
 ## Growth and handover (Phase 9)
 
-- **Health articles:** four bilingual draft articles in `database/content/articles.php`
-  (inhaler technique, Dhaka air pollution, COPD from cooking smoke, TB myths).
+- **Health articles:** six bilingual draft articles in `database/content/articles.php`
+  (inhaler technique, Dhaka air pollution, COPD from cooking smoke, TB myths,
+  what to do in an asthma attack, pneumonia warning signs).
   `php artisan site:seed-articles` adds them as **drafts** and skips existing
-  slugs. In Admin → Health articles, **Preview → বাংলা / English** opens a
+  slugs. `--publish` also publishes the bundled drafts right away (for a demo
+  or an early launch); they stay unmarked as doctor-reviewed until the doctor
+  sets "Reviewed by the doctor on". Articles without a cover photo show a
+  lungs icon and their category instead. In Admin → Health articles, **Preview → বাংলা / English** opens a
   signed, 2-hour, noindex preview for the doctor's review.
 - **Conversion tracking (GA4):** `call_click`, `whatsapp_click`,
   `directions_click` (with where on the page) and `generate_lead` (serial

@@ -34,7 +34,7 @@ Staff see the first three only.
 |---|---|---|
 | Professional portrait (at least 1200 px tall) | Admin → Profile & photo | The site uses the photo cropped from the flyer |
 | Doctor's review of the 10 condition pages | Admin → Services / conditions, set "Content checked by the doctor on" | Medical accuracy; Google weighs reviewed health content |
-| Doctor's review of the 4 draft articles | Admin → Articles → Preview, then set "Reviewed by the doctor on" and publish | Drafts are not public |
+| Doctor's review of the 6 bundled articles | Admin → Articles → Preview, then set "Reviewed by the doctor on" (and publish, if still drafts) | Medical accuracy. If they were published early with `site:seed-articles --publish`, they are already public |
 | Current DMCH position (head of department now, or former?) | Admin → Career & positions | It is shown on the homepage |
 | WhatsApp number | Admin → Settings → Contact & links | The WhatsApp button stays hidden without it |
 | Staff email address(es) | Same page | To receive new serial requests |

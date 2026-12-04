@@ -120,4 +120,56 @@ return [
         ],
     ],
 
+    'asthma-attack-what-to-do' => [
+        'category' => 'asthma',
+        'title' => ['en' => 'Asthma attack: what to do until help arrives', 'bn' => 'অ্যাজমার টান উঠলে কী করবেন'],
+        'excerpt' => [
+            'en' => 'Knowing the warning signs and the first steps of an asthma attack can save a life. Keep this guide where your family can find it.',
+            'bn' => 'অ্যাজমার টানের লক্ষণ ও শুরুতেই কী করতে হবে জানা থাকলে জীবন বাঁচানো যায়। পরিবারের সবাই যেন জানেন, এমন জায়গায় এই পরামর্শগুলো রাখুন।',
+        ],
+        'seo_title' => ['en' => 'Asthma Attack: Warning Signs and What to Do', 'bn' => 'অ্যাজমার টান: লক্ষণ ও করণীয়'],
+        'seo_description' => [
+            'en' => 'Warning signs of an asthma attack, first steps at home, when to go to hospital and what to do afterwards. Advice from a chest specialist in Dhaka.',
+            'bn' => 'অ্যাজমার টানের লক্ষণ, বাড়িতে প্রথম করণীয়, কখন হাসপাতালে যাবেন এবং পরে কী করবেন — ঢাকার বক্ষব্যাধি বিশেষজ্ঞের পরামর্শ।',
+        ],
+        'body' => [
+            'en' => '<p>An asthma attack happens when the airways tighten and swell, making it hard to breathe. Most attacks build up over hours or days, so acting early on the warning signs matters.</p>'
+                .'<h2>Warning signs</h2><ul><li>Coughing, wheezing or chest tightness that is getting worse</li><li>Needing the reliever inhaler (usually blue) more often than usual</li><li>Being too breathless to speak in full sentences, eat or sleep</li></ul>'
+                .'<h2>What to do</h2><ol><li>Sit upright and try to stay calm. Loosen tight clothing. Do not lie down.</li><li>Take your reliever inhaler the way your doctor told you to use it during an attack, with a spacer if you have one.</li><li>If you do not feel better within a few minutes, or you are getting worse, get emergency help or go to the nearest hospital straight away.</li><li>Keep using the reliever as advised while you wait for help.</li></ol>'
+                .'<h2>Go to hospital immediately if</h2><ul><li>The lips or fingertips turn blue or grey</li><li>The person becomes drowsy, confused or exhausted</li><li>The reliever inhaler is not helping</li></ul>'
+                .'<h2>After an attack</h2><p>Book a review at the chamber within a few days, even if you feel better. An attack is a sign that the treatment or the inhaler technique needs checking. Ask for a written asthma action plan, so everyone at home knows what to do next time.</p>',
+            'bn' => '<p>অ্যাজমার টান ওঠে যখন শ্বাসনালি সংকুচিত হয়ে ফুলে যায় এবং শ্বাস নিতে কষ্ট হয়। বেশিরভাগ টান কয়েক ঘণ্টা বা কয়েক দিন ধরে ধীরে ধীরে বাড়ে, তাই শুরুর লক্ষণ দেখেই ব্যবস্থা নেওয়া জরুরি।</p>'
+                .'<h2>সতর্কতার লক্ষণ</h2><ul><li>কাশি, বুকে শোঁ শোঁ শব্দ বা বুক চেপে ধরা ভাব ক্রমশ বাড়ছে</li><li>রিলিভার ইনহেলার (সাধারণত নীল রঙের) স্বাভাবিকের চেয়ে বেশি বার লাগছে</li><li>শ্বাসকষ্টের কারণে পুরো বাক্য বলতে, খেতে বা ঘুমাতে পারছেন না</li></ul>'
+                .'<h2>যা করবেন</h2><ol><li>সোজা হয়ে বসুন এবং শান্ত থাকার চেষ্টা করুন। আঁটসাঁট পোশাক ঢিলা করুন। শুয়ে পড়বেন না।</li><li>টান উঠলে চিকিৎসক যেভাবে বলেছেন সেভাবে রিলিভার ইনহেলার নিন; স্পেসার থাকলে সেটি ব্যবহার করুন।</li><li>কয়েক মিনিটের মধ্যে ভালো বোধ না করলে বা অবস্থা খারাপ হতে থাকলে দেরি না করে জরুরি সাহায্য নিন বা নিকটস্থ হাসপাতালে যান।</li><li>সাহায্যের অপেক্ষায় থাকার সময় পরামর্শ অনুযায়ী রিলিভার নিতে থাকুন।</li></ol>'
+                .'<h2>এখনই হাসপাতালে যান যদি</h2><ul><li>ঠোঁট বা আঙুলের ডগা নীল বা ধূসর হয়ে যায়</li><li>রোগী ঝিমিয়ে পড়েন, এলোমেলো কথা বলেন বা একেবারে নিস্তেজ হয়ে পড়েন</li><li>রিলিভার ইনহেলারে কোনো উপকার হচ্ছে না</li></ul>'
+                .'<h2>টান কমে যাওয়ার পর</h2><p>ভালো বোধ করলেও কয়েক দিনের মধ্যে চেম্বারে দেখিয়ে নিন। টান ওঠা মানে চিকিৎসা বা ইনহেলার নেওয়ার নিয়ম আবার দেখা দরকার। একটি লিখিত অ্যাজমা অ্যাকশন প্ল্যান চেয়ে নিন, যাতে পরের বার বাড়ির সবাই জানেন কী করতে হবে।</p>',
+        ],
+    ],
+
+    'pneumonia-warning-signs' => [
+        'category' => 'lung-health',
+        'title' => ['en' => 'Pneumonia: warning signs you should not ignore', 'bn' => 'নিউমোনিয়া: যে লক্ষণগুলো অবহেলা করবেন না'],
+        'excerpt' => [
+            'en' => 'Pneumonia is a lung infection that can become serious quickly, especially in young children and older adults. Know the signs that need a doctor the same day.',
+            'bn' => 'নিউমোনিয়া ফুসফুসের একটি সংক্রমণ, যা দ্রুত গুরুতর হতে পারে, বিশেষ করে শিশু ও বয়স্কদের ক্ষেত্রে। কোন লক্ষণে সেদিনই চিকিৎসকের কাছে যেতে হবে, জেনে রাখুন।',
+        ],
+        'seo_title' => ['en' => 'Pneumonia Symptoms and Warning Signs', 'bn' => 'নিউমোনিয়ার লক্ষণ ও সতর্কতা'],
+        'seo_description' => [
+            'en' => 'Common symptoms of pneumonia, the warning signs that need a doctor the same day, and how to lower the risk. From a chest specialist in Dhaka.',
+            'bn' => 'নিউমোনিয়ার সাধারণ লক্ষণ, কোন লক্ষণে সেদিনই চিকিৎসকের কাছে যাবেন এবং ঝুঁকি কমানোর উপায় — ঢাকার বক্ষব্যাধি বিশেষজ্ঞের পরামর্শ।',
+        ],
+        'body' => [
+            'en' => '<p>Pneumonia is an infection that inflames the air sacs in one or both lungs, which may fill with fluid. It can be caused by bacteria, viruses or fungi, and is a common reason for hospital admission in Bangladesh, especially among young children and older adults.</p>'
+                .'<h2>Common symptoms</h2><ul><li>Cough, often with yellow, green or rust-coloured phlegm</li><li>Fever, sweating and shivering</li><li>Fast or difficult breathing</li><li>Chest pain that is worse when breathing in or coughing</li><li>Tiredness and loss of appetite</li></ul>'
+                .'<p>In older adults, sudden confusion or a fall may be the main sign, sometimes without any fever.</p>'
+                .'<h2>See a doctor the same day if</h2><ul><li>Breathing is fast or difficult, or the lower chest pulls in with each breath</li><li>A child cannot drink or breastfeed, is very sleepy, or has a fit</li><li>The lips or fingertips look bluish</li><li>A fever lasts more than three days, or a cough with fever is getting worse instead of better</li><li>The person is over 65, or has diabetes, heart, kidney or lung disease</li></ul>'
+                .'<h2>Lowering the risk</h2><ul><li>Keep children\'s vaccinations up to date. Ask your doctor about pneumonia and flu vaccines if you are over 65 or have a long-term illness.</li><li>Wash hands often, and cover coughs and sneezes.</li><li>Avoid smoking and indoor smoke from cooking fires.</li><li>Take antibiotics only when prescribed, and finish the course exactly as advised.</li></ul>',
+            'bn' => '<p>নিউমোনিয়া হলো ফুসফুসের বায়ুথলির সংক্রমণ, যাতে এক বা দুই ফুসফুসে প্রদাহ হয় এবং বায়ুথলিতে তরল জমতে পারে। ব্যাকটেরিয়া, ভাইরাস বা ছত্রাক থেকে এটি হতে পারে। বাংলাদেশে, বিশেষ করে শিশু ও বয়স্কদের হাসপাতালে ভর্তির একটি সাধারণ কারণ নিউমোনিয়া।</p>'
+                .'<h2>সাধারণ লক্ষণ</h2><ul><li>কাশি, প্রায়ই হলুদ, সবুজ বা মরচে রঙের কফসহ</li><li>জ্বর, ঘাম ও কাঁপুনি</li><li>দ্রুত শ্বাস বা শ্বাস নিতে কষ্ট</li><li>বুকে ব্যথা, যা শ্বাস নিলে বা কাশলে বাড়ে</li><li>দুর্বলতা ও খাওয়ায় অরুচি</li></ul>'
+                .'<p>বয়স্কদের ক্ষেত্রে হঠাৎ এলোমেলো আচরণ বা পড়ে যাওয়াই মূল লক্ষণ হতে পারে, কখনো জ্বর ছাড়াই।</p>'
+                .'<h2>সেদিনই চিকিৎসকের কাছে যান যদি</h2><ul><li>শ্বাস দ্রুত হয় বা কষ্ট হয়, অথবা প্রতিবার শ্বাসে বুকের নিচের অংশ ভেতরে দেবে যায়</li><li>শিশু পানি বা বুকের দুধ খেতে পারছে না, খুব ঝিমিয়ে আছে বা খিঁচুনি হয়েছে</li><li>ঠোঁট বা আঙুলের ডগা নীলচে দেখায়</li><li>তিন দিনের বেশি জ্বর থাকে, অথবা জ্বরসহ কাশি কমার বদলে বাড়ছে</li><li>রোগীর বয়স ৬৫-এর বেশি, অথবা ডায়াবেটিস, হৃদ্‌রোগ, কিডনি বা ফুসফুসের রোগ আছে</li></ul>'
+                .'<h2>ঝুঁকি কমানোর উপায়</h2><ul><li>শিশুর টিকা সময়মতো দিন। বয়স ৬৫-এর বেশি হলে বা দীর্ঘমেয়াদি রোগ থাকলে নিউমোনিয়া ও ফ্লু টিকার বিষয়ে চিকিৎসকের পরামর্শ নিন।</li><li>বারবার হাত ধুয়ে নিন এবং হাঁচি-কাশির সময় মুখ ঢাকুন।</li><li>ধূমপান ও রান্নার চুলার ধোঁয়া এড়িয়ে চলুন।</li><li>চিকিৎসকের পরামর্শ ছাড়া অ্যান্টিবায়োটিক খাবেন না, আর দেওয়া হলে পুরো কোর্স নিয়ম মেনে শেষ করুন।</li></ul>',
+        ],
+    ],
+
 ];

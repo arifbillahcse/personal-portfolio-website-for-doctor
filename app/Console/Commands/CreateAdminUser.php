@@ -19,7 +19,8 @@ use function Laravel\Prompts\text;
 class CreateAdminUser extends Command
 {
     protected $signature = 'site:user
-        {email : Login email}
+        {email : Email (for "Forgot password?")}
+        {--username= : Login username (asked if not given)}
         {--name= : Display name}
         {--role=admin : admin (full access) or staff (appointments only)}';
 
@@ -45,6 +46,32 @@ class CreateAdminUser extends Command
         $user = User::firstWhere('email', $email);
         $name = $this->option('name') ?: ($user?->name ?? text('Name', required: true));
 
+        $usernameError = function (string $value) use ($user): ?string {
+            $value = strtolower(trim($value));
+            if (Validator::make(['u' => $value], ['u' => ['required', User::USERNAME_RULE]])->fails()) {
+                return 'Use 3–30 lower-case letters, numbers, dot, dash or underscore.';
+            }
+
+            return User::where('username', $value)->whereKeyNot($user?->getKey())->exists()
+                ? 'That username is already taken.'
+                : null;
+        };
+
+        $username = $this->option('username');
+        if ($username === null) {
+            $username = $user?->username ?? text(
+                label: 'Username (for login)',
+                default: User::freeUsername((string) strstr($email, '@', true)),
+                required: true,
+                validate: $usernameError,
+            );
+        } elseif ($error = $usernameError($username)) {
+            $this->error($error);
+
+            return self::FAILURE;
+        }
+        $username = strtolower(trim($username));
+
         $password = password(
             label: $user ? 'New password (leave empty to keep the current one)' : 'Password',
             required: $user === null,
@@ -55,7 +82,7 @@ class CreateAdminUser extends Command
                     : null),
         );
 
-        $attributes = ['name' => $name, 'role' => $role];
+        $attributes = ['name' => $name, 'username' => $username, 'role' => $role];
         if ($password !== '') {
             $attributes['password'] = $password; // hashed by the model cast
         }
@@ -63,7 +90,7 @@ class CreateAdminUser extends Command
         $user = User::updateOrCreate(['email' => $email], $attributes);
         $user->forceFill(['email_verified_at' => $user->email_verified_at ?? now()])->save();
 
-        $this->info(sprintf('%s user %s is ready. Log in at %s', $role->name, $email, url('/admin')));
+        $this->info(sprintf('%s user "%s" (%s) is ready. Log in at %s with the username and password.', $role->name, $username, $email, url('/admin')));
 
         return self::SUCCESS;
     }

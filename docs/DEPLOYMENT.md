@@ -104,7 +104,7 @@ php artisan migrate --force --seed       # tables + content from the flyer
 php artisan site:fill-service-content    # draft condition pages (only fills empty fields)
 php artisan storage:link
 php artisan site:fetch-fonts             # self-host the fonts
-php artisan site:user you@example.com --name="Your Name"   # admin login
+php artisan site:user you@example.com --username=yourname --name="Your Name"   # admin login
 php artisan optimize && php artisan filament:optimize
 
 sudo chown -R $USER:www-data storage bootstrap/cache

@@ -7,6 +7,7 @@ use App\Filament\Concerns\AdminOnly;
 use App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
 use BackedEnum;
+use Closure;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -37,7 +38,22 @@ class UserResource extends Resource
     {
         return $schema->components([
             TextInput::make('name')->required()->maxLength(120),
-            TextInput::make('email')->email()->required()->maxLength(190)->unique(ignoreRecord: true),
+            TextInput::make('username')->label('Username (for login)')
+                ->required()->maxLength(30)
+                // Checked in lower case, as it is saved: "Reception" is stored as "reception".
+                ->rule(fn (?User $record) => function (string $attribute, mixed $value, Closure $fail) use ($record): void {
+                    $username = strtolower(trim((string) $value));
+                    if (! preg_match('/^[a-z0-9._-]{3,30}$/', $username)) {
+                        $fail('Use 3–30 letters, numbers, dot, dash or underscore (no spaces).');
+                    } elseif (User::where('username', $username)->whereKeyNot($record?->getKey())->exists()) {
+                        $fail('That username is already taken.');
+                    }
+                })
+                ->dehydrateStateUsing(fn (?string $state) => strtolower(trim((string) $state)))
+                ->extraInputAttributes(['autocapitalize' => 'none', 'spellcheck' => 'false'])
+                ->helperText('3–30 letters, numbers, dot, dash or underscore. Saved in lower case.'),
+            TextInput::make('email')->email()->required()->maxLength(190)->unique(ignoreRecord: true)
+                ->helperText('Used for "Forgot password?". Can also be typed instead of the username.'),
             Select::make('role')->options(UserRole::class)->required()->default(UserRole::Staff)
                 ->disabled(fn (?User $record) => $record?->is(auth()->user()))
                 ->helperText(fn (?User $record) => $record?->is(auth()->user()) ? 'You cannot change your own role.' : null),
@@ -54,6 +70,7 @@ class UserResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('name')->weight('bold')->searchable(),
+                TextColumn::make('username')->searchable()->fontFamily('mono'),
                 TextColumn::make('email')->searchable(),
                 TextColumn::make('role')->badge(),
                 TextColumn::make('created_at')->date()->label('Added'),

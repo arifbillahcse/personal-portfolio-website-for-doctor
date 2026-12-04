@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Support\BrandColors;
 use App\Filament\Support\InitialsAvatarProvider;
 use App\Filament\Widgets\AppointmentStats;
@@ -31,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
             ->profile(isSimple: false)
             ->passwordReset()
             ->brandName('Dr. Mostafa Hossain — Admin')

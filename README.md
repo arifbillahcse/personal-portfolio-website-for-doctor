@@ -42,7 +42,7 @@ php artisan key:generate
 touch database/database.sqlite
 php artisan migrate --seed
 php artisan storage:link
-php artisan site:user you@example.com --name="Your Name"
+php artisan site:user you@example.com --username=yourname --name="Your Name"
 php artisan serve
 ```
 
@@ -62,8 +62,15 @@ tables, so running it again never overwrites edits made in the admin panel.
 | `staff` | Serial requests only: view, add phone bookings, confirm, mark seen. Cannot delete. |
 
 ```bash
-php artisan site:user reception@example.com --name="Reception" --role=staff
+php artisan site:user reception@example.com --username=reception --name="Reception" --role=staff
 ```
+
+Users log in with their **username** and password; typing the email in the
+same box also works. The email is kept for "Forgot password?". Usernames are
+3–30 characters (letters, numbers, dot, dash, underscore), saved in lower
+case. Without `--username` the command asks, suggesting the part of the
+email before the `@`. Existing users got that as their username when the
+column was added.
 
 The password is typed at a prompt (at least 12 characters with letters and
 numbers), never passed as an argument. Users can also be managed in

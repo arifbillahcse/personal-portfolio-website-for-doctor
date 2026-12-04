@@ -622,6 +622,9 @@ html[lang="bn"] .site-footer h2 { text-transform: none; letter-spacing: 0; font-
 .site-footer a { color: rgba(255, 255, 255, .8); text-decoration: none; }
 .site-footer a:hover { color: #fff; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-block: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 13px; color: rgba(255, 255, 255, .55); }
+.footer-credit { white-space: nowrap; }
+.footer-credit a { color: rgba(255, 255, 255, .8); font-weight: 600; text-decoration: none; }
+.footer-credit a:hover, .footer-credit a:focus-visible { color: #fff; text-decoration: underline; }
 .proto-tag { color: #9BE0B5; }
 
 /* ---------- Mobile action bar ---------- */
@@ -920,3 +923,9 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 .ac-ph span { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
 html[lang="bn"] .ac-ph span { letter-spacing: 0; text-transform: none; font-size: 14px; }
 .article-card:hover .ac-ph svg { transform: scale(1.08); }
+
+/* Phones: the developer credit gets its own line, without the separator dot. */
+@media (max-width: 720px) {
+  .footer-credit { display: block; margin-top: 4px; }
+  .footer-credit .sep { display: none; }
+}

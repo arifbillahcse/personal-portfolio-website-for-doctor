@@ -106,4 +106,10 @@ class PolishTest extends TestCase
             ->assertSee('Waiting for a call-back')
             ->assertSee('Requests this week');
     }
+
+    public function test_footer_credits_softorio_in_both_languages(): void
+    {
+        $this->get('/')->assertSee('Website by <a href="https://softorio.com/" target="_blank" rel="noopener">Softorio</a>', false);
+        $this->get('/bn')->assertSee('ওয়েবসাইট তৈরি করেছে <a href="https://softorio.com/" target="_blank" rel="noopener">Softorio</a>', false);
+    }
 }

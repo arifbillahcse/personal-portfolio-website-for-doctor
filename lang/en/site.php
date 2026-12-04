@@ -233,6 +233,7 @@ return [
         'chamber' => 'Chamber',
         'follow' => 'Follow',
         'disclaimer' => 'Information on this website is for general awareness and is not a substitute for a medical consultation.',
+        'credit' => 'Website by :company',
     ],
 
     'bar' => ['call' => 'Call', 'whatsapp' => 'WhatsApp', 'book' => 'Serial'],

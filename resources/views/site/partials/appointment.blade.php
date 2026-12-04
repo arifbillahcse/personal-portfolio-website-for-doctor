@@ -1,11 +1,14 @@
-{{-- Serial request section. Params: $chambers --}}
+{{-- Serial request section. Params: $chambers, $asPage (optional: the section is the whole /appointment page) --}}
 @php
     use App\Support\BangladeshPhone;
     $done = session('appointment');
     $today = now(config('site.timezone'));
     $field = fn (string $name) => $errors->has($name) ? 'field has-error' : 'field';
+    $asPage ??= false;
+    // On its own page the heading and form are above the fold: show them at once, no scroll reveal.
+    $reveal = $asPage ? '' : 'data-reveal';
 @endphp
-<section class="appointment" id="request">
+<section @class(['appointment', 'is-page' => $asPage]) id="request">
     <svg class="airflow light" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-60 520 C 300 450, 560 620, 900 500 S 1320 380, 1520 440"/>
         <path d="M-60 120 C 240 200, 560 40, 900 130 S 1280 240, 1520 150"/>
@@ -13,10 +16,21 @@
     </svg>
     <div class="container appt-grid">
         <div class="appt-copy">
-            <div class="section-head on-dark" data-reveal>
-                <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.appointment.eyebrow') }}</span></p>
-                <h2>{{ __('site.appointment.title') }}</h2>
+            <div class="section-head on-dark" {!! $reveal !!}>
+                @if ($asPage)
+                    <ol class="breadcrumb">
+                        <li><a href="{{ localized_route('home') }}">{{ __('site.home') }}</a></li>
+                        <li><span aria-current="page">{{ __('site.appointment.eyebrow') }}</span></li>
+                    </ol>
+                    <h1>{{ __('site.appointment.title') }}</h1>
+                @else
+                    <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.appointment.eyebrow') }}</span></p>
+                    <h2>{{ __('site.appointment.title') }}</h2>
+                @endif
                 <p class="lead">{{ __('site.appointment.lead') }}</p>
+                @if ($asPage && ! empty($chamberHours))
+                    <p class="appt-hours"><x-ui-icon name="clock" /><span>{{ implode(' · ', $chamberHours) }}</span></p>
+                @endif
             </div>
 
             @if ($phones)
@@ -34,7 +48,7 @@
             </p>
         </div>
 
-        <div class="form-card" data-reveal style="--d:.1s">
+        <div class="form-card" {!! $reveal !!} style="--d:.1s">
             @if ($done)
                 <div class="form-success" data-success tabindex="-1" role="status">
                     <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>

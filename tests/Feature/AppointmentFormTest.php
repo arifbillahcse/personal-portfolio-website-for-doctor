@@ -115,4 +115,18 @@ class AppointmentFormTest extends TestCase
         // Laravel skips CSRF checks in tests; make sure the form at least renders one.
         $this->get('/appointment')->assertSee('name="_token"', false)->assertSee('name="website"', false);
     }
+
+    public function test_appointment_page_opens_on_the_form(): void
+    {
+        $html = $this->get('/appointment')->assertOk()->getContent();
+
+        $this->assertStringNotContainsString('class="page-hero"', $html);
+        $this->assertSame(1, substr_count($html, '<h1'));
+        $this->assertStringContainsString('class="appointment is-page"', $html);
+        $this->assertLessThan(strpos($html, 'class="appt-phones"'), strpos($html, '<h1'));
+        $this->assertStringContainsString('"BreadcrumbList"', $html);
+
+        // Elsewhere the section keeps its h2 under the page's own heading.
+        $this->get('/')->assertSee('class="appointment"', false)->assertDontSee('appointment is-page', false);
+    }
 }

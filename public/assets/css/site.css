@@ -119,18 +119,18 @@ svg { display: block; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12.5px; margin-bottom: 14px; }
 html[lang="bn"] .eyebrow { text-transform: none; letter-spacing: 0; font-size: 14.5px; }
 
-.section-head h2 {
+.section-head h2, .section-head h1 {
   font-family: var(--font-display);
   font-weight: 500; font-size: clamp(30px, 4.2vw, 50px);
   line-height: 1.08; letter-spacing: -.018em;
   font-variation-settings: "opsz" 96;
   text-wrap: balance;
 }
-html[lang="bn"] .section-head h2 { font-weight: 600; letter-spacing: 0; line-height: 1.25; }
+html[lang="bn"] .section-head h2, html[lang="bn"] .section-head h1 { font-weight: 600; letter-spacing: 0; line-height: 1.25; }
 .section-head .lead, .lead { margin-top: 16px; font-size: 17.5px; color: var(--muted); max-width: 46ch; text-wrap: pretty; }
 .section-head.center { text-align: center; margin-inline: auto; }
 .section-head.center .eyebrow { justify-content: center; }
-.section-head.on-dark h2 { color: #fff; }
+.section-head.on-dark h2, .section-head.on-dark h1 { color: #fff; }
 .section-head.on-dark .lead { color: rgba(255, 255, 255, .76); }
 .section-head.on-dark .eyebrow { color: #9BE0B5; }
 .split-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 44px; }
@@ -920,3 +920,22 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 .ac-ph span { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
 html[lang="bn"] .ac-ph span { letter-spacing: 0; text-transform: none; font-size: 14px; }
 .article-card:hover .ac-ph svg { transform: scale(1.08); }
+
+/* /appointment: the serial form is the page, starting right under the header. */
+.appointment.is-page { padding: clamp(28px, 4vw, 56px) 0 clamp(56px, 7vw, 96px); }
+.appointment.is-page .appt-grid { align-items: start; }
+.appointment.is-page .breadcrumb, .appointment.is-page .breadcrumb a { color: rgba(255, 255, 255, .7); }
+.appointment.is-page .breadcrumb a:hover { color: #fff; }
+.appointment.is-page .breadcrumb li + li::before { color: rgba(255, 255, 255, .45); }
+.appt-hours { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; color: #9BE0B5; }
+.appt-hours svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 960px) {
+  /* Phones and tablets: heading, then the form, then the phone numbers and emergency note. */
+  .appointment.is-page .appt-grid { row-gap: 24px; }
+  .appointment.is-page .appt-copy { display: contents; }
+  .appointment.is-page .section-head { order: 1; }
+  .appointment.is-page .form-card { order: 2; }
+  .appointment.is-page .appt-phones { order: 3; margin-top: 8px; }
+  .appointment.is-page .emergency { order: 4; margin-top: 0; }
+  .appointment.is-page .lead { font-size: 16px; margin-top: 10px; }
+}

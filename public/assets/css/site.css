@@ -581,8 +581,6 @@ html[lang="bn"] .appt-phones span { letter-spacing: 0; text-transform: none; fon
 }
 .appt-phones a:hover { background-size: 100% 1px; }
 html[lang="bn"] .appt-phones a { font-weight: 600; }
-.emergency { display: flex; gap: 12px; align-items: flex-start; margin-top: 32px; padding: 16px 18px; border-radius: var(--r); background: rgba(192, 57, 43, .14); border: 1px solid rgba(255, 138, 128, .4); font-size: 14px; color: rgba(255, 255, 255, .9); }
-.emergency svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #FF8A80; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .form-card { position: relative; padding: clamp(24px, 4vw, 40px); border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--white); color: var(--ink); }
 .booking .form-card { padding: clamp(28px, 4.5vw, 64px); border: 0; border-radius: 0; }

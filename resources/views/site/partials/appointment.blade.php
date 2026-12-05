@@ -33,11 +33,6 @@
                     @endforeach
                 </div>
             @endif
-
-            <p class="emergency" data-reveal style="--d:.25s">
-                <x-ui-icon name="warning" />
-                <span>{!! __('site.appointment.emergency', ['number' => e(local_digits($general->emergency_number))]) !!}</span>
-            </p>
         </div>
 
         <div class="form-card" id="serial-form">

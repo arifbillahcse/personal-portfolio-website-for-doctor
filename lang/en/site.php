@@ -157,7 +157,6 @@ return [
             ['title' => 'We call you back', 'text' => 'The chamber team calls to confirm your serial number and time.'],
             ['title' => 'Visit the chamber', 'text' => 'Bring previous prescriptions, test reports and the medicines or inhalers you use.'],
         ],
-        'emergency' => '<strong>Emergency?</strong> Do not wait for a serial — call :number or go to the nearest hospital emergency department.',
         'note' => 'This is a request, not a confirmed appointment.',
         'success_title' => 'Request received',
         'success_text' => 'Your reference is :reference. Our team will call you on :phone to confirm your serial number.',

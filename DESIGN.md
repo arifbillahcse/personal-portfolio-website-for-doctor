@@ -46,7 +46,7 @@ in on reveal and sits at low contrast behind night panels.
 | `--brass` | `#A8834A` | Decoration only: rules, numerals, dots |
 | `--brass-ink` | `#86652F` | Brass small text on light backgrounds (5.1:1 on paper) |
 | `--brass-light` | `#D8BC86` | Brass text and rules on night (9:1) |
-| `--red` | `#C0392B` | Errors and the emergency note |
+| `--red` | `#C0392B` | Errors and the service page's urgent-help notice |
 
 ## Typography
 
@@ -95,8 +95,8 @@ in on reveal and sits at low contrast behind night panels.
   highlighted), serial numbers, and the Google map.
 - **Videos (night):** first video large (2×2), the rest around it.
 - **Reviews:** slow marquee of review cards.
-- **Booking:** night info panel with three numbered steps, phones and the
-  emergency note, beside the white form card.
+- **Booking:** night info panel with three numbered steps and the phones,
+  beside the white form card.
 - **FAQ:** title on the left with a compact night "still have a question?" card
   (curved top-left corner, both phones side by side); numbered questions on the
   right. Both columns share one height, so the card's bottom sits level with the

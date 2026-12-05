@@ -49,7 +49,8 @@
         </div>
     </article>
 
-    <figure class="map-card" data-reveal style="--d:.15s">
+    @php($embed = $chamber->mapEmbedUrl($locale))
+    <figure class="map-card {{ $embed ? 'has-map' : '' }}" data-reveal style="--d:.15s">
         <svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs><pattern id="blocks-{{ $chamber->id }}" width="44" height="44" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="36" height="36" rx="6" fill="#E7E0D2"/></pattern></defs>
             <rect width="520" height="440" fill="#F1ECE2"/>
@@ -66,9 +67,14 @@
                 <circle cy="-32" r="7" fill="#fff"/>
             </g>
         </svg>
-        <figcaption>
-            <strong>{{ \Illuminate\Support\Str::before($chamber->name, ' —') }}</strong>
-            <span>{{ $chamber->room }}</span>
-        </figcaption>
+        @if ($embed)
+            {{-- The drawing stays underneath as the placeholder while the map loads, or if it is blocked. --}}
+            <iframe class="map-frame" src="{{ $embed }}" title="{{ __('site.chamber.map_title', ['place' => \Illuminate\Support\Str::before($chamber->name, ' —')]) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        @else
+            <figcaption>
+                <strong>{{ \Illuminate\Support\Str::before($chamber->name, ' —') }}</strong>
+                <span>{{ $chamber->room }}</span>
+            </figcaption>
+        @endif
     </figure>
 </div>

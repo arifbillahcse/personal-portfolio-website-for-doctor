@@ -1209,6 +1209,8 @@ html[lang="bn"] .ch-phones span { letter-spacing: 0; text-transform: none; font-
 .route { stroke: var(--brass); }
 .pin-pulse { fill: rgba(8, 61, 115, .2); }
 .map-card figcaption { border-radius: var(--r); box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+.map-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.85) contrast(.98); }
+.map-card.has-map .pin, .map-card.has-map .route { display: none; }
 
 /* ---------- Videos ---------- */
 .videos { padding: var(--section) 0; background: var(--sand); }

@@ -58,7 +58,7 @@ class SecurityHeaders
             'style-src' => ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
             'font-src' => ["'self'", 'https://fonts.gstatic.com'],
             'img-src' => ["'self'", 'data:', 'https://i.ytimg.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com'],
-            'frame-src' => ['https://www.youtube-nocookie.com', 'https://www.facebook.com', 'https://challenges.cloudflare.com'],
+            'frame-src' => ['https://www.google.com', 'https://www.youtube-nocookie.com', 'https://www.facebook.com', 'https://challenges.cloudflare.com'],
             'connect-src' => ["'self'", 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://challenges.cloudflare.com'],
             'form-action' => ["'self'"],
             'base-uri' => ["'self'"],

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Filament\Widgets\AppointmentStats;
 use App\Filament\Widgets\LaunchChecklistWidget;
+use App\Models\Chamber;
 use App\Models\DoctorProfile;
 use App\Models\User;
 use App\Settings\GeneralSettings;
@@ -111,5 +112,25 @@ class PolishTest extends TestCase
     {
         $this->get('/')->assertSee('Website by <a href="https://softorio.com/" target="_blank" rel="noopener">Softorio</a>', false);
         $this->get('/bn')->assertSee('ওয়েবসাইট তৈরি করেছে <a href="https://softorio.com/" target="_blank" rel="noopener">Softorio</a>', false);
+    }
+
+    public function test_chamber_card_shows_a_real_google_map(): void
+    {
+        $chamber = Chamber::firstOrFail();
+
+        // No coordinates: the English address, without the "(Lift 2–6)" note.
+        $url = $chamber->mapEmbedUrl('en');
+        $this->assertStringStartsWith('https://www.google.com/maps?', $url);
+        $this->assertStringContainsString('output=embed', $url);
+        $this->assertStringContainsString(urlencode('Gemcon Business Center, 255 New Circular Road'), $url);
+        $this->assertStringNotContainsString('Lift', $url);
+
+        $this->get('/')->assertSee('<iframe class="map-frame" src="'.e($url).'"', false);
+        $this->get('/bn')->assertSee(e($chamber->mapEmbedUrl('bn')), false);
+        $this->assertStringContainsString('https://www.google.com', $this->get('/')->headers->get('Content-Security-Policy'));
+
+        // Coordinates set in admin win over the address.
+        $chamber->update(['latitude' => 23.7489, 'longitude' => 90.4146]);
+        $this->assertStringContainsString('q=23.7489000%2C90.4146000', $chamber->fresh()->mapEmbedUrl('en'));
     }
 }

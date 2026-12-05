@@ -71,7 +71,8 @@ class ChamberResource extends Resource
                     ->helperText('11-digit mobile numbers, e.g. 01790118855.')
                     ->columnSpanFull(),
                 TextInput::make('map_url')->label('Google Maps link')->url()->maxLength(500)->columnSpanFull(),
-                TextInput::make('latitude')->numeric()->minValue(-90)->maxValue(90),
+                TextInput::make('latitude')->numeric()->minValue(-90)->maxValue(90)
+                    ->helperText('Optional. Set latitude and longitude for an exact pin on the website map; otherwise the English address is used.'),
                 TextInput::make('longitude')->numeric()->minValue(-180)->maxValue(180),
                 Toggle::make('is_published')->label('Show on website')->default(true),
             ]),

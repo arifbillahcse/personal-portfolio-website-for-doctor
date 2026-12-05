@@ -90,6 +90,7 @@ return [
         'eyebrow' => 'চেম্বার',
         'title' => 'চেম্বারের ঠিকানা ও সময়',
         'serial' => 'সিরিয়াল',
+        'map_title' => 'ম্যাপ: :place',
         'hours' => 'চেম্বারের সময়',
         'closed' => 'বন্ধ',
         'map_caption' => 'অবস্থান',

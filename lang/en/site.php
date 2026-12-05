@@ -93,6 +93,7 @@ return [
         'eyebrow' => 'Chamber',
         'title' => 'Visit the chamber',
         'serial' => 'Serial',
+        'map_title' => 'Map: :place',
         'hours' => 'Chamber hours',
         'closed' => 'Closed',
         'map_caption' => 'Location',

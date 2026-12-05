@@ -28,6 +28,29 @@ class Chamber extends Model
     }
 
     /**
+     * Google Maps embed (no API key) centred on the chamber: the exact pin when
+     * coordinates are set in admin, otherwise the English street address.
+     */
+    public function mapEmbedUrl(?string $locale = null): ?string
+    {
+        $query = $this->latitude !== null && $this->longitude !== null
+            ? $this->latitude.','.$this->longitude
+            // "(Lift 2–6)" style notes confuse the geocoder.
+            : trim((string) preg_replace('/\s*\([^)]*\)/u', '', (string) $this->getTranslation('address', 'en', false)));
+
+        if ($query === '') {
+            return null;
+        }
+
+        return 'https://www.google.com/maps?'.http_build_query([
+            'q' => $query,
+            'hl' => $locale ?? app()->getLocale(),
+            'z' => 17,
+            'output' => 'embed',
+        ]);
+    }
+
+    /**
      * Opening hours for a weekday (0 = Sunday … 6 = Saturday), or null if closed.
      *
      * @return array{opens: string, closes: string}|null

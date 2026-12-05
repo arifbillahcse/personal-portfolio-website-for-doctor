@@ -676,13 +676,7 @@ html[lang="bn"] .faq-q { font-family: var(--font-body); font-weight: 600; font-s
 /* ---------- Footer: closing call, columns, wordmark ---------- */
 .site-footer { position: relative; overflow: hidden; background: var(--night); color: rgba(255, 255, 255, .66); font-size: 15px; }
 .site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; opacity: .5; background: linear-gradient(90deg, transparent, var(--brass-light) 20%, var(--brass-light) 80%, transparent); }
-.footer-cta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 32px 64px; align-items: end; padding-block: clamp(72px, 9vw, 128px) clamp(56px, 7vw, 88px); }
-.footer-cta-title { font-family: var(--font-display); font-weight: 300; font-size: clamp(52px, 7.4vw, 112px); line-height: .95; letter-spacing: -.045em; color: #fff; }
-.footer-cta-title em { font-style: italic; color: var(--brass-light); }
-html[lang="bn"] .footer-cta-title { font-weight: 600; font-size: clamp(36px, 5vw, 66px); line-height: 1.2; letter-spacing: 0; }
-html[lang="bn"] .footer-cta-title em { font-style: normal; }
-.footer-cta-side p { max-width: 36ch; margin-bottom: 24px; font-size: 17px; color: rgba(255, 255, 255, .72); }
-.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1fr; gap: 36px; padding-block: 56px 48px; border-top: 1px solid var(--line-dark); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1fr; gap: 36px; padding-block: clamp(64px, 7vw, 96px) 48px; }
 .footer-tag { margin-top: 18px; max-width: 34ch; font-family: var(--font-display); font-weight: 300; font-size: 19px; line-height: 1.45; color: rgba(255, 255, 255, .78); }
 html[lang="bn"] .footer-tag { font-family: var(--font-body); font-weight: 400; font-size: 16px; }
 .site-footer h2 { margin-bottom: 16px; font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-light); }
@@ -1068,7 +1062,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .hero-status { position: relative; inset: auto; width: min(100%, 420px); margin-top: 36px; }
   .js .hero-visual.is-in .arch-outline { opacity: 0; }
 
-  .creds-head, .about-intro, .footer-cta { grid-template-columns: minmax(0, 1fr); }
+  .creds-head, .about-intro { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats > div:nth-child(odd) { border-left: 0; padding-left: 0; }
   .stats > div:nth-child(n + 3) { border-top: 1px solid var(--line-dark); }
@@ -1109,8 +1103,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .faq-list { order: 2; }
   .faq-ask { order: 3; margin-top: 8px; padding: 32px 28px 26px; border-radius: 64px var(--r-lg) var(--r-lg) var(--r-lg); }
 
-  .footer-cta { align-items: start; }
-  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; padding-block: 48px 36px; }
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; padding-block: 56px 36px; }
   .footer-brand { grid-column: 1 / -1; }
   .footer-tag { margin-top: 12px; max-width: 48ch; }
   .site-footer ul { gap: 0; }
@@ -1216,9 +1209,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .faq-q { font-size: 18.5px; }
   .faq details p { padding: 0 0 24px 44px; }
 
-  .footer-cta { padding-block: 64px 44px; }
-  .footer-cta .cta-row .btn { flex: 1 1 auto; }
-  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 40px 24px; font-size: 14.5px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 48px 24px; font-size: 14.5px; }
   .footer-links ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   .footer-chamber, .footer-follow { padding-top: 22px; border-top: 1px solid var(--line-dark); }
   .footer-follow ul { display: flex; flex-wrap: wrap; column-gap: 22px; }

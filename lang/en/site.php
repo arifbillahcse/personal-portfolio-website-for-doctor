@@ -248,8 +248,6 @@ return [
         'chamber' => 'Chamber',
         'follow' => 'Follow',
         'credit' => 'Website by :company',
-        'cta_title' => 'Breathe <em>easier</em>.',
-        'cta_text' => 'Request a serial online, or call the chamber to book.',
     ],
 
     'bar' => ['call' => 'Call', 'whatsapp' => 'WhatsApp', 'book' => 'Serial'],

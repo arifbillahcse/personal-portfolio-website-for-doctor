@@ -51,8 +51,8 @@ in on reveal and sits at low contrast behind night panels.
 ## Typography
 
 - **Display:** Fraunces (variable, optical size 9–144), weight 400–500; the last
-  word of a key heading is set in italic or brass (the hero surname, the footer
-  line). Bangla uses Hind Siliguri 600/700 for headings.
+  word of a key heading is set in italic or brass (the hero surname, inner-page
+  banner titles). Bangla uses Hind Siliguri 600/700 for headings.
 - **Body:** Inter 400/500/600. Bangla: Hind Siliguri, line height 1.75.
 - **Scale:** 12 (eyebrow, uppercase, 0.18em tracking) · 14 (meta) · 16 (body)
   · 18 (lead) · 22–26 (row and card titles, serif) · clamp 34–56 (section
@@ -101,8 +101,8 @@ in on reveal and sits at low contrast behind night panels.
   (curved top-left corner, both phones side by side); numbered questions on the
   right. Both columns share one height, so the card's bottom sits level with the
   list's last line.
-- **Footer:** large "Breathe easier." call to action, then the link columns
-  and the copyright line.
+- **Footer:** night background with a brass hairline at the top, the brand and
+  link columns, then the copyright line.
 - **Service page:** after the banner, an editorial lede (an "Overview" label and
   "On this page" links on the left, the opening paragraph as a large serif
   standfirst on the right); the symptoms as a night panel (service icon,

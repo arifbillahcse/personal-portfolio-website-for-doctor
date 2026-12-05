@@ -75,7 +75,7 @@ in on reveal and sits at low contrast behind night panels.
   24px (form, map) · `--r-xl` 36px (large panels) · pill for buttons ·
   `--arch` for the arch shape.
 - Shadows: `--shadow-sm` (hover lift), `--shadow-md` (seal, status card, chamber
-  pass, article hover), `--shadow-lg` (booking block, about portrait). No
+  pass, article hover), `--shadow-lg` (booking block, About profile portrait). No
   colored glows.
 
 ## Sections
@@ -103,6 +103,11 @@ in on reveal and sits at low contrast behind night panels.
   list's last line.
 - **Footer:** large "Breathe easier." call to action, then the link columns
   and the copyright line.
+- **About profile:** portrait in an arch with an offset brass outline on the
+  left; on the right the heading, the bio (first paragraph as a serif
+  standfirst), a name-plate sign-off (name in italic, then the qualifications
+  line MBBS · DTCD · … in brass small caps) and Book / Call buttons. Below it,
+  the career journey.
 - **Inner-page banner:** night panel with a curved bottom-left corner and three
   slowly breathing brass rings. Breadcrumb, title with its last word in brass
   italic, lead, then a hairline and a meta row (live chamber status + "Call for a

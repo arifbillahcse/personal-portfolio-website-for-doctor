@@ -35,7 +35,7 @@ return [
      * Fonts. `php artisan site:fetch-fonts` downloads them from this URL into
      * public/fonts; until then the site loads them from Google directly.
      */
-    'google_fonts_url' => 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400..700&display=swap',
+    'google_fonts_url' => 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400..700&display=swap',
 
     /* Shown on error pages, which cannot read the database. */
     'fallback_phone' => env('SITE_FALLBACK_PHONE', '01790118855'),

@@ -51,8 +51,8 @@
 
     <figure class="map-card" data-reveal style="--d:.15s">
         <svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><pattern id="blocks-{{ $chamber->id }}" width="44" height="44" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="36" height="36" rx="6" fill="#DCEBF6"/></pattern></defs>
-            <rect width="520" height="440" fill="#EAF5FB"/>
+            <defs><pattern id="blocks-{{ $chamber->id }}" width="44" height="44" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="36" height="36" rx="6" fill="#E7E0D2"/></pattern></defs>
+            <rect width="520" height="440" fill="#F1ECE2"/>
             <rect width="520" height="440" fill="url(#blocks-{{ $chamber->id }})" opacity=".75"/>
             <path class="road road-main" d="M-20 250 C 120 236, 260 262, 540 226"/>
             <path class="road" d="M268 -20 C 262 120, 276 300, 262 460"/>

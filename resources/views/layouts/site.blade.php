@@ -215,18 +215,38 @@
             <div class="footer-follow">
                 <h2>{{ __('site.footer.follow') }}</h2>
                 @if ($general->facebook_url)
-                    {{-- A small Facebook-profile style card: cover, round portrait, name, Follow button. --}}
-                    <a class="fb-card" href="{{ $general->facebook_url }}" target="_blank" rel="noopener">
-                        <span class="fb-cover" aria-hidden="true">
-                            <span class="fb-mark"><svg viewBox="0 0 24 24"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg></span>
-                        </span>
-                        <span class="fb-body">
-                            <img class="fb-avatar" src="{{ $doctor->portraitUrl('thumb') }}" alt="" width="64" height="64" loading="lazy" decoding="async">
-                            <span class="fb-name">{{ $doctor->fullName() }}</span>
-                            <span class="fb-meta">{{ __('site.footer.fb_page') }} · {{ $doctor->specialty }}</span>
-                            <span class="fb-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg>{{ __('site.footer.fb_follow') }}</span>
-                        </span>
-                    </a>
+                    @php
+                        // Show the page's real address in the card's "browser bar": facebook.com/<page>.
+                        $fbPath = strtok(trim((string) parse_url($general->facebook_url, PHP_URL_PATH), '/'), '/');
+                        $fbAddress = 'facebook.com'.($fbPath && ! str_ends_with($fbPath, '.php') ? '/'.$fbPath : '');
+                    @endphp
+                    {{-- A small Facebook page preview: browser bar, cover with the lung engraving, portrait in a
+                         turning ring with the Facebook badge, name, Follow button. --}}
+                    <div class="fb-wrap">
+                        <a class="fb-card" href="{{ $general->facebook_url }}" target="_blank" rel="noopener">
+                            <span class="fb-bar" aria-hidden="true">
+                                <span class="fb-dots"><i></i><i></i><i></i></span>
+                                <span class="fb-url"><svg viewBox="0 0 24 24"><rect x="5.5" y="11" width="13" height="9.5" rx="2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><span>{{ $fbAddress }}</span></span>
+                            </span>
+                            <span class="fb-cover" aria-hidden="true"><svg class="fb-lungs" viewBox="0 0 200 180" data-lungs="mini"></svg></span>
+                            <span class="fb-body">
+                                <span class="fb-ava">
+                                    <img src="{{ $doctor->portraitUrl('thumb') }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+                                    <span class="fb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg></span>
+                                </span>
+                                <span class="fb-name">{{ $doctor->fullName() }}</span>
+                                <span class="fb-meta">{{ __('site.footer.fb_page') }} · {{ $doctor->specialty }}</span>
+                                <span class="fb-actions">
+                                    <span class="fb-btn">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg>{{ __('site.footer.fb_follow') }}
+                                        <span class="fb-react fb-like" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 10.5h3.2v10H2.5zM7.5 20.5h8.9a2.2 2.2 0 0 0 2.1-1.7l1.4-6.4a2.2 2.2 0 0 0-2.1-2.7h-3.9l.6-3.4a1.9 1.9 0 0 0-1.9-2.2h-.3l-4.8 6.4z"/></svg></span>
+                                        <span class="fb-react fb-love" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5S3 15.2 3 9.3C3 6.4 5.2 4.5 7.6 4.5c1.9 0 3.4 1 4.4 2.6 1-1.6 2.5-2.6 4.4-2.6 2.4 0 4.6 1.9 4.6 4.8 0 5.9-9 11.2-9 11.2z"/></svg></span>
+                                    </span>
+                                    <span class="fb-go" aria-hidden="true"><x-ui-icon name="arrow" /></span>
+                                </span>
+                            </span>
+                        </a>
+                    </div>
                 @endif
                 @if ($general->youtube_url || $general->google_reviews_url || $general->chamber_website_url)
                 <ul>

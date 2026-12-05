@@ -248,7 +248,7 @@ return [
         'chamber' => 'Chamber',
         'follow' => 'Follow',
         'fb_page' => 'Facebook page',
-        'fb_follow' => 'Follow on Facebook',
+        'fb_follow' => 'Follow',
         'credit' => 'Website by :company',
     ],
 

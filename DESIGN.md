@@ -103,10 +103,15 @@ in on reveal and sits at low contrast behind night panels.
   list's last line.
 - **Footer:** night background with a brass hairline at the top, the brand and
   link columns, then the copyright line. The Follow column opens with a small
-  Facebook-profile card (blue cover with faint brass rings, round portrait
-  overlapping it, name, "Facebook page · specialty", and a Follow button in
-  Facebook blue `#0866FF`, 4.8:1 with white). It links to the admin's
-  "Facebook page" setting and is hidden when that is empty.
+  Facebook page preview: a browser bar with the page's real address, a blue
+  cover with faint brass rings and the lung engraving, the round portrait in a
+  slowly turning blue-and-brass ring with a Facebook badge, the name in the
+  serif, "Facebook page · specialty", and a Follow button in Facebook blue
+  `#0866FF` (4.8:1 with white) beside a small arrow tile. An offset brass
+  outline sits behind it (like the About portrait). On hover the card lifts, a
+  light sweeps the cover, and a like and a heart float up from the button. It
+  links to the admin's "Facebook page" setting and is hidden when that is empty.
+  Below 1100px the brand takes its own row and the three columns share the rest.
 - **Service page:** after the banner, an editorial lede (an "Overview" label and
   "On this page" links on the left, the opening paragraph as a large serif
   standfirst on the right); the symptoms as a night panel (service icon,

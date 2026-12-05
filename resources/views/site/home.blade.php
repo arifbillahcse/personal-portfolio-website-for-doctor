@@ -120,9 +120,11 @@
                         <div class="faq-ask" data-reveal style="--d:.15s">
                             <p class="faq-ask-title">{{ __('site.faq.ask_title') }}</p>
                             <p>{{ __('site.faq.ask_text') }}</p>
-                            @foreach ($phones as $phone)
-                                <a href="tel:{{ \App\Support\BangladeshPhone::toE164($phone) }}"><x-ui-icon name="phone" /><span>{{ \App\Support\BangladeshPhone::format($phone, $locale) }}</span></a>
-                            @endforeach
+                            <div class="faq-ask-phones">
+                                @foreach ($phones as $phone)
+                                    <a href="tel:{{ \App\Support\BangladeshPhone::toE164($phone) }}"><x-ui-icon name="phone" /><span>{{ \App\Support\BangladeshPhone::format($phone, $locale) }}</span></a>
+                                @endforeach
+                            </div>
                         </div>
                     @endif
                 </div>

@@ -629,19 +629,27 @@ html[lang="bn"] .field label, html[lang="bn"] .field legend { letter-spacing: 0;
 .check-row input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #9B2C2C; }
 .field.has-error .check-row { color: #9B2C2C; }
 
-/* ---------- FAQ: numbered list, sticky aside with an arch "ask us" card ---------- */
+/* ---------- FAQ: heading and an "ask us" card on the left, numbered list on the right.
+   Both columns share one height: the card sits at the bottom, level with the list's last line. ---------- */
 .faq { padding: var(--section) 0; background: var(--paper); }
 .faq-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 48px 96px; align-items: start; }
-.faq-aside { position: sticky; top: calc(var(--header-h) + 40px); }
+.faq-grid:has(.faq-aside) { align-items: stretch; }
+.faq-aside { display: flex; flex-direction: column; gap: 40px; }
 .faq-ask {
-  margin-top: 44px; max-width: 340px; padding: 72px 32px 32px; border-radius: var(--arch); text-align: center; color: #fff;
-  background: radial-gradient(300px 240px at 50% 0%, rgba(8, 61, 115, .8), rgba(8, 61, 115, 0) 75%), var(--night);
+  position: relative; overflow: hidden; margin-top: auto; padding: 36px 36px 30px 40px; color: #fff;
+  border-radius: 88px var(--r-lg) var(--r-lg) var(--r-lg);
+  background: radial-gradient(360px 220px at 100% 0%, rgba(8, 61, 115, .85), rgba(8, 61, 115, 0) 72%), var(--night);
 }
-.faq-ask-title { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.2; }
-html[lang="bn"] .faq-ask-title { font-weight: 600; font-size: 21px; }
-.faq-ask p:not(.faq-ask-title) { margin: 8px 0 20px; font-size: 14.5px; color: rgba(255, 255, 255, .7); }
-.faq-ask a { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line-dark); color: #fff; text-decoration: none; font-family: var(--font-display); font-size: 21px; letter-spacing: .01em; }
-.faq-ask a svg { width: 18px; height: 18px; fill: none; stroke: var(--brass-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.faq-ask::after {
+  content: ""; position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 50%;
+  border: 1px solid rgba(216, 188, 134, .22); box-shadow: 0 0 0 18px rgba(216, 188, 134, .04);
+}
+.faq-ask-title { position: relative; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.2; }
+html[lang="bn"] .faq-ask-title { font-weight: 600; font-size: 22px; }
+.faq-ask p:not(.faq-ask-title) { position: relative; max-width: 34ch; margin: 8px 0 24px; font-size: 15px; color: rgba(255, 255, 255, .72); }
+.faq-ask-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 24px; }
+.faq-ask a { display: flex; align-items: center; gap: 10px; padding: 14px 0 4px; border-top: 1px solid var(--line-dark); color: #fff; text-decoration: none; font-family: var(--font-display); font-size: 21px; letter-spacing: .01em; white-space: nowrap; transition: color .2s; }
+.faq-ask a svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--brass-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .faq-ask a:hover { color: var(--brass-light); }
 .faq-list { border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -867,6 +875,8 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .ci-from { grid-column: 3; text-align: left; }
   .hero-status { right: -12px; }
   .seal { left: -40px; }
+  .faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
+  .faq-ask { padding-inline: 32px; }
 }
 
 @media (max-width: 960px) {
@@ -928,7 +938,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .faq-grid { grid-template-columns: minmax(0, 1fr); }
   .faq-aside { display: contents; }
   .faq-list { order: 2; }
-  .faq-ask { order: 3; margin-top: 8px; max-width: none; padding: 32px 28px; border-radius: var(--r-lg); }
+  .faq-ask { order: 3; margin-top: 8px; padding: 32px 28px 26px; border-radius: 64px var(--r-lg) var(--r-lg) var(--r-lg); }
 
   .footer-cta { align-items: start; }
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; padding-block: 48px 36px; }

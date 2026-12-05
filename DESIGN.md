@@ -16,11 +16,11 @@ the token names, never raw values.
 
 | Shape | What it is | Where |
 |---|---|---|
-| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page hero art, FAQ "still have a question" card |
+| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page hero art |
 | **Seal** | Round brass-ringed badge with the fellowship spelled around it, slowly turning | Hero portrait |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Credentials, services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (140–240px radius) | Hero panel, credentials, videos, booking info, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, credentials, videos, booking info, FAQ "still have a question?" card, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 
 The lung drawing (`svg[data-lungs]`) is the only illustration. It draws itself
@@ -97,8 +97,10 @@ in on reveal and sits at low contrast behind night panels.
 - **Reviews:** slow marquee of review cards.
 - **Booking:** night info panel with three numbered steps, phones and the
   emergency note, beside the white form card.
-- **FAQ:** sticky aside (title + "still have a question?" arch card with phones),
-  numbered questions on the right.
+- **FAQ:** title on the left with a compact night "still have a question?" card
+  (curved top-left corner, both phones side by side); numbered questions on the
+  right. Both columns share one height, so the card's bottom sits level with the
+  list's last line.
 - **Footer:** large "Breathe easier." call to action, then the link columns
   and the copyright line.
 - **Inner pages:** page hero with breadcrumb, title, lead and an arch with the

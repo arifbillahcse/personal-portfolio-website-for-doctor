@@ -232,7 +232,6 @@
                 </ul>
             </div>
         </div>
-        <p class="footer-mark" aria-hidden="true">{{ $doctor->name }}</p>
         <div class="container footer-bottom">
             <p>© {{ local_digits(now()->year) }} {{ $doctor->fullName() }}</p>
             <p class="footer-credit">{!! __('site.footer.credit', ['company' => '<a href="https://softorio.com/" target="_blank" rel="noopener">Softorio</a>']) !!}</p>

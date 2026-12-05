@@ -56,7 +56,7 @@ in on reveal and sits at low contrast behind night panels.
 - **Body:** Inter 400/500/600. Bangla: Hind Siliguri, line height 1.75.
 - **Scale:** 12 (eyebrow, uppercase, 0.18em tracking) · 14 (meta) · 16 (body)
   · 18 (lead) · 22–26 (row and card titles, serif) · clamp 34–56 (section
-  titles) · clamp 46–92 (hero name) · 8vw outline wordmark in the footer.
+  titles) · clamp 46–92 (hero name).
 - Lines of body copy stay within 60–70 characters.
 
 ## Spacing and layout
@@ -99,8 +99,8 @@ in on reveal and sits at low contrast behind night panels.
   emergency note, beside the white form card.
 - **FAQ:** sticky aside (title + "still have a question?" arch card with phones),
   numbered questions on the right.
-- **Footer:** large "Breathe easier." call to action, link columns, and the
-  doctor's name as an outline wordmark.
+- **Footer:** large "Breathe easier." call to action, then the link columns
+  and the copyright line.
 - **Inner pages:** page hero with breadcrumb, title, lead and an arch with the
   lung drawing.
 

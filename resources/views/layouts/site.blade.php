@@ -214,12 +214,27 @@
             </div>
             <div class="footer-follow">
                 <h2>{{ __('site.footer.follow') }}</h2>
+                @if ($general->facebook_url)
+                    {{-- A small Facebook-profile style card: cover, round portrait, name, Follow button. --}}
+                    <a class="fb-card" href="{{ $general->facebook_url }}" target="_blank" rel="noopener">
+                        <span class="fb-cover" aria-hidden="true">
+                            <span class="fb-mark"><svg viewBox="0 0 24 24"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg></span>
+                        </span>
+                        <span class="fb-body">
+                            <img class="fb-avatar" src="{{ $doctor->portraitUrl('thumb') }}" alt="" width="64" height="64" loading="lazy" decoding="async">
+                            <span class="fb-name">{{ $doctor->fullName() }}</span>
+                            <span class="fb-meta">{{ __('site.footer.fb_page') }} · {{ $doctor->specialty }}</span>
+                            <span class="fb-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg>{{ __('site.footer.fb_follow') }}</span>
+                        </span>
+                    </a>
+                @endif
+                @if ($general->youtube_url || $general->google_reviews_url || $general->chamber_website_url)
                 <ul>
-                    @if ($general->facebook_url)<li><a href="{{ $general->facebook_url }}" target="_blank" rel="noopener">Facebook</a></li>@endif
                     @if ($general->youtube_url)<li><a href="{{ $general->youtube_url }}" target="_blank" rel="noopener">YouTube</a></li>@endif
                     @if ($general->google_reviews_url)<li><a href="{{ $general->google_reviews_url }}" target="_blank" rel="noopener">Google</a></li>@endif
                     @if ($general->chamber_website_url)<li><a href="{{ $general->chamber_website_url }}" target="_blank" rel="noopener">{{ parse_url($general->chamber_website_url, PHP_URL_HOST) }}</a></li>@endif
                 </ul>
+                @endif
             </div>
         </div>
         <div class="container footer-bottom">

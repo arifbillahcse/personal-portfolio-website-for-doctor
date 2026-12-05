@@ -102,7 +102,11 @@ in on reveal and sits at low contrast behind night panels.
   right. Both columns share one height, so the card's bottom sits level with the
   list's last line.
 - **Footer:** night background with a brass hairline at the top, the brand and
-  link columns, then the copyright line.
+  link columns, then the copyright line. The Follow column opens with a small
+  Facebook-profile card (blue cover with faint brass rings, round portrait
+  overlapping it, name, "Facebook page · specialty", and a Follow button in
+  Facebook blue `#0866FF`, 4.8:1 with white). It links to the admin's
+  "Facebook page" setting and is hidden when that is empty.
 - **Service page:** after the banner, an editorial lede (an "Overview" label and
   "On this page" links on the left, the opening paragraph as a large serif
   standfirst on the right); the symptoms as a night panel (service icon,

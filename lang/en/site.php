@@ -247,6 +247,8 @@ return [
         'links' => 'Quick links',
         'chamber' => 'Chamber',
         'follow' => 'Follow',
+        'fb_page' => 'Facebook page',
+        'fb_follow' => 'Follow on Facebook',
         'credit' => 'Website by :company',
     ],
 

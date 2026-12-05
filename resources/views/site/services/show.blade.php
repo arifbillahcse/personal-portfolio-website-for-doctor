@@ -16,6 +16,7 @@
     @include('site.partials.page-hero', [
         'title' => $service->title,
         'lead' => $service->summary,
+        'icon' => $service->icon,
         'crumbs' => [__('site.nav.services') => localized_route('services.index'), $service->title => null],
     ])
 

@@ -16,11 +16,11 @@ the token names, never raw values.
 
 | Shape | What it is | Where |
 |---|---|---|
-| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page hero art |
-| **Seal** | Round brass-ringed badge with the fellowship spelled around it, slowly turning | Hero portrait |
+| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner |
+| **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Credentials, services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, credentials, videos, booking info, FAQ "still have a question?" card, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, credentials, videos, booking info, FAQ "still have a question?" card, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 
 The lung drawing (`svg[data-lungs]`) is the only illustration. It draws itself
@@ -103,8 +103,13 @@ in on reveal and sits at low contrast behind night panels.
   list's last line.
 - **Footer:** large "Breathe easier." call to action, then the link columns
   and the copyright line.
-- **Inner pages:** page hero with breadcrumb, title, lead and an arch with the
-  lung drawing.
+- **Inner-page banner:** night panel with a curved bottom-left corner and three
+  slowly breathing brass rings. Breadcrumb, title with its last word in brass
+  italic, lead, then a hairline and a meta row (live chamber status + "Call for a
+  serial"). On the right, an arch with a brass outline holding the lung drawing
+  (or the service's own icon on a service page) and a turning specialty seal.
+  Below 960px the arch is hidden. The corner shows the next section's colour
+  (sand or night) so there is no seam.
 
 ## Components
 

@@ -36,15 +36,12 @@
     </section>
 
     <section class="about" aria-labelledby="career">
-        <div class="container about-grid">
-            <div class="about-copy">
+        <div class="container">
+            <div class="about-intro">
                 <div class="section-head" data-reveal>
                     <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.creds.eyebrow') }}</span></p>
                     <h2 id="career">{{ __('site.about.title') }}</h2>
                 </div>
-                <ul class="chips" data-stagger>
-                    @foreach ($qualifications as $q)<li>{{ $q->abbreviation }}</li>@endforeach
-                </ul>
             </div>
             @include('site.partials.timeline')
         </div>

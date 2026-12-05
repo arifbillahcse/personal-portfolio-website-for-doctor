@@ -6,18 +6,24 @@
     $field = fn (string $name) => $errors->has($name) ? 'field has-error' : 'field';
 @endphp
 <section class="appointment" id="request">
-    <svg class="airflow light" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-60 520 C 300 450, 560 620, 900 500 S 1320 380, 1520 440"/>
-        <path d="M-60 120 C 240 200, 560 40, 900 130 S 1280 240, 1520 150"/>
-        <path class="streak" pathLength="1000" d="M-60 520 C 300 450, 560 620, 900 500 S 1320 380, 1520 440"/>
-    </svg>
-    <div class="container appt-grid">
-        <div class="appt-copy">
+    <div class="container">
+        <div class="booking">
+        <div class="booking-info">
+            <svg class="booking-lungs" viewBox="0 0 200 180" data-lungs="big" aria-hidden="true"></svg>
             <div class="section-head on-dark" data-reveal>
                 <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.appointment.eyebrow') }}</span></p>
                 <h2>{{ __('site.appointment.title') }}</h2>
                 <p class="lead">{{ __('site.appointment.lead') }}</p>
             </div>
+
+            <ol class="steps" data-stagger>
+                @foreach (__('site.appointment.steps') as $step)
+                    <li>
+                        <span class="step-n" aria-hidden="true">{{ local_digits($loop->iteration) }}</span>
+                        <span><strong>{{ $step['title'] }}</strong>{{ $step['text'] }}</span>
+                    </li>
+                @endforeach
+            </ol>
 
             @if ($phones)
                 <div class="appt-phones" data-reveal style="--d:.15s">
@@ -34,7 +40,8 @@
             </p>
         </div>
 
-        <div class="form-card" id="serial-form" data-reveal style="--d:.1s">
+        <div class="form-card" id="serial-form">
+            @unless ($done)<p class="form-title">{{ __('site.appointment.form_title') }}</p>@endunless
             @if ($done)
                 <div class="form-success" data-success tabindex="-1" role="status">
                     <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
@@ -128,6 +135,7 @@
                     </div>
                 </form>
             @endif
+        </div>
         </div>
     </div>
 </section>

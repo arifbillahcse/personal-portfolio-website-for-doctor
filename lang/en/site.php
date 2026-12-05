@@ -85,6 +85,7 @@ return [
         'education' => 'Medical education',
         'fellowships' => 'International fellowships',
         'today' => 'Today',
+        'career' => 'Career',
         'seeing_patients' => 'Seeing patients :hours.',
         'registration' => 'BMDC registration no. :number',
     ],
@@ -145,6 +146,12 @@ return [
         'title' => 'Request a serial',
         'lead' => 'Send your details and our team will call you to confirm your serial number.',
         'or_call' => 'Or call directly',
+        'form_title' => 'Your details',
+        'steps' => [
+            ['title' => 'Send the request', 'text' => 'Fill in the short form with the patient’s name, phone number and preferred day.'],
+            ['title' => 'We call you back', 'text' => 'The chamber team calls to confirm your serial number and time.'],
+            ['title' => 'Visit the chamber', 'text' => 'Bring previous prescriptions, test reports and the medicines or inhalers you use.'],
+        ],
         'emergency' => '<strong>Emergency?</strong> Do not wait for a serial — call :number or go to the nearest hospital emergency department.',
         'note' => 'This is a request, not a confirmed appointment.',
         'success_title' => 'Request received',
@@ -226,6 +233,8 @@ return [
         'eyebrow' => 'FAQ',
         'title' => 'Before your visit',
         'lead' => 'Quick answers to the questions patients ask most often.',
+        'ask_title' => 'Still have a question?',
+        'ask_text' => 'Call the chamber and the team will help you.',
     ],
 
     'footer' => [
@@ -234,6 +243,8 @@ return [
         'chamber' => 'Chamber',
         'follow' => 'Follow',
         'credit' => 'Website by :company',
+        'cta_title' => 'Breathe <em>easier</em>.',
+        'cta_text' => 'Request a serial online, or call the chamber to book.',
     ],
 
     'bar' => ['call' => 'Call', 'whatsapp' => 'WhatsApp', 'book' => 'Serial'],

@@ -3,9 +3,12 @@
     use App\Support\ChamberHours;
     $tag = $headingTag ?? 'h3';
     $status = ChamberHours::status($chamber, now());
+    $embed = $chamber->mapEmbedUrl($locale);
+    $place = \Illuminate\Support\Str::before($chamber->name, ' —');
 @endphp
-<div class="chamber-grid">
-    <article class="chamber-card" data-reveal>
+{{-- A "visit pass": details on the left, a perforated seam, the live map on the right. --}}
+<div class="visit" data-reveal>
+    <article class="visit-card">
         <span class="status status-light {{ $status['open'] ? 'is-open' : '' }}" @if ($chamber->is($mainChamber)) data-status @endif><span class="status-dot"></span><span class="status-text">{{ $status['text'] }}</span></span>
         <{{ $tag }} class="chamber-name">{{ $chamber->name }}</{{ $tag }}>
 
@@ -34,7 +37,7 @@
         @if ($chamber->phones)
             <div class="ch-phones">
                 @foreach ($chamber->phones as $phone)
-                    <a href="tel:{{ BangladeshPhone::toE164($phone) }}"><span>{{ __('site.chamber.serial') }}</span><strong>{{ BangladeshPhone::format($phone, $locale) }}</strong></a>
+                    <a href="tel:{{ BangladeshPhone::toE164($phone) }}"><span>{{ __('site.chamber.serial') }} {{ local_digits($loop->iteration) }}</span><strong>{{ BangladeshPhone::format($phone, $locale) }}</strong></a>
                 @endforeach
             </div>
         @endif
@@ -49,8 +52,7 @@
         </div>
     </article>
 
-    @php($embed = $chamber->mapEmbedUrl($locale))
-    <figure class="map-card {{ $embed ? 'has-map' : '' }}" data-reveal style="--d:.15s">
+    <figure class="map-card {{ $embed ? 'has-map' : '' }}">
         <svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs><pattern id="blocks-{{ $chamber->id }}" width="44" height="44" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="36" height="36" rx="6" fill="#E7E0D2"/></pattern></defs>
             <rect width="520" height="440" fill="#F1ECE2"/>
@@ -69,10 +71,10 @@
         </svg>
         @if ($embed)
             {{-- The drawing stays underneath as the placeholder while the map loads, or if it is blocked. --}}
-            <iframe class="map-frame" src="{{ $embed }}" title="{{ __('site.chamber.map_title', ['place' => \Illuminate\Support\Str::before($chamber->name, ' —')]) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <iframe class="map-frame" src="{{ $embed }}" title="{{ __('site.chamber.map_title', ['place' => $place]) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         @else
             <figcaption>
-                <strong>{{ \Illuminate\Support\Str::before($chamber->name, ' —') }}</strong>
+                <strong>{{ $place }}</strong>
                 <span>{{ $chamber->room }}</span>
             </figcaption>
         @endif

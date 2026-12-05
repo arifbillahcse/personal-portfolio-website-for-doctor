@@ -174,6 +174,16 @@
 
     {{-- Footer --}}
     <footer class="site-footer">
+        <div class="container footer-cta">
+            <p class="footer-cta-title">{!! __('site.footer.cta_title') !!}</p>
+            <div class="footer-cta-side">
+                <p>{{ __('site.footer.cta_text') }}</p>
+                <div class="cta-row">
+                    <a class="btn btn-green magnetic" href="{{ localized_route('appointment') }}#serial-form"><span>{{ __('site.cta.book') }}</span><x-ui-icon name="arrow" /></a>
+                    <a class="btn btn-ghost" href="tel:{{ BangladeshPhone::toE164($primaryPhone) }}"><x-ui-icon name="phone" /><span>{{ BangladeshPhone::format($primaryPhone, $locale) }}</span></a>
+                </div>
+            </div>
+        </div>
         <div class="container footer-grid">
             <div class="footer-brand">
                 <a class="brand on-dark" href="{{ localized_route('home') }}">
@@ -222,6 +232,7 @@
                 </ul>
             </div>
         </div>
+        <p class="footer-mark" aria-hidden="true">{{ $doctor->name }}</p>
         <div class="container footer-bottom">
             <p>© {{ local_digits(now()->year) }} {{ $doctor->fullName() }}</p>
             <p class="footer-credit">{!! __('site.footer.credit', ['company' => '<a href="https://softorio.com/" target="_blank" rel="noopener">Softorio</a>']) !!}</p>

@@ -135,7 +135,7 @@
     $$('[data-count]', el).forEach(runCounter);
     if (el.matches('[data-reveal], [data-stagger]')) settle(el);
   }
-  const watched = $$('[data-reveal], [data-stagger], [data-hero-visual], .big-tree, .map-card, .thumb-art');
+  const watched = $$('[data-reveal], [data-stagger], [data-hero-visual], svg[data-lungs], .map-card');
   if (reduceMotion || !('IntersectionObserver' in window)) watched.forEach(reveal);
   else {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -153,23 +153,15 @@
     });
   }
 
-  /* ---------- 6. Scroll-linked: header, progress, timeline ---------- */
+  /* ---------- 6. Scroll-linked: header and progress bar ---------- */
   const header = $('[data-header]');
   const progress = $('.scroll-progress');
-  const timeline = $('[data-timeline]');
-  const tItems = timeline ? $$('li', timeline) : [];
   let ticking = false;
   function onScroll() {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (header) header.classList.toggle('is-scrolled', y > 8);
     if (progress) progress.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : 0);
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      const focus = window.innerHeight * 0.6;
-      timeline.style.setProperty('--p', Math.min(1, Math.max(0, (focus - r.top) / r.height)).toFixed(4));
-      tItems.forEach((li) => li.classList.toggle('is-active', li.getBoundingClientRect().top + 30 < focus));
-    }
     ticking = false;
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -184,13 +176,43 @@
       });
       btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
     });
-    $$('.svc-card').forEach((card) => card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    }));
   }
-  $$('.svc-icon :is(path, circle)').forEach((p) => p.setAttribute('pathLength', '1'));
+  $$('.svc-stage-icon :is(path, circle, rect, line, polyline, ellipse)').forEach((p) => p.setAttribute('pathLength', '1'));
+
+  /* ---------- 7b. Services index: the arch panel previews the row in focus ---------- */
+  const svc = $('[data-svc]');
+  if (svc) {
+    const rows = $$('.svc-row', svc);
+    const icons = $$('.svc-stage-icon > span', svc);
+    const num = $('[data-stage-num]', svc);
+    const title = $('[data-stage-title]', svc);
+    const text = $('[data-stage-text]', svc);
+    const stage = $('.svc-stage', svc);
+    let current = 0;
+    const show = (i) => {
+      if (i === current) return;
+      current = i;
+      rows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+      icons.forEach((ic, k) => ic.classList.toggle('is-active', k === i));
+      num.textContent = $('.svc-num', rows[i]).textContent;
+      title.textContent = $('.svc-title', rows[i]).textContent;
+      text.textContent = $('.svc-sum', rows[i]).textContent;
+      stage.classList.remove('is-swapping');
+      void stage.offsetWidth; // restart the fade
+      stage.classList.add('is-swapping');
+    };
+    rows.forEach((r, i) => {
+      r.addEventListener('pointerenter', () => show(i));
+      r.addEventListener('focus', () => show(i));
+    });
+  }
+
+  /* ---------- 7c. Credentials ticker: duplicate once for a seamless loop ---------- */
+  const ticker = $('[data-ticker]');
+  if (ticker && !reduceMotion) {
+    Array.from(ticker.children).forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); ticker.appendChild(k); });
+    ticker.classList.add('is-moving');
+  }
 
   /* ---------- 8. Mobile menu ---------- */
   const menuBtn = $('[data-menu-toggle]');

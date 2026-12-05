@@ -1,12 +1,18 @@
 @extends('layouts.site')
 
+@php
+    // About standfirst: the first paragraph of the full bio (the short bio is already in the hero).
+    $standfirst = $doctor->bio && preg_match('/<p[^>]*>(.*?)<\/p>/su', (string) $doctor->bio, $m)
+        ? trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5))
+        : (string) $doctor->short_bio;
+@endphp
+
 @section('content')
     @include('site.partials.hero')
     @include('site.partials.credentials')
 
     {{-- Services --}}
     <section class="services" id="services">
-        <svg class="big-tree" viewBox="0 0 200 180" data-lungs="big" aria-hidden="true"></svg>
         <div class="container">
             <div class="split-head">
                 <div class="section-head" data-reveal>
@@ -19,20 +25,22 @@
         </div>
     </section>
 
-    {{-- About + career --}}
+    {{-- About + career journey --}}
     <section class="about" id="about">
-        <div class="container about-grid">
-            <div class="about-copy">
+        <div class="container">
+            <div class="about-intro">
                 <div class="section-head" data-reveal>
                     <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.about.eyebrow') }}</span></p>
                     <h2>{{ __('site.about.title') }}</h2>
                 </div>
-                @if ($doctor->short_bio)
-                    <p data-reveal style="--d:.1s">{{ $doctor->short_bio }}</p>
-                @endif
-                <div class="cta-row" data-reveal style="--d:.3s">
-                    <a class="btn btn-green magnetic" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
-                    <a class="btn btn-ghost" href="{{ localized_route('about') }}">{{ __('site.cta.read_more') }}</a>
+                <div class="about-side" data-reveal style="--d:.15s">
+                    @if ($standfirst !== '')
+                        <p class="standfirst">{{ $standfirst }}</p>
+                    @endif
+                    <div class="cta-row">
+                        <a class="btn btn-blue" href="{{ localized_route('about') }}">{{ __('site.cta.read_more') }}</a>
+                        <a class="btn btn-ghost" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
+                    </div>
                 </div>
             </div>
             @include('site.partials.timeline')
@@ -44,9 +52,12 @@
         <section class="chamber" @if ($loop->first) id="chamber" @endif>
             <div class="container">
                 @if ($loop->first)
-                    <div class="section-head center" data-reveal>
-                        <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.chamber.eyebrow') }}</span></p>
-                        <h2>{{ __('site.chamber.title') }}</h2>
+                    <div class="split-head">
+                        <div class="section-head" data-reveal>
+                            <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.chamber.eyebrow') }}</span></p>
+                            <h2>{{ __('site.chamber.title') }}</h2>
+                        </div>
+                        <p class="lead" data-reveal style="--d:.15s">{{ implode(' · ', $chamberHours) }}</p>
                     </div>
                 @endif
                 @include('site.partials.chamber-card', ['chamber' => $chamber])
@@ -59,7 +70,7 @@
         <section class="videos" id="videos">
             <div class="container">
                 <div class="split-head">
-                    <div class="section-head" data-reveal>
+                    <div class="section-head on-dark" data-reveal>
                         <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.videos.eyebrow') }}</span></p>
                         <h2>{{ __('site.videos.title') }}</h2>
                     </div>
@@ -99,10 +110,21 @@
     @if ($faqs->isNotEmpty())
         <section class="faq" id="faq">
             <div class="container faq-grid">
-                <div class="section-head" data-reveal>
-                    <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.faq.eyebrow') }}</span></p>
-                    <h2>{{ __('site.faq.title') }}</h2>
-                    <p class="lead">{{ __('site.faq.lead') }}</p>
+                <div class="faq-aside">
+                    <div class="section-head" data-reveal>
+                        <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.faq.eyebrow') }}</span></p>
+                        <h2>{{ __('site.faq.title') }}</h2>
+                        <p class="lead">{{ __('site.faq.lead') }}</p>
+                    </div>
+                    @if ($phones)
+                        <div class="faq-ask" data-reveal style="--d:.15s">
+                            <p class="faq-ask-title">{{ __('site.faq.ask_title') }}</p>
+                            <p>{{ __('site.faq.ask_text') }}</p>
+                            @foreach ($phones as $phone)
+                                <a href="tel:{{ \App\Support\BangladeshPhone::toE164($phone) }}"><x-ui-icon name="phone" /><span>{{ \App\Support\BangladeshPhone::format($phone, $locale) }}</span></a>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
                 @include('site.partials.faq-list')
             </div>

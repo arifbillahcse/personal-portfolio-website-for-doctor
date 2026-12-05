@@ -1,93 +1,82 @@
 @php
-    $highlighted = $positions->where('is_highlighted', true)->take(2);
-    $badges = $fellowships->take(2);
-    $short = fn (string $abbr) => trim(preg_replace('/\s*\(.*\)$/', '', $abbr));
-    // The last word of the name gets the hand-drawn underline.
+    use App\Support\BangladeshPhone;
+    // The last word of the name is set in italic on its own line.
     $nameWords = preg_split('/\s+/u', trim((string) $doctor->name));
     $nameEnd = array_pop($nameWords);
     $nameStart = implode(' ', $nameWords);
+    // Seal: the first fellowship, its full title running round the edge.
+    $seal = $fellowships->first();
+    $sealAbbr = $seal ? $seal->getTranslation('abbreviation', 'en') : '';
+    [$sealMain, $sealSub] = preg_match('/^(.*?)\s*\((.*)\)$/u', $sealAbbr, $m) ? [$m[1], $m[2]] : [$sealAbbr, ''];
 @endphp
 <section class="hero" id="top">
-    <svg class="airflow" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-60 470 C 260 380, 520 560, 860 450 S 1300 300, 1520 380"/>
-        <path d="M-60 520 C 300 450, 560 620, 900 500 S 1320 380, 1520 440"/>
-        <path d="M-60 140 C 240 220, 560 60, 900 150 S 1280 260, 1520 170"/>
-        <path class="streak" pathLength="1000" d="M-60 470 C 260 380, 520 560, 860 450 S 1300 300, 1520 380"/>
-        <path class="streak s2" pathLength="1000" d="M-60 140 C 240 220, 560 60, 900 150 S 1280 260, 1520 170"/>
-    </svg>
+    <div class="hero-panel" aria-hidden="true">
+        <svg class="hero-lungs" viewBox="0 0 200 180" data-lungs="big"></svg>
+    </div>
 
     <div class="container hero-grid">
-        <div class="hero-intro">
-            <p class="eyebrow-pill" data-reveal><span class="breath-dot"></span><span>{{ $doctor->specialty }}</span></p>
+        <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow"><span class="breath-dot"></span><span>{{ $doctor->specialty }}</span></p>
 
             {{-- Rendered on the server and animated with CSS only: this is the
                  page's largest text, so it must paint without waiting for JS. --}}
             <h1 class="hero-title">
                 <span class="pre">{{ $doctor->title_prefix }}</span>
-                <span class="name">@if ($nameStart !== ''){{ $nameStart }} @endif<em>{{ $nameEnd }}<svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C42 3 92 2 140 5S188 9 197 4"/></svg></em></span>
+                <span class="name">@if ($nameStart !== '')<span class="first">{{ $nameStart }}</span> @endif<em>{{ $nameEnd }}</em></span>
             </h1>
 
-            @if ($highlighted->isNotEmpty())
-                <ul class="hero-roles" data-reveal style="--d:.5s">
-                    @foreach ($highlighted as $position)
-                        <li>
-                            <x-ui-icon :name="$loop->first ? 'building' : 'cap'" />
-                            <span><strong>{{ $position->title }},</strong> {{ $position->institution }}</span>
-                        </li>
-                    @endforeach
-                </ul>
+            @if ($doctor->short_bio)
+                <p class="hero-lead">{{ $doctor->short_bio }}</p>
             @endif
+
+            <div class="hero-cta">
+                <a class="btn btn-green btn-lg magnetic" href="{{ localized_route('appointment') }}#serial-form">
+                    <span>{{ __('site.cta.book') }}</span><x-ui-icon name="arrow" />
+                </a>
+                <a class="hero-call" href="tel:{{ BangladeshPhone::toE164($general->primary_phone) }}">
+                    <span class="hero-call-icon" aria-hidden="true"><x-ui-icon name="phone" /></span>
+                    <span><small>{{ __('site.cta.call_serial') }}</small><strong>{{ BangladeshPhone::format($general->primary_phone, $locale) }}</strong></span>
+                </a>
+            </div>
         </div>
 
         <div class="hero-visual" data-hero-visual>
-            <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="arch-outline" aria-hidden="true"></div>
             <figure class="arch">
                 <img src="{{ $doctor->portraitUrl('large') }}" alt="{{ $doctor->fullName() }}" fetchpriority="high">
             </figure>
 
-            @foreach ($badges as $badge)
-                <div class="float-badge fb-{{ $loop->iteration }}" aria-hidden="true">
-                    <strong>{{ $short($badge->getTranslation('abbreviation', 'en')) }}</strong>
-                    <span>{{ $badge->location }}</span>
+            @if ($seal)
+                <div class="seal" aria-hidden="true">
+                    <svg viewBox="0 0 160 160">
+                        <defs><path id="seal-path" d="M80 80m-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0"/></defs>
+                        <circle class="seal-disc" cx="80" cy="80" r="79"/>
+                        <circle class="seal-ring" cx="80" cy="80" r="44"/>
+                        <g class="seal-spin">
+                            <text><textPath href="#seal-path" textLength="372" lengthAdjust="spacing">{{ mb_strtoupper((string) $seal->title) }} ·</textPath></text>
+                        </g>
+                    </svg>
+                    <span class="seal-mark"><strong>{{ $sealMain }}</strong>@if ($sealSub)<small>{{ $sealSub }}</small>@endif</span>
                 </div>
-            @endforeach
-
-            <div class="lung-card">
-                <svg class="lungs" viewBox="0 0 200 180" data-lungs aria-hidden="true"></svg>
-                <div>
-                    <strong>{{ __('site.hero.lung_title') }}</strong>
-                    <span>{{ __('site.hero.lung_text') }}</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="hero-actions">
-            @if ($qualifications->isNotEmpty())
-                <ul class="chips" data-stagger aria-label="{{ __('site.creds.eyebrow') }}">
-                    @foreach ($qualifications as $q)
-                        <li>{{ $q->abbreviation }}</li>
-                    @endforeach
-                </ul>
             @endif
 
-            <div class="cta-row" data-reveal style="--d:.9s">
-                <a class="btn btn-green btn-lg magnetic" href="{{ localized_route('appointment') }}#serial-form">
-                    <span>{{ __('site.cta.book') }}</span><x-ui-icon name="arrow" />
+            @if ($mainChamber && $chamberStatus)
+                <a class="hero-status" href="{{ localized_route('chamber') }}">
+                    <span class="status {{ $chamberStatus['open'] ? 'is-open' : '' }}" data-status><span class="status-dot"></span><span class="status-text">{{ $chamberStatus['text'] }}</span></span>
+                    <strong>{{ \Illuminate\Support\Str::before($mainChamber->name, ' —') }}</strong>
+                    <span class="hero-status-hours">{{ implode(' · ', $chamberHours) }}</span>
                 </a>
-                <a class="btn btn-blue btn-lg magnetic" href="tel:{{ \App\Support\BangladeshPhone::toE164($general->primary_phone) }}">
-                    <x-ui-icon name="phone" /><span>{{ __('site.cta.call') }}</span>
-                </a>
-            </div>
-
-            <ul class="hero-meta" data-reveal style="--d:1.05s">
-                @foreach ($chamberHours as $line)
-                    <li><x-ui-icon name="calendar" /><span>{{ $line }}</span></li>
-                @endforeach
-                @if ($mainChamber)
-                    <li><x-ui-icon name="pin" /><span>{{ \Illuminate\Support\Str::before($mainChamber->name, ' —') }}</span></li>
-                @endif
-            </ul>
+            @endif
         </div>
     </div>
+
+    @if ($qualifications->isNotEmpty())
+        <div class="ticker">
+            <ul class="ticker-track" data-ticker aria-label="{{ __('site.creds.eyebrow') }}">
+                @foreach ($qualifications as $q)
+                    <li><strong>{{ $q->abbreviation }}</strong><span>{{ $q->title }}</span></li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 </section>

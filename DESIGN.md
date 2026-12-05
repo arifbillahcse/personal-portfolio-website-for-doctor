@@ -1,12 +1,30 @@
-# Design system
+# Design system (v3)
 
 Direction: **quiet authority**. A senior chest specialist's practice, not a
 hospital chain or a health app. Warm ivory paper, the client's deep navy, one
 fine brass accent, an editorial serif, hairline rules instead of tinted boxes,
 and generous space. Calm and premium; nothing shouts except the booking button.
 
+v3 keeps the v2 palette and type and adds **structure**: a few signature shapes
+repeated on purpose, so every section has its own layout instead of a row of
+identical cards.
+
 The tokens live at the top of `public/assets/css/site.css` (`:root`). Pages use
 the token names, never raw values.
+
+## Signature shapes
+
+| Shape | What it is | Where |
+|---|---|---|
+| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page hero art, FAQ "still have a question" card |
+| **Seal** | Round brass-ringed badge with the fellowship spelled around it, slowly turning | Hero portrait |
+| **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Credentials, services, FAQ |
+| **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
+| **Night panel** | `--night` block with a large curved corner (140–240px radius) | Hero panel, credentials, videos, booking info, footer |
+| **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
+
+The lung drawing (`svg[data-lungs]`) is the only illustration. It draws itself
+in on reveal and sits at low contrast behind night panels.
 
 ## Color
 
@@ -14,69 +32,98 @@ the token names, never raw values.
 |---|---|---|
 | `--paper` | `#FBFAF7` | Page background |
 | `--white` | `#FFFFFF` | Cards, form, header |
-| `--sand` | `#F4F0E8` | Alternate sections (about, videos, inner-page bands) |
-| `--line` | `#E6E0D4` | Hairline borders and dividers on light backgrounds |
+| `--sand` | `#F4F0E8` | Alternate sections and inner-page bands |
+| `--mist` / `--sage` | `#EEF2F5` / `#EDF2EC` | Quiet tints (legacy aliases `--sky`, `--mint`) |
+| `--line` | `#E6E0D4` | Hairlines on light backgrounds |
+| `--line-dark` | `rgba(255,255,255,.12)` | Hairlines on night |
 | `--ink` | `#13263A` | Body text |
 | `--muted` | `#5D6A77` | Secondary text (5.3:1 on paper) |
 | `--navy` | `#083D73` | Brand (client decision): headings, links, brand mark, selected states |
-| `--night` | `#0A1F35` | Dark sections: credentials, appointment, footer, top bar |
-| `--green` | `#11683F` | Booking actions only (6.6:1 with white) |
+| `--night` | `#0A1F35` | Night panels, top bar, footer |
+| `--night-2` | `#0F2A47` | Raised surface on night |
+| `--green` | `#11683F` | Booking actions only (6.8:1 with white) |
 | `--green-hover` | `#0C5331` | Booking hover |
-| `--brass` | `#A8834A` | Decoration only: rules, numerals, quote marks, timeline dots |
-| `--brass-ink` | `#86652F` | Brass-colored small text on light backgrounds (4.9:1 on paper) |
-| `--brass-light` | `#D8BC86` | Brass text and rules on dark sections |
+| `--brass` | `#A8834A` | Decoration only: rules, numerals, dots |
+| `--brass-ink` | `#86652F` | Brass small text on light backgrounds (5.1:1 on paper) |
+| `--brass-light` | `#D8BC86` | Brass text and rules on night (9:1) |
 | `--red` | `#C0392B` | Errors and the emergency note |
-
-`--sky`, `--mint` and `--soft` remain as aliases for quiet tints (mist, sage
-mist, sand) so older components follow the palette.
 
 ## Typography
 
-- **Display:** Fraunces (variable, optical size 9–144, roman and italic),
-  weight 400 for headings, italic for the one emphasised word in a heading.
-  Bangla uses Hind Siliguri 600/700 for headings.
-- **Body:** Inter 400/500/600. Bangla: Hind Siliguri.
+- **Display:** Fraunces (variable, optical size 9–144), weight 400–500; the last
+  word of a key heading is set in italic or brass (the hero surname, the footer
+  line). Bangla uses Hind Siliguri 600/700 for headings.
+- **Body:** Inter 400/500/600. Bangla: Hind Siliguri, line height 1.75.
 - **Scale:** 12 (eyebrow, uppercase, 0.18em tracking) · 14 (meta) · 16 (body)
-  · 18 (lead) · 22 (card titles, serif) · clamp 34–56 (section titles) ·
-  clamp 46–92 (hero name). Body line height 1.65; headings 1.05–1.2.
+  · 18 (lead) · 22–26 (row and card titles, serif) · clamp 34–56 (section
+  titles) · clamp 46–92 (hero name) · 8vw outline wordmark in the footer.
 - Lines of body copy stay within 60–70 characters.
 
 ## Spacing and layout
 
-- 8px base: 8, 16, 24, 32, 48, 64, 96, 128.
-- Sections: `clamp(88px, 10vw, 144px)` top and bottom; inner pages a little less.
-- Content width 1200px; text columns 68ch.
-- Section heads sit left with an eyebrow (brass rule + small caps label), a
-  serif title, and a lead; the chamber head is the only centred one.
+- 8px base: 8, 16, 24, 32, 48, 64, 96, 128. `--gutter` clamp 16–32px.
+- Sections: `--section` = `clamp(88px, 10vw, 144px)` top and bottom.
+- Content width 1200px. Most sections use a **split head**: title on the left,
+  lead or action on the right, aligned to the bottom.
+- Breakpoints: 1180 (nav folds into the menu) · 1100 · 960 (single column,
+  hero portrait moves onto its own night block) · 720 (phone; fixed Call /
+  Serial bar) · 520 · 380.
 
 ## Shape and depth
 
-- Radius: `--r-sm` 8px (inputs, day chips, tags) · `--r` 14px (cards) ·
-  `--r-lg` 24px (form, map, large panels) · pill for buttons.
-- Shadows: `--shadow-sm` (hairline lift) for cards on hover and floating
-  badges; `--shadow-lg` only for the portrait and the form. No colored glows.
+- Radius: `--r-sm` 8px (inputs, day chips) · `--r` 14px (cards) · `--r-lg`
+  24px (form, map) · `--r-xl` 36px (large panels) · pill for buttons ·
+  `--arch` for the arch shape.
+- Shadows: `--shadow-sm` (hover lift), `--shadow-md` (seal, status card, chamber
+  pass, article hover), `--shadow-lg` (booking block, about portrait). No
+  colored glows.
+
+## Sections
+
+- **Hero:** copy on paper (eyebrow, "Prof. Dr." prefix, two-line name with the
+  surname in brass, short bio with a brass side rule, Book + "Call for a serial").
+  Portrait arch over a night panel with the turning seal and a live chamber
+  status card. Qualification ticker underneath.
+- **Credentials (night):** split head, four stat cells, then a numbered
+  hairline index (abbreviation · full title · awarding body), then leadership
+  roles.
+- **Services:** numbered index of links; from tablet up a sticky arch panel
+  previews the row under the pointer or keyboard focus (icon, number, summary).
+- **About:** title + standfirst + buttons, then a career **journey** (education →
+  fellowships → positions → today), horizontal from tablet up, vertical on phones.
+- **Chamber:** visit pass with live status, address, hours, week strip (today
+  highlighted), serial numbers, and the Google map.
+- **Videos (night):** first video large (2×2), the rest around it.
+- **Reviews:** slow marquee of review cards.
+- **Booking:** night info panel with three numbered steps, phones and the
+  emergency note, beside the white form card.
+- **FAQ:** sticky aside (title + "still have a question?" arch card with phones),
+  numbered questions on the right.
+- **Footer:** large "Breathe easier." call to action, link columns, and the
+  doctor's name as an outline wordmark.
+- **Inner pages:** page hero with breadcrumb, title, lead and an arch with the
+  lung drawing.
 
 ## Components
 
 - **Buttons:** pill, 52px (44px small). Primary = green (booking only).
-  Secondary = navy solid. Quiet = transparent with a navy hairline; on dark
-  sections, a white hairline. Hover darkens; focus shows a 3px navy ring.
+  Secondary = navy solid. Quiet = transparent with a navy hairline; on night, a
+  white hairline. Hover darkens; focus shows a 3px navy ring.
 - **Eyebrow:** 28px brass rule, then the label in small caps.
-- **Cards:** white, `--line` border, `--r`, no shadow at rest; on hover the
-  border turns navy-tinted and the card lifts 4px.
-- **Service card:** outlined icon in a hairline circle, serif title, italic
-  brass number, "Learn more" link.
-- **Credentials line:** degrees as text separated by small brass dots, not boxes.
-- **FAQ:** editorial list separated by hairlines, serif questions, thin plus.
+- **Status pill:** dot + text, green dot when open; updated live by `site.js`.
 - **Inputs:** white, `--line` border, 10px radius, navy focus ring.
 - **Navigation:** text links with a brass underline on hover and on the
-  current page; booking button on the right.
-- **Footer:** night background, brass hairline at the top, three lists.
+  current page; booking button on the right; menu button below 1180px.
+
+## Motion
+
+- Reveal on scroll (`[data-reveal]`, `[data-stagger]`), lung and icon line
+  drawing, the turning seal, the ticker and the review marquee.
+- Everything stops under `prefers-reduced-motion`; the ticker and marquee then
+  show as static rows.
 
 ## Imagery and icons
 
 - One outline icon set (`x-ui-icon`, `x-service-icon`), 1.5px stroke, navy
   on light, brass-light on dark. No emoji, no filled icon tiles.
-- The portrait sits in an arch with a brass hairline offset frame.
-- The lung drawing and the airflow lines are the only illustration; airflow
-  lines are hairlines at low contrast and never cross text on phones.
+- One portrait, always in the arch.

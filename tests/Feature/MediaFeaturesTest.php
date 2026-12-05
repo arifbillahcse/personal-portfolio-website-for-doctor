@@ -61,6 +61,43 @@ class MediaFeaturesTest extends TestCase
         $this->assertTrue($item->getFirstMedia('image')->hasGeneratedConversion('card'));
     }
 
+    public function test_home_moments_use_the_placeholder_until_gallery_photos_exist(): void
+    {
+        $placeholder = asset('assets/img/gallery-placeholder.webp');
+
+        $html = $this->get('/')->assertOk()
+            ->assertSee('Moments from the practice')
+            ->assertDontSee('Trained at home. Recognised worldwide.')
+            ->assertDontSee('class="cred-index"', false)
+            ->assertDontSee('View the gallery')
+            ->getContent();
+        $this->assertSame(5, substr_count($html, 'src="'.$placeholder.'"'));
+        $this->assertSame(5, substr_count($html, 'class="m-tile is-placeholder"'));
+
+        $this->photo();
+        $this->photo(['caption' => ['en' => 'Hidden one'], 'is_published' => false]);
+
+        $html = $this->get('/')->assertOk()
+            ->assertSee('alt="World Asthma Day talk"', false)
+            ->assertDontSee('Hidden one')
+            ->assertSee('View the gallery')
+            ->assertSee('/conversions/', false)
+            ->getContent();
+        $this->assertSame(4, substr_count($html, 'src="'.$placeholder.'"'), 'one real photo, four placeholders');
+
+        $this->get('/bn')->assertOk()->assertSee('কাজের কিছু মুহূর্ত')->assertSee('বিশ্ব অ্যাজমা দিবসের আলোচনা')->assertSee('সব ছবি দেখুন');
+    }
+
+    public function test_home_moments_show_at_most_five_photos(): void
+    {
+        foreach (range(1, 6) as $n) {
+            $this->photo(['caption' => ['en' => "Photo number {$n}"], 'sort_order' => $n]);
+        }
+
+        $html = $this->get('/')->assertOk()->assertSee('Photo number 1')->assertSee('Photo number 5')->assertDontSee('Photo number 6')->getContent();
+        $this->assertStringNotContainsString('gallery-placeholder.webp', $html);
+    }
+
     public function test_images_fall_back_to_the_original_until_conversions_exist(): void
     {
         config(['media-library.queue_conversions_by_default' => true]);

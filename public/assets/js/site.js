@@ -107,20 +107,6 @@
     $$('[data-week] li').forEach((li) => li.classList.toggle('is-today', Number(li.dataset.day) === day));
   }
 
-  /* ---------- 4. Counters ---------- */
-  function runCounter(el) {
-    const target = Number(el.dataset.count);
-    if (reduceMotion || !target) { el.textContent = digits(target); return; }
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / 1400);
-      el.textContent = digits(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    el.textContent = digits(0);
-    requestAnimationFrame(tick);
-  }
-
   /* ---------- 5. Scroll reveals ---------- */
   $$('[data-stagger]').forEach((g) => Array.from(g.children).forEach((c, i) => c.style.setProperty('--i', i)));
   function settle(el) {
@@ -132,7 +118,6 @@
     el.classList.add('is-in');
     if (el.matches('[data-lungs]')) el.classList.add('is-drawn');
     $$('svg[data-lungs]', el).forEach((s) => s.classList.add('is-drawn'));
-    $$('[data-count]', el).forEach(runCounter);
     if (el.matches('[data-reveal], [data-stagger]')) settle(el);
   }
   const watched = $$('[data-reveal], [data-stagger], [data-hero-visual], svg[data-lungs], .map-card');

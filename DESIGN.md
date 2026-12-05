@@ -16,11 +16,11 @@ the token names, never raw values.
 
 | Shape | What it is | Where |
 |---|---|---|
-| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner |
-| **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
-| **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Credentials, services, FAQ |
+| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner, first gallery frame on the homepage |
+| **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty), homepage gallery (where the frames meet) |
+| **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, credentials, videos, booking info, FAQ "still have a question?" card, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage gallery, videos, booking info, FAQ "still have a question?" card, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 
 The lung drawing (`svg[data-lungs]`) is the only illustration. It draws itself
@@ -84,9 +84,16 @@ in on reveal and sits at low contrast behind night panels.
   surname in brass, short bio with a brass side rule, Book + "Call for a serial").
   Portrait arch over a night panel with the turning seal and a live chamber
   status card. Qualification ticker underneath.
-- **Credentials (night):** split head, four stat cells, then a numbered
-  hairline index (abbreviation · full title · awarding body), then leadership
-  roles.
+- **Moments (night, homepage gallery):** split head ("Moments from the
+  practice", lead, "View the gallery" when there are photos), then a five-frame
+  mosaic: a tall arch with an offset brass outline on the left, a wide frame and
+  two small frames in the middle, and a tall frame with a 140px curved
+  bottom-right corner on the right. Each frame has a numbered brass pill (01–05)
+  and its caption; a turning seal (lungs in the centre) sits where the arch
+  meets the middle frames. Photos come from Admin → Gallery (the first five by
+  order); until there are five, `public/assets/img/gallery-placeholder.webp`
+  (a soft out-of-focus light study with a brass camera mark) fills the rest.
+  Phones: two columns, the arch down the left beside two frames, two below.
 - **Services:** numbered index of links; from tablet up a sticky arch panel
   previews the row under the pointer or keyboard focus (icon, number, summary).
 - **About:** title + standfirst + buttons, then a career **journey** (education →

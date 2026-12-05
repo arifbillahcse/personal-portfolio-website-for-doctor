@@ -58,14 +58,14 @@ return [
     'creds' => [
         'eyebrow' => 'Qualifications',
         'title' => 'Trained at home. Recognised worldwide.',
-        'lead' => 'Medical training in Bangladesh, with international fellowships from Edinburgh, the United States and the World Health Organization (Bangkok).',
-        'stat_qualifications' => 'Degrees & fellowships',
-        'stat_fellowships' => 'International fellowships',
-        'stat_services' => 'Conditions treated',
-        'stat_days' => 'Chamber days a week',
-        'type' => ['degree' => 'Degree', 'fellowship' => 'International fellowship', 'membership' => 'Membership', 'award' => 'Award'],
-        'former' => 'Former',
-        'current' => 'Current',
+    ],
+
+    'moments' => [
+        'eyebrow' => 'Gallery',
+        'title' => 'Moments from the practice',
+        'lead' => 'Conferences, talks, training and days at the chamber.',
+        'view_all' => 'View the gallery',
+        'seal' => 'Chest medicine · Talks · Training',
     ],
 
     'services' => [

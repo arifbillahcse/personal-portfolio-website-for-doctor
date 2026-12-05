@@ -9,7 +9,7 @@
 
 @section('content')
     @include('site.partials.hero')
-    @include('site.partials.credentials')
+    @include('site.partials.moments')
 
     {{-- Services --}}
     <section class="services" id="services">

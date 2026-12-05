@@ -77,6 +77,11 @@ return [
         'cta_text' => 'Request a serial online or call the chamber.',
         'other' => 'Other conditions',
         'body_pending' => 'Detailed information about this condition will be added soon. For advice about your own situation, please visit the chamber.',
+        'overview' => 'Overview',
+        'signs_cta' => 'If these sound familiar, book a visit. Early care makes treatment easier.',
+        'care_eyebrow' => 'Diagnosis & treatment',
+        'care_title' => 'Your care, step by step',
+        'on_page' => 'On this page',
     ],
 
     'about' => [

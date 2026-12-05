@@ -103,6 +103,15 @@ in on reveal and sits at low contrast behind night panels.
   list's last line.
 - **Footer:** large "Breathe easier." call to action, then the link columns
   and the copyright line.
+- **Service page:** after the banner, an editorial lede (an "Overview" label and
+  "On this page" links on the left, the opening paragraph as a large serif
+  standfirst on the right); the symptoms as a night panel (service icon,
+  heading, Book / Call buttons, numbered symptoms in two columns); "Your care,
+  step by step" on sand with each `<h2>` section of the body as a numbered
+  chapter card (brass italic number, check-ring list); a red-tinted notice for
+  a closing "Get urgent help" paragraph; and the other conditions as a hairline
+  icon grid that turns night on hover. `App\Support\ServiceBody` splits the
+  admin's rich text into these parts; a body without `<h2>` stays one article.
 - **About profile:** portrait in an arch with an offset brass outline on the
   left; on the right the heading, the bio (first paragraph as a serif
   standfirst), a name-plate sign-off (name in italic, then the qualifications

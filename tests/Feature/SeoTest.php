@@ -171,7 +171,8 @@ class SeoTest extends TestCase
         $this->get('/bn/services/tuberculosis')
             ->assertSee('<title>ঢাকায় যক্ষ্মা (টিবি) বিশেষজ্ঞ | অধ্যাপক ডাঃ এ.কে.এম মোস্তফা হোসেন</title>', false)
             ->assertSee('জাতীয় যক্ষ্মা নিয়ন্ত্রণ কর্মসূচি')
-            ->assertSee('<h2>চিকিৎসা</h2>', false)
+            ->assertSee('<h3>চিকিৎসা</h3>', false)
+            ->assertSee('<h2>ধাপে ধাপে আপনার চিকিৎসা</h2>', false)
             ->assertSee('রাতে ঘাম');
     }
 }

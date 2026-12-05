@@ -137,7 +137,7 @@ html[lang="bn"] .section-head h2 { font-weight: 600; letter-spacing: 0; line-hei
 .btn-ghost { --bg: transparent; --fg: var(--navy); border-color: rgba(8, 61, 115, .28); }
 .btn-ghost:hover { --bg: var(--white); border-color: var(--navy); }
 .on-dark .btn-ghost, .site-footer .btn-ghost, .side-card.dark .btn-ghost { --fg: #fff; border-color: rgba(255, 255, 255, .35); }
-.on-dark .btn-ghost:hover, .site-footer .btn-ghost:hover { --bg: rgba(255, 255, 255, .08); border-color: #fff; }
+.on-dark .btn-ghost:hover, .site-footer .btn-ghost:hover, .svc-signs .btn-ghost:hover { --bg: rgba(255, 255, 255, .08); border-color: #fff; }
 .btn.is-loading { opacity: .7; pointer-events: none; }
 .btn-outline-danger { --bg: var(--white); --fg: #9B2C2C; border-color: rgba(214, 69, 69, .55); }
 .btn-outline-danger:hover { --bg: #FFF6F6; border-color: #9B2C2C; }
@@ -797,8 +797,6 @@ html[lang="bn"] .breadcrumb { letter-spacing: 0; text-transform: none; font-size
 .link-list { display: grid; gap: 2px; }
 .link-list a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
 .link-list a:hover { color: var(--navy); }
-.sub-heading { margin-top: 40px; font-family: var(--font-display); font-weight: 400; font-size: 30px; letter-spacing: -.015em; color: var(--navy); }
-html[lang="bn"] .sub-heading { font-weight: 700; }
 
 /* Rich text from the admin editor */
 .prose { max-width: 68ch; font-size: 17.5px; line-height: 1.75; color: #2E3F50; }
@@ -812,11 +810,105 @@ html[lang="bn"] .sub-heading { font-weight: 700; }
 .prose blockquote { margin: 1.4em 0; padding: 4px 0 4px 20px; border-left: 1px solid var(--brass); font-family: var(--font-display); font-size: 20px; color: var(--ink); }
 .prose img { border-radius: var(--r); }
 html[lang="bn"] .prose { font-size: 18px; line-height: 1.85; }
-.symptom-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
-.symptom-list li { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--white); border: 1px solid var(--line); font-size: 15px; }
-.symptom-list li::before { content: ""; width: 6px; height: 6px; margin-top: 9px; flex: none; border-radius: 50%; background: var(--brass); }
 .cover { margin: 0 0 28px; overflow: hidden; border-radius: var(--r); }
 .cover img { width: 100%; height: auto; }
+/* ---------- Service page: lede, symptoms panel, care chapters, other conditions ---------- */
+.svc-lede { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; align-items: start; }
+.svc-lede-side .reviewed-badge { margin-top: 28px; font-size: 13px; line-height: 1.4; }
+.svc-toc { display: grid; max-width: 280px; margin-top: 30px; }
+.svc-toc p { margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+.svc-toc a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--navy); text-decoration: none; font-weight: 500; font-size: 15px; transition: padding .3s var(--ease), color .2s; }
+.svc-toc a svg { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--brass); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; rotate: 90deg; }
+.svc-toc a:hover { padding-left: 6px; color: var(--ink); }
+.svc-standfirst { max-width: none; }
+.svc-standfirst > p:first-child {
+  font-family: var(--font-display); font-weight: 300; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.38;
+  letter-spacing: -.015em; color: var(--navy); text-wrap: pretty;
+}
+html[lang="bn"] .svc-standfirst > p:first-child { font-family: var(--font-body); font-weight: 500; font-size: clamp(20px, 2vw, 25px); line-height: 1.75; letter-spacing: 0; }
+.svc-lede .cover { margin: 32px 0 0; border-radius: var(--r-lg); }
+
+.svc-signs {
+  position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(48px, 6vw, 88px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px 64px;
+  padding: clamp(36px, 5vw, 64px); color: #fff;
+  border-radius: clamp(64px, 9vw, 140px) var(--r-xl) var(--r-xl) var(--r-xl);
+  background:
+    radial-gradient(520px 360px at 100% 0%, rgba(8, 61, 115, .85), rgba(8, 61, 115, 0) 70%),
+    radial-gradient(420px 300px at 0% 100%, rgba(168, 131, 74, .14), rgba(168, 131, 74, 0) 70%),
+    var(--night);
+}
+.svc-signs::before, .svc-signs::after {
+  content: ""; position: absolute; z-index: -1; right: -120px; bottom: -160px; border-radius: 50%;
+  border: 1px solid rgba(216, 188, 134, .12); width: 420px; height: 420px;
+}
+.svc-signs::after { right: -220px; bottom: -260px; width: 620px; height: 620px; border-color: rgba(216, 188, 134, .07); }
+.svc-signs-icon {
+  width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 26px; border-radius: 50%;
+  border: 1px solid rgba(216, 188, 134, .45); box-shadow: 0 0 0 10px rgba(216, 188, 134, .05);
+}
+.svc-signs-icon svg { width: 30px; height: 30px; fill: none; stroke: var(--brass-light); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.svc-signs-head h2 { font-family: var(--font-display); font-weight: 300; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -.025em; color: #fff; }
+html[lang="bn"] .svc-signs-head h2 { font-weight: 600; letter-spacing: 0; line-height: 1.3; font-size: clamp(28px, 2.8vw, 36px); }
+.svc-signs-head p { max-width: 38ch; margin: 14px 0 28px; color: rgba(255, 255, 255, .72); }
+.svc-signs .btn-ghost { --fg: #fff; border-color: rgba(255, 255, 255, .35); }
+.svc-signs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; align-content: start; }
+.svc-signs-list li {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 6px; padding: 20px 0;
+  border-top: 1px solid var(--line-dark); font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, .9);
+}
+.svc-signs-list .n { padding-top: 2px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 15px; color: var(--brass-light); }
+
+.svc-care { padding: var(--section) 0; background: var(--sand); }
+.svc-care .section-head { margin-bottom: clamp(36px, 4vw, 56px); }
+.svc-chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px; }
+.svc-chapter {
+  position: relative; padding: clamp(32px, 4vw, 48px) clamp(26px, 3.4vw, 44px) clamp(28px, 3vw, 40px);
+  border-radius: 72px var(--r-lg) var(--r-lg) var(--r-lg); border: 1px solid var(--line); background: var(--white);
+}
+.svc-chapter-n { display: block; margin-bottom: 18px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 300; font-size: 56px; line-height: 1; color: var(--brass); }
+.svc-chapter h3 { max-width: 22ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -.015em; color: var(--navy); }
+html[lang="bn"] .svc-chapter h3 { font-weight: 600; letter-spacing: 0; line-height: 1.4; font-size: clamp(21px, 2vw, 25px); }
+.svc-chapter-body { margin-top: 20px; color: #2E3F50; }
+.svc-chapter-body > * + * { margin-top: 14px; }
+.svc-chapter-body ul, .svc-chapter-body ol { list-style: none; padding: 0; }
+.svc-chapter-body li {
+  position: relative; padding: 14px 0 14px 36px; border-top: 1px solid var(--line); line-height: 1.6;
+}
+.svc-chapter-body li::before {
+  content: ""; position: absolute; left: 0; top: 15px; width: 22px; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8834A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8.3 12.3l2.5 2.5 4.9-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.svc-chapter-body li:last-child { border-bottom: 1px solid var(--line); }
+.svc-chapter-body strong { color: var(--ink); }
+.svc-notice {
+  display: flex; align-items: flex-start; gap: 16px; margin-top: 28px; padding: 22px 28px;
+  border-radius: var(--r-lg); border: 1px solid rgba(192, 57, 43, .22); background: #FBEFEC; color: #6B2A21; line-height: 1.6;
+}
+.svc-notice svg { width: 24px; height: 24px; flex: none; margin-top: 1px; fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc-notice strong { color: var(--red); }
+
+.svc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.svc-tiles li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.svc-tile {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) 36px; gap: 18px; align-items: start; height: 100%;
+  padding: 28px 26px; color: inherit; text-decoration: none; transition: background .35s var(--ease);
+}
+.svc-tile-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); transition: border-color .35s; }
+.svc-tile-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--navy); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .35s; }
+.svc-tile-title { display: block; font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.25; color: var(--navy); transition: color .35s; }
+html[lang="bn"] .svc-tile-title { font-weight: 600; font-size: 18px; }
+.svc-tile-sum { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: var(--muted); transition: color .35s; }
+.svc-tile-go { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); transition: background .35s, border-color .35s; }
+.svc-tile-go svg { width: 16px; height: 16px; fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .35s, transform .35s var(--ease); }
+.svc-tile:hover, .svc-tile:focus-visible { background: var(--night); }
+.svc-tile:hover .svc-tile-title, .svc-tile:focus-visible .svc-tile-title { color: #fff; }
+.svc-tile:hover .svc-tile-sum, .svc-tile:focus-visible .svc-tile-sum { color: rgba(255, 255, 255, .7); }
+.svc-tile:hover .svc-tile-icon, .svc-tile:focus-visible .svc-tile-icon { border-color: rgba(216, 188, 134, .5); }
+.svc-tile:hover .svc-tile-icon svg, .svc-tile:focus-visible .svc-tile-icon svg { stroke: var(--brass-light); }
+.svc-tile:hover .svc-tile-go, .svc-tile:focus-visible .svc-tile-go { background: var(--brass-light); border-color: var(--brass-light); }
+.svc-tile:hover .svc-tile-go svg, .svc-tile:focus-visible .svc-tile-go svg { stroke: var(--night); transform: rotate(-45deg); }
+
 /* About: profile with a framed portrait and a name-plate sign-off */
 .profile-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 7vw, 112px); align-items: center; }
 .profile-figure { position: relative; margin: 14px; max-width: 440px; }
@@ -1032,6 +1124,9 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .two-col { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; }
   .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .svc-lede, .svc-signs { grid-template-columns: minmax(0, 1fr); }
+  .svc-toc { display: none; }
+  .svc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-figure { width: min(100% - 32px, 400px); margin-inline: auto; }
   .article-grid, .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1132,8 +1227,16 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 
   .page-hero h1 { font-size: clamp(38px, 10.5vw, 50px); }
   .ph-meta { gap: 16px 28px; margin-top: 28px; padding-top: 24px; }
+  .svc-signs { padding: 36px 24px 28px; border-radius: 64px var(--r-lg) var(--r-lg) var(--r-lg); }
+  .svc-signs-list { grid-template-columns: minmax(0, 1fr); }
+  .svc-chapter { border-radius: 48px var(--r-lg) var(--r-lg) var(--r-lg); }
+  .svc-chapter-n { font-size: 44px; }
+  .svc-notice { padding: 18px 20px; }
+  .svc-tiles { grid-template-columns: minmax(0, 1fr); }
+  .svc-tile { padding: 22px 14px 22px 18px; grid-template-columns: 44px minmax(0, 1fr) 32px; gap: 14px; }
+  .svc-tile-icon { width: 44px; height: 44px; }
   html[lang="bn"] .page-hero h1 { font-size: clamp(30px, 8.6vw, 40px); }
-  .article-grid, .review-grid, .symptom-list { grid-template-columns: minmax(0, 1fr); }
+  .article-grid, .review-grid { grid-template-columns: minmax(0, 1fr); }
   .lb-prev, .lb-next { top: auto; bottom: 20px; translate: none; }
 
   .action-bar {

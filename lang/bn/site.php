@@ -90,6 +90,8 @@ return [
         'career' => 'কর্মজীবন',
         'seeing_patients' => 'রোগী দেখেন :hours।',
         'registration' => 'বিএমডিসি রেজিস্ট্রেশন নং :number',
+        'highlight' => 'কর্মজীবনের বিশেষ দায়িত্ব',
+        'years' => 'বছরের অভিজ্ঞতা',
     ],
 
     'chamber' => [

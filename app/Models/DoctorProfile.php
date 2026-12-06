@@ -22,6 +22,7 @@ class DoctorProfile extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addWebImageCollection('portrait');
+        $this->addWebImageCollection('about_photo');
     }
 
     public static function current(): self
@@ -37,6 +38,29 @@ class DoctorProfile extends Model implements HasMedia
     public function portraitUrl(string $conversion = 'large'): string
     {
         return $this->imageUrl('portrait', $conversion) ?? asset('assets/img/doctor-placeholder.webp');
+    }
+
+    /** Photo beside the homepage About text, or the bundled one until the admin uploads their own. */
+    public function aboutPhotoUrl(string $conversion = 'large'): string
+    {
+        return $this->imageUrl('about_photo', $conversion) ?? asset('assets/img/about-photo.webp');
+    }
+
+    public function hasAboutPhoto(): bool
+    {
+        return $this->getFirstMedia('about_photo') !== null;
+    }
+
+    /** Whole years since "In practice since", or null when it is not set. */
+    public function yearsInPractice(): ?int
+    {
+        if (! $this->practice_since_year) {
+            return null;
+        }
+
+        $years = now()->year - (int) $this->practice_since_year;
+
+        return $years > 0 ? $years : null;
     }
 
     public function fullName(): string

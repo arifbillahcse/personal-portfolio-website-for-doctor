@@ -96,7 +96,14 @@ in on reveal and sits at low contrast behind night panels.
   Phones: two columns, the arch down the left beside two frames, two below.
 - **Services:** numbered index of links; from tablet up a sticky arch panel
   previews the row under the pointer or keyboard focus (icon, number, summary).
-- **About:** title + standfirst + buttons, then a career **journey** (education →
+- **About:** a framed photo on the left (180px curved top-left corner, a brass
+  outline offset down-right, a faded brass dot grid behind the top-right corner)
+  with a white **career-highlight card** (first position) overlapping its bottom
+  edge, and a night **years badge** on the top edge once "In practice since" is
+  set. On the right: title, standfirst, a sign-off (brass-ringed italic monogram,
+  name, specialty and BMDC number) and buttons. Phones and tablets stack title →
+  photo (4:3) → text. The photo is the admin's "About" upload, else the bundled
+  `assets/img/about-photo.webp`. Then the career **journey** (education →
   fellowships → positions → today), horizontal from tablet up, vertical on phones.
 - **Chamber:** visit pass with live status, address, hours, week strip (today
   highlighted), serial numbers, and the Google map.
@@ -163,4 +170,5 @@ in on reveal and sits at low contrast behind night panels.
 
 - One outline icon set (`x-ui-icon`, `x-service-icon`), 1.5px stroke, navy
   on light, brass-light on dark. No emoji, no filled icon tiles.
-- One portrait, always in the arch.
+- One portrait, always in the arch. The homepage About photo is the doctor at
+  work (not the portrait), in the curved-corner frame.

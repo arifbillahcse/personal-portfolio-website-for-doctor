@@ -30,7 +30,7 @@ class Article extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('cover')->singleFile()->acceptsMimeTypes(self::WEB_IMAGE_TYPES);
+        $this->addWebImageCollection('cover');
     }
 
     /** @return BelongsTo<ArticleCategory, $this> */

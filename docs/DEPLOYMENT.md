@@ -260,6 +260,19 @@ Then:
 5. If the project folder is moved, re-create the storage link and the caches,
    because both hold absolute paths:
    `rm public/storage && php artisan storage:link && php artisan optimize:clear && php artisan optimize`.
+6. Uploaded photos live in `storage/app/public` and are served from `/storage/...`.
+   With the link in place the web server sends them directly. If the link is
+   missing (new clone, moved folder, host that forbids symlinks), Laravel still
+   serves the images through a fallback route, only slower, so re-create the
+   link when you notice. Check:
+   `ls -l public/storage` must show `-> .../storage/app/public`.
+7. If uploaded photos show as broken images, check in this order:
+   - the link (step 6),
+   - `php artisan migrate --force` has run (one migration moves photos that
+     older versions saved on the private disk),
+   - the cron queue line (step 4): without it the resized WebP versions are
+     never made, so pages show the full-size original,
+   - then purge the Cloudflare cache.
 
 ---
 

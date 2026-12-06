@@ -45,7 +45,7 @@ class Service extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('cover')->singleFile()->acceptsMimeTypes(self::WEB_IMAGE_TYPES);
+        $this->addWebImageCollection('cover');
     }
 
     public function getRouteKeyName(): string

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\TestimonialSource;
 use App\Enums\VideoPlatform;
+use App\Filament\Resources\GalleryItemResource\Pages\CreateGalleryItem;
 use App\Filament\Resources\GalleryItemResource\Pages\ListGalleryItems;
 use App\Models\GalleryItem;
 use App\Models\Testimonial;
@@ -141,6 +142,26 @@ class MediaFeaturesTest extends TestCase
         $this->assertSame(2, GalleryItem::published()->count());
         $this->assertSame(2, GalleryItem::all()->filter(fn ($i) => $i->getFirstMedia('image'))->count());
         $this->assertSame([], Storage::disk('local')->allFiles(ListGalleryItems::UPLOAD_DIR), 'temporary uploads are cleaned up');
+        $this->assertSame(['public'], GalleryItem::all()->map(fn ($i) => $i->getFirstMedia('image')->disk)->unique()->values()->all());
+    }
+
+    public function test_photos_added_one_by_one_in_admin_are_stored_on_the_public_disk(): void
+    {
+        // Filament's own default disk follows FILESYSTEM_DISK (the private "local" disk), so a
+        // collection without its own disk sent form uploads where no browser can reach them.
+        config(['filament.default_filesystem_disk' => 'local']);
+        $this->actingAs(User::factory()->admin()->create());
+
+        Livewire::test(CreateGalleryItem::class)
+            ->fillForm(['image' => UploadedFile::fake()->image('ward-round.jpg', 1200, 900), 'is_published' => true])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $media = GalleryItem::sole()->getFirstMedia('image');
+        $this->assertSame('public', $media->disk);
+        $this->assertSame('public', $media->conversions_disk);
+        Storage::disk('public')->assertExists($media->getPathRelativeToRoot());
+        $this->assertStringContainsString('/storage/'.$media->id.'/', $media->getUrl());
     }
 
     public function test_review_qr_poster(): void

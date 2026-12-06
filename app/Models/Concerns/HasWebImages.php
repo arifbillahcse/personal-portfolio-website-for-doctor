@@ -4,6 +4,7 @@ namespace App\Models\Concerns;
 
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\MediaCollection;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
@@ -19,6 +20,25 @@ trait HasWebImages
 
     /** Target widths of the conversions below, for srcset. */
     public const IMAGE_WIDTHS = ['thumb' => 400, 'card' => 900, 'large' => 1800];
+
+    /** The disk every uploaded image lives on (MEDIA_DISK, "public" by default). */
+    public static function imageDisk(): string
+    {
+        return (string) config('media-library.disk_name', 'public');
+    }
+
+    /**
+     * A one-image collection on the public image disk. The disk is set on the collection, not
+     * left to the uploader: Filament's form uploads otherwise follow FILESYSTEM_DISK, which is
+     * the private "local" disk, and those images could never be shown on the site.
+     */
+    protected function addWebImageCollection(string $name): MediaCollection
+    {
+        return $this->addMediaCollection($name)
+            ->singleFile()
+            ->acceptsMimeTypes(self::WEB_IMAGE_TYPES)
+            ->useDisk(self::imageDisk());
+    }
 
     /**
      * URL of a resized version, falling back to the original while the

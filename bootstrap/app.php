@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\PublicStorageController;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -13,6 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        // Outside the "web" group (no session or cookies): uploaded images when the
+        // public/storage link is missing. See PublicStorageController.
+        then: function () {
+            Route::get('storage/{path}', PublicStorageController::class)
+                ->where('path', '.*')
+                ->name('storage.public');
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);

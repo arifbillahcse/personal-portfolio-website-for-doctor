@@ -103,6 +103,7 @@ See `.env.example`.
 php artisan migrate --force --seed       # tables + content from the flyer
 php artisan site:fill-service-content    # draft condition pages (only fills empty fields)
 php artisan storage:link
+php artisan site:add-gallery-photos       # the bundled gallery photos (skips ones already added)
 php artisan site:fetch-fonts             # self-host the fonts
 php artisan site:user you@example.com --username=yourname --name="Your Name"   # admin login
 php artisan optimize && php artisan filament:optimize

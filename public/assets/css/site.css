@@ -483,15 +483,93 @@ html[lang="bn"] .as-lead { font-family: var(--font-body); font-weight: 400; font
 .as-years strong { font-family: var(--font-display); font-weight: 400; font-size: 38px; line-height: 1; }
 .as-years span { margin-top: 6px; padding: 0 18px; font-size: 10.5px; font-weight: 600; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; }
 html[lang="bn"] .as-years span { letter-spacing: 0; text-transform: none; font-size: 12px; }
-.as-journey { grid-column: content-start / content-end; grid-row: 2; padding-top: clamp(96px, 10vw, 136px); }
-.as-journey .journey::before { background: rgba(216, 188, 134, .22); }
-.as-journey .journey::after { background: var(--brass-light); }
-.as-journey .j-dot { background: var(--night); border-color: var(--brass-light); }
-.as-journey .journey li.is-now .j-dot { background: var(--brass-light); border-color: var(--brass-light); box-shadow: 0 0 0 6px rgba(216, 188, 134, .14); }
-.as-journey .journey li.is-now .j-dot::after { border-color: rgba(216, 188, 134, .4); }
-.as-journey .j-label { color: var(--brass-light); }
-.as-journey .journey h3 { color: #fff; }
-.as-journey .journey li > p:last-child { color: rgba(255, 255, 255, .6); }
+/* Credentials as a bento on night: a tall education card, the fellowships as gold medallions,
+   a numbered card per position and today's chamber as a strip with its live status. */
+.as-creds { grid-column: content-start / content-end; grid-row: 2; padding-top: clamp(104px, 10vw, 144px); }
+.cv-head { display: flex; align-items: flex-end; gap: 28px; margin-bottom: 32px; }
+.cv-head::after { content: ""; flex: 1; height: 1px; margin-bottom: 12px; background: linear-gradient(90deg, rgba(216, 188, 134, .45), rgba(216, 188, 134, 0)); }
+.cv-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-light); }
+.cv-title { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; color: #fff; }
+html[lang="bn"] .cv-eyebrow { letter-spacing: 0; text-transform: none; font-size: 14px; }
+html[lang="bn"] .cv-title { font-weight: 500; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.4; }
+.cv-grid {
+  display: grid; gap: 20px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: "edu fellow" "edu career" "today today";
+}
+.cv-grid.no-edu { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fellow" "career" "today"; }
+.cv-grid.no-fellow { grid-template-areas: "edu career" "today today"; }
+.cv-grid.no-edu.no-fellow { grid-template-areas: "career" "today"; }
+.cv-tile {
+  position: relative; overflow: hidden; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015) 60%);
+  border: 1px solid rgba(216, 188, 134, .18);
+  transition: transform .5s var(--ease), border-color .5s var(--ease), background-color .5s var(--ease);
+}
+.cv-tile:hover { transform: translateY(-4px); border-color: rgba(216, 188, 134, .42); }
+.cv-label { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-light); }
+html[lang="bn"] .cv-label { letter-spacing: 0; text-transform: none; font-size: 13.5px; }
+.cv-label svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Education: the degrees as a ruled list, the mortarboard faint behind. */
+.cv-edu { grid-area: edu; display: flex; flex-direction: column; }
+.cv-edu::after {
+  content: ""; position: absolute; right: -96px; top: -96px; width: 240px; height: 240px; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(216, 188, 134, .14); box-shadow: 0 0 0 28px rgba(216, 188, 134, .025), 0 0 0 29px rgba(216, 188, 134, .1);
+}
+.cv-degrees { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; margin: 40px 0 0; padding: 0; list-style: none; }
+.cv-degrees li { display: grid; gap: 6px; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.cv-degrees li:first-child { border-top: 0; padding-top: 0; }
+.cv-degrees li:last-child { padding-bottom: 0; }
+.cv-degrees strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; color: #fff; }
+.cv-degrees span { font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .62); }
+
+/* Fellowships: gold medallions with a double ring, the awarding body below each. */
+.cv-fellow { grid-area: fellow; }
+.cv-medals { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 28px 20px; margin: 28px 0 0; padding: 0; list-style: none; }
+.cv-medals li { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.cv-medal {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 112px; height: 112px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #F3E3C0 0%, var(--brass-light) 42%, #B8935A 100%);
+  box-shadow: 0 0 0 6px rgba(216, 188, 134, .07), 0 0 0 7px rgba(216, 188, 134, .32), 0 18px 32px -16px rgba(0, 0, 0, .7);
+  color: var(--night); line-height: 1; transition: transform .8s var(--ease);
+}
+.cv-medal::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgba(10, 31, 53, .28); }
+.cv-medal strong { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 22px; letter-spacing: .01em; }
+.cv-medal small { margin-top: 6px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 12.5px; color: rgba(10, 31, 53, .72); }
+.cv-medals li:hover .cv-medal { transform: rotate(-10deg) scale(1.04); }
+.cv-medal-body { max-width: 20ch; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, .72); }
+
+/* Career: one card per position, numbered with a large outlined figure. */
+.cv-career { grid-area: career; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.cv-pos { display: flex; flex-direction: column; gap: 12px; min-height: 196px; }
+.cv-pos-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cv-num {
+  flex: none; margin: -8px -4px -12px 0; pointer-events: none;
+  font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 300; font-size: 64px; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(216, 188, 134, .38); transition: -webkit-text-stroke-color .5s var(--ease);
+}
+.cv-pos:hover .cv-num { -webkit-text-stroke-color: rgba(216, 188, 134, .8); }
+.cv-pos h4 { margin: auto 0 0; font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.3; color: #fff; text-wrap: balance; }
+html[lang="bn"] .cv-pos h4 { font-weight: 500; font-size: 19px; line-height: 1.5; }
+.cv-sub { margin: 0; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .62); }
+
+/* Today: the chamber as a strip, with the live open/closed status. */
+.cv-today {
+  grid-area: today; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 16px 28px;
+  padding-block: 24px; color: #fff; text-decoration: none;
+  background: linear-gradient(90deg, rgba(216, 188, 134, .16), rgba(216, 188, 134, .03) 70%);
+  border-color: rgba(216, 188, 134, .32);
+}
+.cv-today-name { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.3; }
+html[lang="bn"] .cv-today-name { font-weight: 500; font-size: 20px; }
+.cv-today-hours { font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .68); }
+.cv-go {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(216, 188, 134, .55); color: var(--brass-light);
+  transition: background-color .4s var(--ease), color .4s var(--ease), transform .4s var(--ease);
+}
+.cv-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cv-today:hover .cv-go, .cv-today:focus-visible .cv-go { background: var(--brass-light); color: var(--night); transform: translateX(4px); }
+.cv-today:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 4px; }
 
 .journey { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; }
 .journey::before, .journey::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(168, 131, 74, .3); }
@@ -1190,7 +1268,18 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .as-copy { grid-column: content-start / content-end; grid-row: 2; padding: 64px 0 0; }
   .as-years { grid-column: content-start / content-end; width: 112px; height: 112px; margin-bottom: -56px; }
   .as-years strong { font-size: 32px; }
-  .as-journey { grid-row: 3; padding-top: 72px; }
+  .as-creds { grid-row: 3; padding-top: 80px; }
+  .cv-grid, .cv-grid.no-fellow { grid-template-columns: minmax(0, 1fr); grid-template-areas: "edu" "fellow" "career" "today"; }
+  .cv-grid.no-edu { grid-template-areas: "fellow" "career" "today"; }
+  .cv-degrees { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px 28px; }
+  .cv-degrees li, .cv-degrees li:first-child { padding: 0 0 0 18px; border-top: 0; border-left: 1px solid rgba(216, 188, 134, .3); }
+  .cv-edu::after { display: none; }
+  .cv-today { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 24px; }
+  .cv-today > .cv-label { grid-column: 1 / 3; grid-row: 1; }
+  .cv-today-name { grid-column: 1 / -1; grid-row: 2; }
+  .cv-today .status { grid-column: 1; grid-row: 3; justify-self: start; }
+  .cv-today-hours { grid-column: 2 / -1; grid-row: 3; }
+  .cv-go { grid-column: 3; grid-row: 1; }
   .m-seal { width: 96px; height: 96px; }
 
   .svc-index { grid-template-columns: minmax(0, 1fr); }
@@ -1328,6 +1417,29 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   html[lang="bn"] .as-years span { font-size: 10px; }
   .as-lead { padding-left: 16px; }
   .as-sign strong { font-size: 18px; }
+  .as-creds { padding-top: 72px; }
+  .cv-head { margin-bottom: 24px; }
+  .cv-head::after { display: none; }
+  .cv-grid, .cv-career { gap: 14px; }
+  .cv-tile:hover { transform: none; }
+  .cv-pos { min-height: 0; }
+  .cv-pos h4 { margin-top: 6px; }
+  .cv-num { font-size: 50px; }
+  .cv-medals { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 22px; }
+  .cv-medals li { flex-direction: row; gap: 20px; text-align: left; }
+  .cv-medal { flex: none; width: 84px; height: 84px; }
+  .cv-medal::before { inset: 5px; }
+  .cv-medal strong { font-size: 17px; }
+  .cv-medal small { margin-top: 4px; font-size: 11px; }
+  .cv-medal-body { max-width: none; font-size: 14.5px; }
+  .cv-degrees { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 22px; }
+  .cv-degrees strong { font-size: 26px; }
+  .cv-today { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; padding-block: 22px; }
+  .cv-today > .cv-label { grid-column: 1; grid-row: 1; }
+  .cv-today-name { grid-column: 1 / -1; grid-row: 2; font-size: 20px; }
+  .cv-today .status { grid-column: 1 / -1; grid-row: 3; padding: 7px 12px; border-radius: 16px; font-size: 12.5px; line-height: 1.4; }
+  .cv-today-hours { grid-column: 1 / -1; grid-row: 4; }
+  .cv-go { grid-column: 2; grid-row: 1; width: 42px; height: 42px; }
   .map-card { min-height: 320px; }
 
   .video-grid { grid-template-columns: minmax(0, 1fr); }

@@ -105,8 +105,16 @@ in on reveal and sits at low contrast behind night panels.
   monogram, name, specialty, BMDC number in brass) and white + ghost buttons. A
   brass disc with the years of practice sits on the photo's bottom edge once "In
   practice since" is set. The surname, huge, is a faint brass outline along the
-  foot. The career **journey** (education → fellowships → positions → today) runs
-  underneath in its night colours, horizontal from tablet up, vertical on phones.
+  foot. Underneath, the **credentials bento** ("Trained at home. Recognised
+  worldwide."): a tall Education card (degrees in serif over their full names, a
+  faint brass ring in the corner), the Fellowships as gold medallions with a
+  double ring (English mark split like the hero seal, "FRCP" over italic "Edin",
+  the awarding body below; they tilt on hover), one card per position with a
+  large outlined italic number, and a full-width Today strip linking to the
+  chamber (name, live open/closed pill, hours, round arrow). Tiles are faint
+  glass on night with brass hairline borders and lift on hover. Below 960px they
+  stack; on phones the medallions become rows (medal left, body right). An empty
+  group closes up (`no-edu`, `no-fellow`).
   The photo is the admin's "About" upload, else the bundled
   `assets/img/about-photo.webp`.
 - **Chamber:** visit pass with live status, address, hours, week strip (today

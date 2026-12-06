@@ -70,7 +70,6 @@ class MediaFeaturesTest extends TestCase
 
         $html = $this->get('/')->assertOk()
             ->assertSee('Moments from the practice')
-            ->assertDontSee('Trained at home. Recognised worldwide.')
             ->assertDontSee('class="cred-index"', false)
             ->assertSee('View the gallery')
             ->assertSee('href="'.url('/gallery').'"', false)

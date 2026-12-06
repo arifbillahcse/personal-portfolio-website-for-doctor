@@ -27,7 +27,7 @@
 
     {{-- About, as a night "magazine spread": a full-bleed photo running off the top and right
          edges, the intro and sign-off beside it, the surname as a faint outline behind, and the
-         career journey along the foot. --}}
+         credentials as a bento along the foot. --}}
     @php
         $years = $doctor->yearsInPractice();
         // The last two words of the title in brass italic: "... to *chest medicine*".
@@ -76,8 +76,8 @@
             </div>
         </div>
 
-        <div class="as-journey">
-            @include('site.partials.timeline')
+        <div class="as-creds">
+            @include('site.partials.about-credentials')
         </div>
     </section>
 

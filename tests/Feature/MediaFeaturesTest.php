@@ -72,7 +72,8 @@ class MediaFeaturesTest extends TestCase
             ->assertSee('Moments from the practice')
             ->assertDontSee('Trained at home. Recognised worldwide.')
             ->assertDontSee('class="cred-index"', false)
-            ->assertDontSee('View the gallery')
+            ->assertSee('View the gallery')
+            ->assertSee('href="'.url('/gallery').'"', false)
             ->getContent();
         $this->assertSame(5, substr_count($html, 'src="'.$placeholder.'"'));
         $this->assertSame(5, substr_count($html, 'class="m-tile is-placeholder"'));

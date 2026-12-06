@@ -19,9 +19,7 @@
             </div>
             <div class="moments-side on-dark" data-reveal style="--d:.15s">
                 <p class="lead">{{ __('site.moments.lead') }}</p>
-                @if ($moments->isNotEmpty())
-                    <a class="btn btn-ghost" href="{{ localized_route('gallery') }}"><span>{{ __('site.moments.view_all') }}</span><x-ui-icon name="arrow" /></a>
-                @endif
+                <a class="btn btn-ghost" href="{{ localized_route('gallery') }}"><span>{{ __('site.moments.view_all') }}</span><x-ui-icon name="arrow" /></a>
             </div>
         </div>
 

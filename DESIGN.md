@@ -85,7 +85,7 @@ in on reveal and sits at low contrast behind night panels.
   Portrait arch over a night panel with the turning seal and a live chamber
   status card. Qualification ticker underneath.
 - **Moments (night, homepage gallery):** split head ("Moments from the
-  practice", lead, "View the gallery" when there are photos), then a five-frame
+  practice", lead, "View the gallery" button), then a five-frame
   mosaic: a tall arch with an offset brass outline on the left, a wide frame and
   two small frames in the middle, and a tall frame with a 140px curved
   bottom-right corner on the right. Each frame has a numbered brass pill (01–05)

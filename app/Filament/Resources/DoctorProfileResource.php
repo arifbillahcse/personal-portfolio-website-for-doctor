@@ -49,7 +49,7 @@ class DoctorProfileResource extends Resource
             Section::make('Homepage "About" photo')->collapsible()->schema([
                 SpatieMediaLibraryFileUpload::make('about_photo')->collection('about_photo')->hiddenLabel()
                     ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->imageEditor()->maxSize(8192)
-                    ->helperText('The doctor at work, shown beside the About text on the homepage (at least 1200 px wide). Leave empty to use the bundled X-ray photo. No patients without their written consent.'),
+                    ->helperText('The doctor at work, shown large beside the About text on the homepage (at least 1600 px wide, face near the middle). Leave empty to use the bundled X-ray photo. No patients without their written consent.'),
             ]),
             Translatable::tabs(fn (string $l, bool $required) => [
                 TextInput::make("title_prefix.$l")->label('Title')->placeholder('Prof. Dr.')->required($required)->maxLength(40),

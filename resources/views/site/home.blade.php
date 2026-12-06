@@ -25,63 +25,58 @@
         </div>
     </section>
 
-    {{-- About: framed photo with a career-highlight card on the left, intro and sign-off on the right, then the journey --}}
+    {{-- About, as a night "magazine spread": a full-bleed photo running off the top and right
+         edges, the intro and sign-off beside it, the surname as a faint outline behind, and the
+         career journey along the foot. --}}
     @php
-        $highlight = $positions->first();
         $years = $doctor->yearsInPractice();
+        // The last two words of the title in brass italic: "... to *chest medicine*".
+        $aboutWords = preg_split('/\s+/u', trim(__('site.about.title')));
+        $aboutEnd = implode(' ', array_splice($aboutWords, -2));
+        $aboutStart = implode(' ', $aboutWords);
         // Monogram from the English name, skipping initials such as "A.K.M.": "Mostafa Hossain" -> "MH".
         $monogram = collect(preg_split('/\s+/u', (string) $doctor->getTranslation('name', 'en')))
             ->reject(fn ($word) => $word === '' || str_contains($word, '.'))
             ->take(-2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('');
+        $surname = \Illuminate\Support\Str::afterLast(trim((string) $doctor->name), ' ');
     @endphp
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-grid">
-                <div @class(['about-visual', 'is-default' => ! $doctor->hasAboutPhoto()]) data-reveal>
-                    <span class="about-dots" aria-hidden="true"></span>
-                    <span class="about-frame" aria-hidden="true"></span>
-                    <figure class="about-photo">
-                        <img src="{{ $doctor->aboutPhotoUrl('large') }}" @if ($srcset = $doctor->imageSrcset('about_photo')) srcset="{{ $srcset }}" sizes="(max-width: 960px) 92vw, 46vw" @endif alt="{{ $doctor->fullName() }}" loading="lazy" decoding="async">
-                    </figure>
-                    @if ($years)
-                        <p class="about-years"><strong>{{ local_digits($years) }}+</strong><span>{{ __('site.about.years') }}</span></p>
-                    @endif
-                    @if ($highlight)
-                        <div class="about-card">
-                            <span class="about-card-icon" aria-hidden="true"><x-ui-icon name="building" /></span>
-                            <p>
-                                <small>{{ __('site.about.highlight') }}</small>
-                                <strong>{{ $highlight->title }}</strong>
-                                <span>{{ $highlight->institution }}</span>
-                            </p>
-                        </div>
-                    @endif
-                </div>
+    <section class="about-spread" id="about" data-mark="{{ $surname }}">
+        <figure @class(['as-photo', 'is-default' => ! $doctor->hasAboutPhoto()]) data-reveal>
+            <img src="{{ $doctor->aboutPhotoUrl('large') }}" @if ($srcset = $doctor->imageSrcset('about_photo')) srcset="{{ $srcset }}" sizes="(max-width: 960px) 100vw, 50vw" @endif alt="{{ $doctor->fullName() }}" loading="lazy" decoding="async">
+            <span class="as-photo-line" aria-hidden="true"></span>
+        </figure>
 
-                <div class="section-head about-head" data-reveal style="--d:.1s">
-                    <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.about.eyebrow') }}</span></p>
-                    <h2>{{ __('site.about.title') }}</h2>
-                </div>
+        @if ($years)
+            <p class="as-years" data-reveal style="--d:.5s"><strong>{{ local_digits($years) }}+</strong><span>{{ __('site.about.years') }}</span></p>
+        @endif
 
-                <div class="about-body" data-reveal style="--d:.2s">
-                    @if ($standfirst !== '')
-                        <p class="standfirst">{{ $standfirst }}</p>
-                    @endif
-                    <div class="about-sign">
-                        @if ($monogram !== '')
-                            <span class="about-monogram" aria-hidden="true">{{ $monogram }}</span>
-                        @endif
-                        <p>
-                            <strong>{{ $doctor->fullName() }}</strong>
-                            <span>{{ $doctor->specialty }}@if ($doctor->registration_number) · {{ __('site.about.registration', ['number' => $doctor->registration_number]) }}@endif</span>
-                        </p>
-                    </div>
-                    <div class="cta-row">
-                        <a class="btn btn-blue" href="{{ localized_route('about') }}">{{ __('site.cta.read_more') }}</a>
-                        <a class="btn btn-ghost" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
-                    </div>
-                </div>
+        <div class="as-copy">
+            <div class="section-head on-dark" data-reveal>
+                <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.about.eyebrow') }}</span></p>
+                <h2>@if ($aboutStart !== ''){{ $aboutStart }} @endif<em>{{ $aboutEnd }}</em></h2>
             </div>
+            @if ($standfirst !== '')
+                <p class="as-lead" data-reveal style="--d:.12s">{{ $standfirst }}</p>
+            @endif
+            <div class="as-sign" data-reveal style="--d:.2s">
+                @if ($monogram !== '')
+                    <span class="as-monogram" aria-hidden="true">{{ $monogram }}</span>
+                @endif
+                <p>
+                    <strong>{{ $doctor->fullName() }}</strong>
+                    <span>{{ $doctor->specialty }}</span>
+                    @if ($doctor->registration_number)
+                        <span class="as-reg">{{ __('site.about.registration', ['number' => $doctor->registration_number]) }}</span>
+                    @endif
+                </p>
+            </div>
+            <div class="cta-row on-dark" data-reveal style="--d:.28s">
+                <a class="btn btn-white" href="{{ localized_route('about') }}"><span>{{ __('site.cta.read_more') }}</span><x-ui-icon name="arrow" /></a>
+                <a class="btn btn-ghost" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
+            </div>
+        </div>
+
+        <div class="as-journey">
             @include('site.partials.timeline')
         </div>
     </section>

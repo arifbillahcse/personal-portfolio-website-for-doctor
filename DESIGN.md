@@ -20,7 +20,7 @@ the token names, never raw values.
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty), homepage gallery (where the frames meet) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage gallery, videos, booking info, FAQ "still have a question?" card, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage gallery, homepage About, videos, booking info, FAQ "still have a question?" card, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 
 The lung drawing (`svg[data-lungs]`) is the only illustration. It draws itself
@@ -96,15 +96,19 @@ in on reveal and sits at low contrast behind night panels.
   Phones: two columns, the arch down the left beside two frames, two below.
 - **Services:** numbered index of links; from tablet up a sticky arch panel
   previews the row under the pointer or keyboard focus (icon, number, summary).
-- **About:** a framed photo on the left (180px curved top-left corner, a brass
-  outline offset down-right, a faded brass dot grid behind the top-right corner)
-  with a white **career-highlight card** (first position) overlapping its bottom
-  edge, and a night **years badge** on the top edge once "In practice since" is
-  set. On the right: title, standfirst, a sign-off (brass-ringed italic monogram,
-  name, specialty and BMDC number) and buttons. Phones and tablets stack title →
-  photo (4:3) → text. The photo is the admin's "About" upload, else the bundled
-  `assets/img/about-photo.webp`. Then the career **journey** (education →
-  fellowships → positions → today), horizontal from tablet up, vertical on phones.
+- **About (night, magazine spread):** the photo runs off the top and right edges
+  of the section (right half from tablet up, full width on top below 960px), with
+  a 140–260px curved bottom-left corner, a brass hairline inset 22px, a night fade
+  on its left edge and a slow 12s "breathing" scale; it wipes in from the right.
+  Beside it: eyebrow, title with the last two words in brass italic (colour only in
+  Bangla), the standfirst behind a brass rule, a sign-off (brass-ringed italic
+  monogram, name, specialty, BMDC number in brass) and white + ghost buttons. A
+  brass disc with the years of practice sits on the photo's bottom edge once "In
+  practice since" is set. The surname, huge, is a faint brass outline along the
+  foot. The career **journey** (education → fellowships → positions → today) runs
+  underneath in its night colours, horizontal from tablet up, vertical on phones.
+  The photo is the admin's "About" upload, else the bundled
+  `assets/img/about-photo.webp`.
 - **Chamber:** visit pass with live status, address, hours, week strip (today
   highlighted), serial numbers, and the Google map.
 - **Videos (night):** first video large (2×2), the rest around it.
@@ -171,4 +175,4 @@ in on reveal and sits at low contrast behind night panels.
 - One outline icon set (`x-ui-icon`, `x-service-icon`), 1.5px stroke, navy
   on light, brass-light on dark. No emoji, no filled icon tiles.
 - One portrait, always in the arch. The homepage About photo is the doctor at
-  work (not the portrait), in the curved-corner frame.
+  work (not the portrait), full-bleed in the night spread.

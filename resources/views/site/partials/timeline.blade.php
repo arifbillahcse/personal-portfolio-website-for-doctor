@@ -1,7 +1,8 @@
 {{-- Career journey: a horizontal track from tablet up, vertical on phones. --}}
 @php
     $degrees = $qualifications->where('type', \App\Enums\QualificationType::Degree);
-    $join = fn ($items) => $items->map(fn ($q) => $q->abbreviation)->implode(' · ');
+    // A no-break space before each dot keeps the dot at the end of a line, never the start.
+    $join = fn ($items) => $items->map(fn ($q) => $q->abbreviation)->implode("\u{00A0}· ");
 @endphp
 <ol class="journey" data-stagger>
     @if ($degrees->isNotEmpty())

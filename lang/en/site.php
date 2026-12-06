@@ -93,7 +93,6 @@ return [
         'career' => 'Career',
         'seeing_patients' => 'Seeing patients :hours.',
         'registration' => 'BMDC registration no. :number',
-        'highlight' => 'Career highlight',
         'years' => 'years of practice',
     ],
 

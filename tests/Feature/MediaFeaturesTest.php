@@ -12,11 +12,13 @@ use App\Models\User;
 use App\Models\Video;
 use App\Settings\GeneralSettings;
 use Database\Seeders\DatabaseSeeder;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Tests\TestCase;
 
 class MediaFeaturesTest extends TestCase
@@ -162,6 +164,34 @@ class MediaFeaturesTest extends TestCase
         $this->assertSame('public', $media->conversions_disk);
         Storage::disk('public')->assertExists($media->getPathRelativeToRoot());
         $this->assertStringContainsString('/storage/'.$media->id.'/', $media->getUrl());
+    }
+
+    public function test_admin_deletes_photos_from_the_list_with_their_files(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $one = $this->photo(['caption' => ['en' => 'Delete me']]);
+        $two = $this->photo(['caption' => ['en' => 'Bulk one']]);
+        $three = $this->photo(['caption' => ['en' => 'Bulk two']]);
+        $keep = $this->photo(['caption' => ['en' => 'Keep me']]);
+        $folder = (string) $one->getFirstMedia('image')->id;
+        Storage::disk('public')->assertExists($folder);
+
+        Livewire::test(ListGalleryItems::class)
+            ->assertActionVisible(TestAction::make('delete')->table($one))
+            ->callAction(TestAction::make('delete')->table($one))
+            ->assertHasNoActionErrors();
+
+        $this->assertModelMissing($one);
+        Storage::disk('public')->assertMissing($folder);
+
+        Livewire::test(ListGalleryItems::class)
+            ->selectTableRecords([$two, $three])
+            ->callAction(TestAction::make('delete')->table()->bulk())
+            ->assertHasNoActionErrors();
+
+        $this->assertSame(['Keep me'], GalleryItem::all()->map->getTranslation('caption', 'en')->all());
+        $this->assertSame(1, Media::count(), 'only the kept photo has files left');
+        $this->assertSame([], array_diff(Storage::disk('public')->directories(), [(string) $keep->getFirstMedia('image')->id]));
     }
 
     public function test_review_qr_poster(): void

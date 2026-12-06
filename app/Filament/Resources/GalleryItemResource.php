@@ -7,7 +7,7 @@ use App\Filament\Resources\GalleryItemResource\Pages;
 use App\Filament\Support\Translatable;
 use App\Models\GalleryItem;
 use BackedEnum;
-use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
@@ -62,11 +62,24 @@ class GalleryItemResource extends Resource
             ->columns([
                 SpatieMediaLibraryImageColumn::make('image')->collection('image')->conversion('thumb')->height(60),
                 TextColumn::make('caption')->wrap(),
-                TextColumn::make('taken_at')->date(),
+                TextColumn::make('taken_at')->date()->visibleFrom('md'),
                 IconColumn::make('is_published')->label('Shown')->boolean(),
             ])
-            ->recordActions([EditAction::make()])
-            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
+            // Delete sits in plain sight on every row and, once photos are ticked, as its own button,
+            // not inside a "Bulk actions" menu (on a phone, where the row buttons are scrolled off to
+            // the right, ticking a photo is the quick way). Deleting also removes the files.
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make()
+                    ->modalHeading('Delete this photo?')
+                    ->modalDescription('It is removed from the website and deleted from the server. This cannot be undone.'),
+            ])
+            ->toolbarActions([
+                DeleteBulkAction::make()
+                    ->label('Delete selected')
+                    ->modalHeading('Delete the selected photos?')
+                    ->modalDescription('They are removed from the website and deleted from the server. This cannot be undone.'),
+            ]);
     }
 
     public static function getPages(): array

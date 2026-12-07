@@ -25,59 +25,71 @@
         </div>
     </section>
 
-    {{-- About, as a night "magazine spread": a full-bleed photo running off the top and right
-         edges, the intro and sign-off beside it, the surname as a faint outline behind, and the
-         credentials as a bento along the foot. --}}
+    {{-- About, "Breath": the intro and qualifications beside a drawing of the chest (ribs, lungs
+         and the bronchial tree, drawn by site.js into svg[data-chest]) with the About photo in an
+         arch at its heart, then the first six services as tiles whose icons move. --}}
     @php
         $years = $doctor->yearsInPractice();
         // The last two words of the title in brass italic: "... to *chest medicine*".
         $aboutWords = preg_split('/\s+/u', trim(__('site.about.title')));
         $aboutEnd = implode(' ', array_splice($aboutWords, -2));
         $aboutStart = implode(' ', $aboutWords);
-        // Monogram from the English name, skipping initials such as "A.K.M.": "Mostafa Hossain" -> "MH".
-        $monogram = collect(preg_split('/\s+/u', (string) $doctor->getTranslation('name', 'en')))
-            ->reject(fn ($word) => $word === '' || str_contains($word, '.'))
-            ->take(-2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('');
-        $surname = \Illuminate\Support\Str::afterLast(trim((string) $doctor->name), ' ');
+        // Degrees then fellowships as chips, the bracketed part set apart: "MD (Chest)" -> ["MD", "Chest"].
+        $chips = $qualifications->map(fn ($q) => preg_match('/^(.*?)\s*\((.*)\)$/u', (string) $q->abbreviation, $m)
+            ? [$m[1], $m[2]]
+            : [(string) $q->abbreviation, '']);
     @endphp
-    <section class="about-spread" id="about" data-mark="{{ $surname }}">
-        <figure @class(['as-photo', 'is-default' => ! $doctor->hasAboutPhoto()]) data-reveal>
-            <img src="{{ $doctor->aboutPhotoUrl('large') }}" @if ($srcset = $doctor->imageSrcset('about_photo')) srcset="{{ $srcset }}" sizes="(max-width: 960px) 100vw, 50vw" @endif alt="{{ $doctor->fullName() }}" loading="lazy" decoding="async">
-            <span class="as-photo-line" aria-hidden="true"></span>
-        </figure>
-
-        @if ($years)
-            <p class="as-years" data-reveal style="--d:.5s"><strong>{{ local_digits($years) }}+</strong><span>{{ __('site.about.years') }}</span></p>
-        @endif
-
-        <div class="as-copy">
-            <div class="section-head on-dark" data-reveal>
-                <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.about.eyebrow') }}</span></p>
-                <h2>@if ($aboutStart !== ''){{ $aboutStart }} @endif<em>{{ $aboutEnd }}</em></h2>
-            </div>
-            @if ($standfirst !== '')
-                <p class="as-lead" data-reveal style="--d:.12s">{{ $standfirst }}</p>
-            @endif
-            <div class="as-sign" data-reveal style="--d:.2s">
-                @if ($monogram !== '')
-                    <span class="as-monogram" aria-hidden="true">{{ $monogram }}</span>
-                @endif
-                <p>
-                    <strong>{{ $doctor->fullName() }}</strong>
-                    <span>{{ $doctor->specialty }}</span>
-                    @if ($doctor->registration_number)
-                        <span class="as-reg">{{ __('site.about.registration', ['number' => $doctor->registration_number]) }}</span>
+    <section class="about-breath" id="about" data-motion>
+        <div class="container">
+            <div class="ab-grid">
+                <div class="ab-copy">
+                    <div class="section-head" data-reveal>
+                        <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.about.eyebrow') }}</span></p>
+                        <h2>@if ($aboutStart !== ''){{ $aboutStart }} @endif<em>{{ $aboutEnd }}</em></h2>
+                    </div>
+                    @if ($standfirst !== '')
+                        <p class="ab-lead" data-reveal style="--d:.1s">{{ $standfirst }}</p>
                     @endif
-                </p>
-            </div>
-            <div class="cta-row on-dark" data-reveal style="--d:.28s">
-                <a class="btn btn-white" href="{{ localized_route('about') }}"><span>{{ __('site.cta.read_more') }}</span><x-ui-icon name="arrow" /></a>
-                <a class="btn btn-ghost" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
-            </div>
-        </div>
+                    @if ($chips->isNotEmpty())
+                        <ul class="ab-chips" aria-label="{{ __('site.creds.eyebrow') }}" data-stagger>
+                            @foreach ($chips as [$main, $sub])
+                                <li>{{ $main }}@if ($sub !== '') <i>({{ $sub }})</i>@endif</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                    @if ($doctor->registration_number)
+                        <p class="ab-reg">{{ __('site.about.registration', ['number' => $doctor->registration_number]) }}</p>
+                    @endif
+                    <div class="cta-row" data-reveal style="--d:.2s">
+                        <a class="btn btn-blue" href="{{ localized_route('about') }}"><span>{{ __('site.cta.read_more') }}</span><x-ui-icon name="arrow" /></a>
+                        <a class="btn btn-ghost" href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a>
+                    </div>
+                </div>
 
-        <div class="as-creds">
-            @include('site.partials.about-credentials')
+                <div class="ab-visual">
+                    <svg class="ab-chest" viewBox="0 0 400 440" data-chest aria-hidden="true"></svg>
+                    <figure @class(['ab-arch', 'is-default' => ! $doctor->hasAboutPhoto()]) data-reveal style="--d:.15s">
+                        <img src="{{ $doctor->aboutPhotoUrl('large') }}" @if ($srcset = $doctor->imageSrcset('about_photo')) srcset="{{ $srcset }}" sizes="560px" @endif alt="{{ $doctor->fullName() }}" loading="lazy" decoding="async">
+                    </figure>
+                    @if ($years)
+                        <p class="ab-years" data-reveal style="--d:.4s"><strong>{{ local_digits($years) }}+</strong><span>{{ __('site.about.years') }}</span></p>
+                    @endif
+                </div>
+            </div>
+
+            @if ($expertise->isNotEmpty())
+                <div class="ab-areas-head" data-reveal><p class="ab-label">{{ __('site.about.expertise') }}</p></div>
+                <ul class="ab-areas" data-stagger>
+                    @foreach ($expertise as $service)
+                        <li>
+                            <a href="{{ localized_route('services.show', ['slug' => $service->slug]) }}">
+                                <span class="ab-icon"><x-service-icon :name="$service->icon" animated /></span>
+                                <span class="ab-area-name">{{ $service->title }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
     </section>
 

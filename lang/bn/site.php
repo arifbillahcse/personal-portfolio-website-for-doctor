@@ -114,6 +114,7 @@ return [
         'seeing_patients' => 'রোগী দেখেন :hours।',
         'registration' => 'বিএমডিসি রেজিস্ট্রেশন নং :number',
         'years' => 'বছরের অভিজ্ঞতা',
+        'expertise' => 'যেসব রোগের চিকিৎসা করেন',
     ],
 
     'chamber' => [

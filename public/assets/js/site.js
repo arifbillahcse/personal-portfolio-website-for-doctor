@@ -59,6 +59,38 @@
   }
   $$('svg[data-lungs]').forEach((svg) => buildLungs(svg, svg.dataset.lungs || 'card'));
 
+  // The chest for the homepage About (svg[data-chest], viewBox 400 x 440): seven pairs of ribs,
+  // collarbones and sternum, the lungs with a bronchial tree, the trachea with its rings and air
+  // running down it, and the diaphragm. Drawn in by .is-drawn like the lungs above.
+  const CHEST_L = 'M156 74C124 80 98 132 90 204C84 258 86 306 98 332C124 344 162 336 186 320C190 272 189 220 185 172C183 128 175 90 156 74Z';
+  const CHEST_R = 'M244 74C276 80 302 132 310 204C316 258 314 306 302 332C276 344 240 338 214 320C222 300 230 286 228 268C216 250 212 214 215 172C217 128 225 90 244 74Z';
+  function buildChest(svg) {
+    const rnd = seeded(97);
+    const branches = []; const tips = [];
+    grow(176, 168, -0.5, 40, 1, 5, branches, tips, rnd);
+    grow(174, 162, -2.25, 24, 2, 5, branches, tips, rnd);
+    grow(224, 168, 0.5, 40, 1, 5, branches, tips, rnd);
+    grow(226, 162, 2.25, 24, 2, 5, branches, tips, rnd);
+    const uid = Math.random().toString(36).slice(2, 8);
+    let html = `<defs><clipPath id="cc-${uid}"><path d="${CHEST_L}"/><path d="${CHEST_R}"/></clipPath></defs>`;
+    for (let i = 0; i < 7; i += 1) {
+      const y = 96 + i * 35; const xe = 92 - i * 3; const ye = y + 34 + i * 3; const dl = `--dl:${(i * 0.08).toFixed(2)}s`;
+      html += `<path class="rib draw" pathLength="1" style="${dl}" d="M193 ${y}C164 ${y - 14} ${120 - i * 3} ${y - 8} ${xe} ${ye}"/>`;
+      html += `<path class="rib draw" pathLength="1" style="${dl}" d="M207 ${y}C236 ${y - 14} ${280 + i * 3} ${y - 8} ${400 - xe} ${ye}"/>`;
+    }
+    html += '<path class="bone draw" pathLength="1" d="M196 64C176 52 140 52 106 66M204 64C224 52 260 52 294 66"/><path class="bone draw" pathLength="1" d="M194 72Q200 64 206 72V250Q200 260 194 250Z"/>';
+    html += `<g class="lobes"><path class="lobe draw" pathLength="1" style="--dl:.1s" d="${CHEST_L}"/><path class="lobe draw" pathLength="1" style="--dl:.25s" d="${CHEST_R}"/><g clip-path="url(#cc-${uid})">`;
+    branches.forEach((b) => { html += `<path class="airway draw" pathLength="1" stroke-width="${Math.max(0.6, 2.6 - b.depth * 0.42).toFixed(2)}" style="--dl:${(0.5 + b.depth * 0.2).toFixed(2)}s" d="${b.d}"/>`; });
+    tips.forEach(([x, y], i) => { html += `<circle class="tip" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" style="--dl:${(1.6 + (i % 3) * 0.3).toFixed(2)}s"/>`; });
+    html += '</g></g><path class="trachea draw" pathLength="1" d="M192 14V138C189 150 182 160 172 168M208 14V138C211 150 218 160 228 168M196 146Q200 140 204 146"/>';
+    for (let y = 22; y < 136; y += 11) html += `<path class="ring" d="M193 ${y}Q200 ${y + 3.5} 207 ${y}"/>`;
+    html += '<path class="flow" style="--dl:2s" d="M200 0V140C198 152 188 160 176 168"/><path class="flow" style="--dl:2s;animation-delay:.7s" d="M200 0V140C202 152 212 160 224 168"/>';
+    html += '<path class="dia" d="M84 352C130 320 176 324 200 340C224 324 270 320 316 352"/>';
+    svg.classList.add('chest');
+    svg.innerHTML = html;
+  }
+  $$('svg[data-chest]').forEach(buildChest);
+
   /* ---------- 2. Hero title: animated in CSS (keeps LCP fast) ---------- */
 
   /* ---------- 3. Live chamber status (Asia/Dhaka) ---------- */
@@ -116,11 +148,11 @@
   }
   function reveal(el) {
     el.classList.add('is-in');
-    if (el.matches('[data-lungs]')) el.classList.add('is-drawn');
-    $$('svg[data-lungs]', el).forEach((s) => s.classList.add('is-drawn'));
+    if (el.matches('[data-lungs], [data-chest]')) el.classList.add('is-drawn');
+    $$('svg[data-lungs], svg[data-chest]', el).forEach((s) => s.classList.add('is-drawn'));
     if (el.matches('[data-reveal], [data-stagger]')) settle(el);
   }
-  const watched = $$('[data-reveal], [data-stagger], [data-hero-visual], svg[data-lungs], .map-card');
+  const watched = $$('[data-reveal], [data-stagger], [data-hero-visual], svg[data-lungs], svg[data-chest], .map-card');
   if (reduceMotion || !('IntersectionObserver' in window)) watched.forEach(reveal);
   else {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -136,6 +168,15 @@
         io.observe(el);
       }
     });
+  }
+
+  // Sections with looping motion ([data-motion]) animate only while on screen (see site.css).
+  const moving = $$('[data-motion]');
+  if ('IntersectionObserver' in window) {
+    const mo = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)));
+    moving.forEach((el) => mo.observe(el));
+  } else {
+    moving.forEach((el) => el.classList.add('in-view'));
   }
 
   /* ---------- 6. Scroll-linked: header and progress bar ---------- */

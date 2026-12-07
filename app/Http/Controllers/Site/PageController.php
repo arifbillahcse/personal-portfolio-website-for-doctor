@@ -24,8 +24,9 @@ class PageController extends Controller
         return view('site.home', [
             'qualifications' => $qualifications,
             'fellowships' => $qualifications->where('type', QualificationType::Fellowship)->values(),
-            'positions' => Position::published()->ordered()->get(),
             'featuredServices' => $services->where('is_featured', true)->values(),
+            // The About section's "areas of expertise" tiles: the first six services.
+            'expertise' => $services->take(6)->values(),
             'chambers' => Chamber::published()->ordered()->get(),
             'videos' => $this->homeVideos(),
             'reviews' => Testimonial::published()->ordered()->limit(8)->get(),

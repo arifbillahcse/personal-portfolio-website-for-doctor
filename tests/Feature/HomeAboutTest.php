@@ -5,11 +5,12 @@ namespace Tests\Feature;
 use App\Enums\QualificationType;
 use App\Filament\Resources\DoctorProfileResource\Pages\EditDoctorProfile;
 use App\Models\DoctorProfile;
-use App\Models\Position;
 use App\Models\Qualification;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -26,65 +27,94 @@ class HomeAboutTest extends TestCase
         config(['media-library.queue_conversions_by_default' => false]);
     }
 
-    public function test_about_spread_shows_the_bundled_photo_sign_off_and_credentials(): void
+    /** The markup of the About section's "areas of expertise" list. */
+    private function expertiseList(string $html): string
     {
-        $first = Position::published()->ordered()->first();
-        $this->assertNotNull($first, 'the seeded career has positions');
+        $this->assertSame(1, preg_match('#<ul class="ab-areas" data-stagger>(.*?)</ul>#s', $html, $m), 'the About has the expertise tiles');
 
-        $this->get('/')->assertOk()
-            ->assertSee('<section class="about-spread" id="about" data-mark="Hossain">', false)
-            ->assertSee('class="as-photo is-default"', false)
-            ->assertSee(asset('assets/img/about-photo.webp'), false)
+        return $m[1];
+    }
+
+    public function test_about_shows_the_chest_drawing_photo_chips_and_six_animated_expertise_tiles(): void
+    {
+        $html = $this->get('/')->assertOk()
+            ->assertSee('<section class="about-breath" id="about" data-motion>', false)
             ->assertSee('A career devoted to <em>chest medicine</em>', false)
-            ->assertSee('class="as-monogram" aria-hidden="true">MH<', false)
-            ->assertSee('<span>Chest, Asthma &amp; Medicine Specialist</span>', false)
-            ->assertDontSee('class="as-years"', false)
-            ->assertDontSee('class="as-reg"', false)
-            // The credentials bento, not the journey timeline.
-            ->assertSee('<div class="cv-grid" data-stagger>', false)
-            ->assertDontSee('class="journey"', false)
-            ->assertSee('<li><strong>MBBS</strong><span>Bachelor of Medicine, Bachelor of Surgery</span></li>', false)
-            ->assertSee('<span class="cv-medal" aria-hidden="true"><strong>FRCP</strong><small>Edin</small></span>', false)
-            ->assertSee('<span class="sr-only">FRCP (Edin): </span>Royal College of Physicians of Edinburgh', false)
-            ->assertSee('<span class="cv-num" aria-hidden="true">01</span>', false)
-            ->assertSee($first->getTranslation('title', 'en'), false)
-            ->assertSee('<a class="cv-tile cv-today" href="'.url('/chamber').'">', false)
-            ->assertSee('data-status><span class="status-dot"></span>', false);
+            // The chest is drawn by site.js into an empty, decorative svg; the photo sits in the arch.
+            ->assertSee('<svg class="ab-chest" viewBox="0 0 400 440" data-chest aria-hidden="true"></svg>', false)
+            ->assertSee('<figure class="ab-arch is-default" data-reveal style="--d:.15s">', false)
+            ->assertSee(asset('assets/img/about-photo.webp'), false)
+            // Qualifications as chips, the bracketed part set apart.
+            ->assertSee('<ul class="ab-chips" aria-label="Qualifications" data-stagger>', false)
+            ->assertSee('<li>MBBS</li>', false)
+            ->assertSee('<li>MD <i>(Chest)</i></li>', false)
+            ->assertSee('<li>FWHO <i>(Bangkok)</i></li>', false)
+            ->assertSee('href="'.url('/about').'"><span>Read more</span>', false)
+            ->assertDontSee('class="ab-years"', false)
+            ->assertDontSee('class="ab-reg"', false)
+            ->assertSee('<p class="ab-label">Areas of expertise</p>', false)
+            // The old night spread and credentials bento are gone; the About page keeps the journey.
+            ->assertDontSee('about-spread', false)
+            ->assertDontSee('cv-grid', false)
+            ->getContent();
 
-        $this->get('/bn')->assertOk()
-            ->assertSee('data-mark="হোসেন"', false)
+        $tiles = $this->expertiseList($html);
+        $this->assertSame(6, substr_count($tiles, '<span class="ab-icon">'), 'six tiles');
+        $this->assertSame(6, substr_count($tiles, 'class="icon-live"'), 'every tile icon moves');
+        $this->assertStringContainsString('<a href="'.url('/services/asthma').'">', $tiles);
+        $this->assertStringContainsString('<span class="ab-area-name">Bronchitis &amp; airway inflammation</span>', $tiles);
+        $this->assertStringNotContainsString('allergic-respiratory-problems', $tiles, 'only the first six services');
+
+        $bn = $this->get('/bn')->assertOk()
             ->assertSee('বক্ষব্যাধি চিকিৎসায় নিবেদিত <em>একটি পেশাজীবন</em>', false)
-            ->assertSee('<strong>FRCP</strong><small>Edin</small>', false)
-            ->assertSee('<span class="cv-num" aria-hidden="true">০১</span>', false)
-            ->assertSee('<a class="cv-tile cv-today" href="'.url('/bn/chamber').'">', false)
-            ->assertSee($first->getTranslation('title', 'bn'));
+            ->assertSee('<li>এমডি <i>(চেস্ট)</i></li>', false)
+            ->assertSee('<p class="ab-label">যেসব রোগের চিকিৎসা করেন</p>', false)
+            ->getContent();
+        $this->assertStringContainsString('<a href="'.url('/bn/services/asthma').'">', $this->expertiseList($bn));
+        $this->assertStringContainsString('<span class="ab-area-name">অ্যাজমা ও শ্বাসকষ্ট</span>', $this->expertiseList($bn));
 
-        // The About page keeps the journey timeline.
         $this->get('/about')->assertOk()->assertSee('<ol class="journey" data-stagger>', false)->assertSee("MBBS\u{00A0}· DTCD", false);
     }
 
-    public function test_credentials_bento_closes_up_when_a_group_is_empty(): void
+    public function test_tiles_follow_the_published_services_in_admin_order(): void
+    {
+        Service::where('slug', 'asthma')->update(['is_published' => false]);
+
+        $tiles = $this->expertiseList($this->get('/')->assertOk()->getContent());
+
+        $this->assertStringNotContainsString('/services/asthma"', $tiles);
+        $this->assertStringStartsWith('<li>', trim($tiles));
+        $this->assertStringContainsString('/services/allergic-respiratory-problems"', $tiles, 'the seventh moves up');
+        $this->assertSame(6, substr_count($tiles, '<span class="ab-icon">'));
+
+        Service::query()->update(['is_published' => false]);
+        $this->get('/')->assertOk()->assertDontSee('class="ab-areas"', false)->assertDontSee('class="ab-label"', false);
+    }
+
+    public function test_chips_follow_the_published_qualifications(): void
     {
         Qualification::where('type', QualificationType::Fellowship)->update(['is_published' => false]);
 
         $this->get('/')->assertOk()
-            ->assertSee('<div class="cv-grid no-fellow" data-stagger>', false)
-            ->assertDontSee('class="cv-medal"', false)
-            ->assertSee('<strong>MBBS</strong>', false);
+            ->assertSee('<li>MBBS</li>', false)
+            ->assertDontSee('<li>FRCP <i>(Edin)</i></li>', false);
+
+        Qualification::query()->update(['is_published' => false]);
+        $this->get('/')->assertOk()->assertDontSee('class="ab-chips"', false);
     }
 
-    public function test_years_of_practice_badge_appears_once_the_year_is_set(): void
+    public function test_years_of_practice_badge_and_registration_appear_once_set(): void
     {
         $this->travelTo(now()->setDate(2026, 6, 1));
         DoctorProfile::current()->update(['practice_since_year' => 1992, 'registration_number' => 'A-12345']);
 
         $this->get('/')->assertOk()
-            ->assertSee('<strong>34+</strong><span>years of practice</span>', false)
-            ->assertSee('<span class="as-reg">BMDC registration no. A-12345</span>', false);
+            ->assertSee('<p class="ab-years" data-reveal style="--d:.4s"><strong>34+</strong><span>years of practice</span></p>', false)
+            ->assertSee('<p class="ab-reg">BMDC registration no. A-12345</p>', false);
         $this->get('/bn')->assertOk()->assertSee('<strong>৩৪+</strong><span>বছরের অভিজ্ঞতা</span>', false);
 
         DoctorProfile::current()->update(['practice_since_year' => 2026]);
-        $this->get('/')->assertDontSee('class="as-years"', false);
+        $this->get('/')->assertDontSee('class="ab-years"', false);
     }
 
     public function test_an_uploaded_about_photo_replaces_the_bundled_one(): void
@@ -92,10 +122,30 @@ class HomeAboutTest extends TestCase
         DoctorProfile::current()->addMedia(UploadedFile::fake()->image('ward.jpg', 1600, 1200))->toMediaCollection('about_photo');
 
         $html = $this->get('/')->assertOk()
-            ->assertSee('<figure class="as-photo" data-reveal>', false)
+            ->assertSee('<figure class="ab-arch" data-reveal style="--d:.15s">', false)
             ->assertDontSee('about-photo.webp')
             ->getContent();
-        $this->assertMatchesRegularExpression('#<figure class="as-photo" data-reveal>\s*<img src="[^"]*/conversions/[^"]*large\.webp"\s+srcset="#', $html);
+        $this->assertMatchesRegularExpression('#<figure class="ab-arch" data-reveal style="--d:\.15s">\s*<img src="[^"]*/conversions/[^"]*large\.webp"\s+srcset="[^"]+" sizes="560px"#', $html);
+    }
+
+    public function test_animated_service_icons_keep_the_drawing_and_add_moving_parts(): void
+    {
+        $static = Blade::render('<x-service-icon name="virus" />');
+        $live = Blade::render('<x-service-icon name="virus" animated />');
+
+        $this->assertStringNotContainsString('icon-live', $static, 'other pages keep the still icon');
+        $this->assertStringContainsString('class="icon-live"', $live);
+        $this->assertStringContainsString('<g class="i-spin">', $live);
+        $this->assertStringContainsString('<circle class="i-pulse" cx="12" cy="12" r="5"/>', $live);
+
+        // Each droplet clips its water with its own id, so two on a page do not collide.
+        preg_match_all('/<clipPath id="(ic-[A-Za-z0-9]+)">/', Blade::render('<x-service-icon name="droplet" animated /><x-service-icon name="droplet" animated />'), $ids);
+        $this->assertCount(2, $ids[1]);
+        $this->assertNotSame($ids[1][0], $ids[1][1]);
+
+        foreach (array_keys(Service::ICONS) as $icon) {
+            $this->assertStringContainsString('class="icon-live"', Blade::render('<x-service-icon :name="$icon" animated />', ['icon' => $icon]), $icon);
+        }
     }
 
     public function test_admin_uploads_the_about_photo_to_the_public_disk(): void

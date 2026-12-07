@@ -117,6 +117,7 @@ return [
         'seeing_patients' => 'Seeing patients :hours.',
         'registration' => 'BMDC registration no. :number',
         'years' => 'years of practice',
+        'expertise' => 'Areas of expertise',
     ],
 
     'chamber' => [

@@ -493,157 +493,129 @@ html[lang="bn"] .svc-title { font-weight: 600; font-size: clamp(20px, 2vw, 25px)
 .about-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 80px; align-items: end; margin-bottom: clamp(56px, 7vw, 96px); }
 .standfirst { font-family: var(--font-display); font-weight: 300; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.5; color: var(--ink); text-wrap: pretty; }
 html[lang="bn"] .standfirst { font-weight: 400; font-size: 18px; }
-/* Homepage About: a night "magazine spread". Named grid lines let the photo run off the top and
-   right edges while the copy and the journey line up with the page container. */
-.about-spread {
-  --half: 568px; --curve: clamp(140px, 16vw, 260px); --inset: 22px;
-  position: relative; isolation: isolate; overflow: hidden; color: #fff;
-  display: grid; grid-template-rows: auto auto;
-  grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [content-start] minmax(0, var(--half)) [mid] minmax(0, var(--half)) [content-end] minmax(var(--gutter), 1fr) [full-end];
-  padding-bottom: var(--section);
-  background:
-    radial-gradient(760px 520px at 0% 0%, rgba(8, 61, 115, .55), rgba(8, 61, 115, 0) 70%),
-    radial-gradient(620px 420px at 100% 100%, rgba(168, 131, 74, .12), rgba(168, 131, 74, 0) 70%),
-    var(--night);
-}
-/* The surname, huge, as a faint brass outline along the foot. */
-.about-spread::before {
-  content: attr(data-mark); position: absolute; z-index: -1; right: -.02em; bottom: -.22em; pointer-events: none;
-  font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(140px, 21vw, 330px); line-height: 1; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1px rgba(216, 188, 134, .1);
-}
-.as-photo {
-  grid-column: mid / full-end; grid-row: 1; position: relative; margin: 0; min-height: clamp(560px, 50vw, 760px);
-  overflow: hidden; border-bottom-left-radius: var(--curve); background: var(--night-2); transition: clip-path 1.6s var(--ease);
-}
-.as-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: breathe 12s ease-in-out infinite; }
-.as-photo.is-default img { object-position: 22% 40%; }
-.as-photo::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(10, 31, 53, .55) 0%, rgba(10, 31, 53, 0) 26%), linear-gradient(0deg, rgba(10, 31, 53, .4) 0%, rgba(10, 31, 53, 0) 32%);
-}
-.as-photo-line { position: absolute; z-index: 1; inset: var(--inset); border: 1px solid rgba(216, 188, 134, .45); border-bottom-left-radius: calc(var(--curve) - var(--inset)); pointer-events: none; }
-/* The photo slowly breathes in and out. */
-@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
-.js .as-photo[data-reveal].will-reveal { opacity: 1; transform: none; clip-path: inset(0 0 0 100%); }
-.js .as-photo[data-reveal].is-in { clip-path: inset(0 0 0 0); }
-.as-copy { grid-column: content-start / mid; grid-row: 1; align-self: center; padding: var(--section) clamp(32px, 5vw, 80px) 40px 0; }
-.as-copy h2 em { color: var(--brass-light); }
-html[lang="bn"] .as-copy h2 em { font-style: normal; }
-.as-lead {
-  margin-top: 30px; padding-left: 22px; border-left: 1px solid rgba(216, 188, 134, .55);
-  font-family: var(--font-display); font-weight: 300; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.62; color: rgba(255, 255, 255, .82); text-wrap: pretty;
-}
-html[lang="bn"] .as-lead { font-family: var(--font-body); font-weight: 400; font-size: 17px; line-height: 1.85; }
-.as-sign { display: flex; align-items: center; gap: 16px; margin-top: 34px; }
-.as-monogram {
-  flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
-  border: 1px solid rgba(216, 188, 134, .6); outline: 1px solid rgba(216, 188, 134, .2); outline-offset: 4px;
-  font-family: var(--font-display); font-style: italic; font-size: 21px; color: var(--brass-light);
-}
-.as-sign p { display: grid; gap: 3px; margin: 0; }
-.as-sign strong { font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.3; color: #fff; }
-.as-sign p span { font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .6); }
-.as-sign .as-reg { font-size: 13px; letter-spacing: .02em; color: var(--brass-light); white-space: nowrap; }
-.as-copy .cta-row { margin-top: 36px; }
-.btn-white { --bg: #fff; --fg: var(--navy); }
-.btn-white:hover { --bg: var(--brass-light); --fg: var(--night); }
-.as-years {
-  grid-column: mid / content-end; grid-row: 1; justify-self: end; align-self: end; z-index: 2;
-  display: grid; place-content: center; width: 128px; height: 128px; margin: 0 0 -64px; border-radius: 50%; text-align: center;
-  background: var(--brass-light); color: var(--night); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .6);
-  outline: 1px solid rgba(216, 188, 134, .5); outline-offset: 6px;
-}
-.as-years strong { font-family: var(--font-display); font-weight: 400; font-size: 38px; line-height: 1; }
-.as-years span { margin-top: 6px; padding: 0 18px; font-size: 10.5px; font-weight: 600; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; }
-html[lang="bn"] .as-years span { letter-spacing: 0; text-transform: none; font-size: 12px; }
-/* Credentials as a bento on night: a tall education card, the fellowships as gold medallions,
-   a numbered card per position and today's chamber as a strip with its live status. */
-.as-creds { grid-column: content-start / content-end; grid-row: 2; padding-top: clamp(104px, 10vw, 144px); }
-.cv-head { display: flex; align-items: flex-end; gap: 28px; margin-bottom: 32px; }
-.cv-head::after { content: ""; flex: 1; height: 1px; margin-bottom: 12px; background: linear-gradient(90deg, rgba(216, 188, 134, .45), rgba(216, 188, 134, 0)); }
-.cv-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-light); }
-.cv-title { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; color: #fff; }
-html[lang="bn"] .cv-eyebrow { letter-spacing: 0; text-transform: none; font-size: 14px; }
-html[lang="bn"] .cv-title { font-weight: 500; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.4; }
-.cv-grid {
-  display: grid; gap: 20px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-template-areas: "edu fellow" "edu career" "today today";
-}
-.cv-grid.no-edu { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fellow" "career" "today"; }
-.cv-grid.no-fellow { grid-template-areas: "edu career" "today today"; }
-.cv-grid.no-edu.no-fellow { grid-template-areas: "career" "today"; }
-.cv-tile {
-  position: relative; overflow: hidden; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-lg);
-  background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015) 60%);
-  border: 1px solid rgba(216, 188, 134, .18);
-  transition: transform .5s var(--ease), border-color .5s var(--ease), background-color .5s var(--ease);
-}
-.cv-tile:hover { transform: translateY(-4px); border-color: rgba(216, 188, 134, .42); }
-.cv-label { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-light); }
-html[lang="bn"] .cv-label { letter-spacing: 0; text-transform: none; font-size: 13.5px; }
-.cv-label svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Homepage About, "Breath": the intro and qualifications beside a drawing of the chest with the
+   About photo in an arch at its heart, then six services as tiles whose icons move. On sand, so it
+   parts from the paper Services above and Chamber below. */
+.about-breath { position: relative; overflow: hidden; padding: clamp(72px, 7vw, 104px) 0; background: var(--sand); }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 5vw, 64px); align-items: center; }
+html[lang="bn"] .ab-copy h2 em { font-style: normal; }
+.ab-lead { margin-top: 22px; max-width: 60ch; font-size: 16.5px; line-height: 1.75; color: var(--muted); text-wrap: pretty; }
+html[lang="bn"] .ab-lead { font-size: 17px; line-height: 1.85; }
+.ab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 0; padding: 0; list-style: none; }
+.ab-chips li { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(168, 131, 74, .32); background: rgba(255, 255, 255, .65); font-family: var(--font-display); font-size: 13.5px; line-height: 1.35; color: var(--navy); }
+.ab-chips i { font-size: 12px; color: var(--brass-ink); }
+html[lang="bn"] .ab-chips li { font-family: var(--font-body); font-weight: 500; }
+html[lang="bn"] .ab-chips i { font-style: normal; }
+.ab-reg { margin-top: 14px; font-size: 13px; letter-spacing: .02em; color: var(--brass-ink); }
+.ab-copy .cta-row { margin-top: 30px; }
 
-/* Education: the degrees as a ruled list, the mortarboard faint behind. */
-.cv-edu { grid-area: edu; display: flex; flex-direction: column; }
-.cv-edu::after {
-  content: ""; position: absolute; right: -96px; top: -96px; width: 240px; height: 240px; border-radius: 50%; pointer-events: none;
-  border: 1px solid rgba(216, 188, 134, .14); box-shadow: 0 0 0 28px rgba(216, 188, 134, .025), 0 0 0 29px rgba(216, 188, 134, .1);
+/* The chest behind, the arch in front of its lower half, the years seal on the arch's edge. */
+.ab-visual { position: relative; height: 470px; }
+.ab-chest { position: absolute; left: 50%; top: -18px; width: 470px; max-width: none; height: auto; aspect-ratio: 400 / 440; translate: -50% 0; }
+.ab-arch {
+  position: absolute; z-index: 1; left: 50%; bottom: 0; width: 196px; height: 290px; margin: 0; translate: -50% 0; overflow: hidden;
+  border-radius: var(--arch); background: var(--night-2);
+  box-shadow: 0 0 0 8px var(--sand), 0 0 0 9px rgba(168, 131, 74, .45), var(--shadow-lg);
 }
-.cv-degrees { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; margin: 40px 0 0; padding: 0; list-style: none; }
-.cv-degrees li { display: grid; gap: 6px; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
-.cv-degrees li:first-child { border-top: 0; padding-top: 0; }
-.cv-degrees li:last-child { padding-bottom: 0; }
-.cv-degrees strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; color: #fff; }
-.cv-degrees span { font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .62); }
+.ab-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.ab-arch.is-default img { object-position: 51% 30%; }
+.ab-years {
+  position: absolute; z-index: 2; left: calc(50% - 158px); bottom: 30px; margin: 0;
+  display: grid; place-content: center; width: 104px; height: 104px; border-radius: 50%; text-align: center;
+  background: var(--brass-light); color: var(--night); box-shadow: 0 18px 36px -16px rgba(10, 31, 53, .5);
+  outline: 1px solid rgba(168, 131, 74, .5); outline-offset: 5px;
+}
+.ab-years strong { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; }
+.ab-years span { margin-top: 5px; padding: 0 14px; font-size: 9.5px; font-weight: 600; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase; }
+html[lang="bn"] .ab-years span { letter-spacing: 0; text-transform: none; font-size: 11px; }
 
-/* Fellowships: gold medallions with a double ring, the awarding body below each. */
-.cv-fellow { grid-area: fellow; }
-.cv-medals { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 28px 20px; margin: 28px 0 0; padding: 0; list-style: none; }
-.cv-medals li { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
-.cv-medal {
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 112px; height: 112px; border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, #F3E3C0 0%, var(--brass-light) 42%, #B8935A 100%);
-  box-shadow: 0 0 0 6px rgba(216, 188, 134, .07), 0 0 0 7px rgba(216, 188, 134, .32), 0 18px 32px -16px rgba(0, 0, 0, .7);
-  color: var(--night); line-height: 1; transition: transform .8s var(--ease);
+/* Areas of expertise: white tiles, each icon in a brass-ringed disc. */
+.ab-areas-head { display: flex; align-items: center; gap: 16px; margin-top: clamp(40px, 4vw, 52px); }
+.ab-areas-head::after { content: ""; flex: 1; height: 1px; background: rgba(168, 131, 74, .3); }
+.ab-label { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-ink); }
+html[lang="bn"] .ab-label { letter-spacing: 0; text-transform: none; font-size: 14.5px; }
+.ab-areas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ab-areas a {
+  display: grid; justify-items: center; align-content: start; gap: 12px; height: 100%; padding: 22px 12px 18px;
+  border-radius: 20px; background: var(--white); text-align: center; text-decoration: none;
+  font-size: 13.5px; font-weight: 500; line-height: 1.35; color: var(--ink);
+  box-shadow: 0 1px 0 rgba(10, 31, 53, .04), 0 22px 40px -32px rgba(10, 31, 53, .45);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }
-.cv-medal::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgba(10, 31, 53, .28); }
-.cv-medal strong { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 22px; letter-spacing: .01em; }
-.cv-medal small { margin-top: 6px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 12.5px; color: rgba(10, 31, 53, .72); }
-.cv-medals li:hover .cv-medal { transform: rotate(-10deg) scale(1.04); }
-.cv-medal-body { max-width: 20ch; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, .72); }
+.ab-areas a:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(10, 31, 53, .04), 0 28px 44px -30px rgba(10, 31, 53, .55); }
+.ab-areas a:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+html[lang="bn"] .ab-areas a { font-size: 14px; line-height: 1.5; }
+.ab-icon {
+  display: grid; place-items: center; width: 54px; height: 54px; padding: 13px; border-radius: 50%; color: var(--navy);
+  background: radial-gradient(circle, rgba(168, 131, 74, .14), rgba(168, 131, 74, .04)); box-shadow: inset 0 0 0 1px rgba(168, 131, 74, .35);
+  transition: background-color .4s var(--ease), color .4s var(--ease);
+}
+.ab-icon svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ab-areas a:hover .ab-icon, .ab-areas a:focus-visible .ab-icon { background: var(--navy); color: var(--brass-light); }
 
-/* Career: one card per position, numbered with a large outlined figure. */
-.cv-career { grid-area: career; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-.cv-pos { display: flex; flex-direction: column; gap: 12px; min-height: 196px; }
-.cv-pos-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.cv-num {
-  flex: none; margin: -8px -4px -12px 0; pointer-events: none;
-  font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 300; font-size: 64px; line-height: 1;
-  color: transparent; -webkit-text-stroke: 1px rgba(216, 188, 134, .38); transition: -webkit-text-stroke-color .5s var(--ease);
-}
-.cv-pos:hover .cv-num { -webkit-text-stroke-color: rgba(216, 188, 134, .8); }
-.cv-pos h4 { margin: auto 0 0; font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.3; color: #fff; text-wrap: balance; }
-html[lang="bn"] .cv-pos h4 { font-weight: 500; font-size: 19px; line-height: 1.5; }
-.cv-sub { margin: 0; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .62); }
+/* The chest (generated in site.js): ribs, sternum and collarbones, the lungs with the bronchial
+   tree, the trachea with air running down it, and the diaphragm. Drawn in when it scrolls into
+   view, then it breathes: the lungs swell as the diaphragm drops. */
+.chest { overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.chest :is(.rib, .bone) { stroke: rgba(168, 131, 74, .26); stroke-width: 1.3; }
+.chest .lobe { fill: rgba(168, 131, 74, .06); stroke: rgba(168, 131, 74, .72); stroke-width: 1.4; }
+.chest .airway { stroke: rgba(168, 131, 74, .5); }
+.chest .tip { fill: var(--brass); stroke: none; }
+.chest .trachea { stroke: rgba(168, 131, 74, .72); stroke-width: 1.4; }
+.chest .ring { stroke: rgba(168, 131, 74, .38); stroke-width: 1.1; }
+.chest .flow { stroke: var(--brass); stroke-width: 2.2; stroke-dasharray: 2 12; }
+.chest .dia { stroke: rgba(168, 131, 74, .55); stroke-width: 1.4; }
+.chest .lobes { transform-box: view-box; transform-origin: 200px 340px; }
+.chest .tip { transform-box: fill-box; transform-origin: center; }
+.js .chest .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease) var(--dl, 0s); }
+.js .chest .lobe.draw { fill-opacity: 0; transition: stroke-dashoffset 1.8s var(--ease) var(--dl, 0s), fill-opacity 1s ease calc(var(--dl, 0s) + 1.2s); }
+.js .chest :is(.tip, .flow, .ring, .dia) { opacity: 0; transition: opacity .8s ease var(--dl, 1.4s); }
+.chest.is-drawn .draw { stroke-dashoffset: 0; }
+.chest.is-drawn .lobe.draw { fill-opacity: 1; }
+.chest.is-drawn :is(.tip, .flow, .ring, .dia) { opacity: 1; }
+.chest.is-drawn .lobes { animation: chestIn 5.6s ease-in-out 2.4s infinite; }
+.chest.is-drawn .dia { animation: chestDia 5.6s ease-in-out 2.4s infinite; }
+.chest.is-drawn .flow { animation: chestFlow 1.4s linear infinite; }
+.chest.is-drawn .tip { animation: chestTip 2.6s ease-in-out calc(var(--dl, 1.6s) + .8s) infinite; }
+@keyframes chestIn { 0%, 100% { transform: scale(.975, .97); } 45% { transform: scale(1.025, 1.035); } }
+@keyframes chestDia { 0%, 100% { transform: translateY(-4px); } 45% { transform: translateY(8px); } }
+@keyframes chestFlow { to { stroke-dashoffset: -14; } }
+@keyframes chestTip { 50% { opacity: .25; transform: scale(.6); } }
 
-/* Today: the chamber as a strip, with the live open/closed status. */
-.cv-today {
-  grid-area: today; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 16px 28px;
-  padding-block: 24px; color: #fff; text-decoration: none;
-  background: linear-gradient(90deg, rgba(216, 188, 134, .16), rgba(216, 188, 134, .03) 70%);
-  border-color: rgba(216, 188, 134, .32);
-}
-.cv-today-name { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.3; }
-html[lang="bn"] .cv-today-name { font-weight: 500; font-size: 20px; }
-.cv-today-hours { font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .68); }
-.cv-go {
-  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(216, 188, 134, .55); color: var(--brass-light);
-  transition: background-color .4s var(--ease), color .4s var(--ease), transform .4s var(--ease);
-}
-.cv-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.cv-today:hover .cv-go, .cv-today:focus-visible .cv-go { background: var(--brass-light); color: var(--night); transform: translateX(4px); }
-.cv-today:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 4px; }
+/* Animated service icons (<x-service-icon animated>): each part moves on its own. */
+.icon-live * { transform-box: fill-box; transform-origin: center; }
+.icon-live .i-dot { fill: currentColor; stroke: none; }
+.icon-live .i-spin { animation: iconSpin 10s linear infinite; }
+.icon-live .i-slow { animation-duration: 16s; }
+.icon-live .i-pulse { animation: iconPulse 2.2s ease-in-out infinite; }
+.icon-live .i-drift { animation: iconDrift 3.6s ease-in-out infinite; }
+.icon-live .i-wave { opacity: .25; animation: iconWave 1.8s ease-out infinite; }
+.icon-live .i-w2 { animation-delay: .2s; }
+.icon-live .i-w3 { animation-delay: .4s; }
+.icon-live .i-w4 { animation-delay: .6s; }
+.icon-live .i-dash { stroke-dasharray: 3.2 2.4; animation: iconDash 1.3s linear infinite; }
+.icon-live .i-d2 { animation-duration: 1.7s; }
+.icon-live .i-d3 { animation-duration: 1.1s; }
+.icon-live .i-faint { opacity: .4; }
+.icon-live .i-flow { stroke-dasharray: 1.2 2.4; animation: iconFlow .9s linear infinite; }
+.icon-live .i-float { animation: iconFloat 2.6s ease-in-out infinite; }
+.icon-live .i-f2 { animation-delay: 1.3s; }
+.icon-live .i-slosh { animation: iconSlosh 2.4s ease-in-out infinite; }
+.icon-live .i-hand { transform-box: view-box; transform-origin: 12px 12px; animation: iconSpin 8s linear infinite; }
+.icon-live .i-rise { transform-origin: 50% 100%; animation: iconRise 2.8s ease-in-out infinite; }
+.icon-live .i-breathe { animation: iconBreathe 3.4s ease-in-out infinite; }
+@keyframes iconSpin { to { transform: rotate(1turn); } }
+@keyframes iconPulse { 50% { transform: scale(.84); } }
+@keyframes iconDrift { 50% { transform: translate(1.3px, -1.3px) rotate(-12deg); } }
+@keyframes iconWave { 25% { opacity: 1; } 70%, 100% { opacity: .25; } }
+@keyframes iconDash { to { stroke-dashoffset: -5.6; } }
+@keyframes iconFlow { to { stroke-dashoffset: -3.6; } }
+@keyframes iconFloat { 0% { transform: translateY(2.5px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-5px); opacity: 0; } }
+@keyframes iconSlosh { 50% { transform: translate(-4.5px, .8px); } }
+@keyframes iconRise { 0%, 100% { transform: scaleY(.4); } 55% { transform: scaleY(1); } }
+@keyframes iconBreathe { 50% { transform: scale(1.1); } }
+/* Off screen, the chest and the icons hold still (site.js toggles .in-view on [data-motion]). */
+.js [data-motion]:not(.in-view) :is(.chest, .icon-live) * { animation-play-state: paused; }
 
 .journey { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; }
 .journey::before, .journey::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(168, 131, 74, .3); }
@@ -1299,11 +1271,11 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .mobile-menu { display: none; }
 }
 @media (max-width: 1180px) {
-  .as-photo.is-default img { object-position: 32% 40%; }
   .nav-links { display: none; }
   .menu-toggle { display: block; }
 }
 @media (max-width: 1100px) {
+  .ab-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ex-orbit { --tk: .8; }
   .hero-status { right: -12px; }
   .seal { left: -40px; }
@@ -1338,23 +1310,8 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .js .hero-visual.is-in .arch-outline { opacity: 0; }
 
   .about-intro { grid-template-columns: minmax(0, 1fr); }
-  .about-spread { --curve: 160px; --inset: 16px; grid-template-columns: [full-start] var(--gutter) [content-start mid] minmax(0, 1fr) [content-end] var(--gutter) [full-end]; }
-  .as-photo { grid-column: full-start / full-end; min-height: 0; aspect-ratio: 16 / 11; }
-  .as-copy { grid-column: content-start / content-end; grid-row: 2; padding: 64px 0 0; }
-  .as-years { grid-column: content-start / content-end; width: 112px; height: 112px; margin-bottom: -56px; }
-  .as-years strong { font-size: 32px; }
-  .as-creds { grid-row: 3; padding-top: 80px; }
-  .cv-grid, .cv-grid.no-fellow { grid-template-columns: minmax(0, 1fr); grid-template-areas: "edu" "fellow" "career" "today"; }
-  .cv-grid.no-edu { grid-template-areas: "fellow" "career" "today"; }
-  .cv-degrees { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px 28px; }
-  .cv-degrees li, .cv-degrees li:first-child { padding: 0 0 0 18px; border-top: 0; border-left: 1px solid rgba(216, 188, 134, .3); }
-  .cv-edu::after { display: none; }
-  .cv-today { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 24px; }
-  .cv-today > .cv-label { grid-column: 1 / 3; grid-row: 1; }
-  .cv-today-name { grid-column: 1 / -1; grid-row: 2; }
-  .cv-today .status { grid-column: 1; grid-row: 3; justify-self: start; }
-  .cv-today-hours { grid-column: 2 / -1; grid-row: 3; }
-  .cv-go { grid-column: 3; grid-row: 1; }
+  .ab-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ab-visual { order: -1; height: 440px; }
   /* Your visit: one column; the orbit sits between the heading and the steps. */
   .ex-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ex-copy { display: contents; }
@@ -1481,41 +1438,19 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .ch-phones a { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 0; }
   .ch-phones a + a { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .ch-phones strong { font-size: 22px; }
-  .visit-card .cta-row, .as-copy .cta-row { width: 100%; }
-  .visit-card .cta-row .btn, .as-copy .cta-row .btn { flex: 1 1 auto; }
-  .about-spread { --curve: 96px; --inset: 12px; }
-  .about-spread::before { font-size: 96px; bottom: -.3em; }
-  .as-photo { aspect-ratio: 4 / 3; }
-  .as-copy { padding-top: 52px; }
-  .as-years { width: 92px; height: 92px; margin-bottom: -46px; outline-offset: 4px; }
-  .as-years strong { font-size: 27px; }
-  .as-years span { margin-top: 4px; padding: 0 12px; font-size: 8.5px; }
-  html[lang="bn"] .as-years span { font-size: 10px; }
-  .as-lead { padding-left: 16px; }
-  .as-sign strong { font-size: 18px; }
-  .as-creds { padding-top: 72px; }
-  .cv-head { margin-bottom: 24px; }
-  .cv-head::after { display: none; }
-  .cv-grid, .cv-career { gap: 14px; }
-  .cv-tile:hover { transform: none; }
-  .cv-pos { min-height: 0; }
-  .cv-pos h4 { margin-top: 6px; }
-  .cv-num { font-size: 50px; }
-  .cv-medals { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 22px; }
-  .cv-medals li { flex-direction: row; gap: 20px; text-align: left; }
-  .cv-medal { flex: none; width: 84px; height: 84px; }
-  .cv-medal::before { inset: 5px; }
-  .cv-medal strong { font-size: 17px; }
-  .cv-medal small { margin-top: 4px; font-size: 11px; }
-  .cv-medal-body { max-width: none; font-size: 14.5px; }
-  .cv-degrees { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 22px; }
-  .cv-degrees strong { font-size: 26px; }
-  .cv-today { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; padding-block: 22px; }
-  .cv-today > .cv-label { grid-column: 1; grid-row: 1; }
-  .cv-today-name { grid-column: 1 / -1; grid-row: 2; font-size: 20px; }
-  .cv-today .status { grid-column: 1 / -1; grid-row: 3; padding: 7px 12px; border-radius: 16px; font-size: 12.5px; line-height: 1.4; }
-  .cv-today-hours { grid-column: 1 / -1; grid-row: 4; }
-  .cv-go { grid-column: 2; grid-row: 1; width: 42px; height: 42px; }
+  .visit-card .cta-row, .ab-copy .cta-row { width: 100%; }
+  .visit-card .cta-row .btn, .ab-copy .cta-row .btn { flex: 1 1 auto; }
+  .ab-visual { height: 360px; }
+  .ab-chest { width: 340px; top: -8px; }
+  .ab-arch { width: 150px; height: 220px; box-shadow: 0 0 0 6px var(--sand), 0 0 0 7px rgba(168, 131, 74, .45), var(--shadow-md); }
+  .ab-years { left: calc(50% - 122px); bottom: 18px; width: 84px; height: 84px; outline-offset: 4px; }
+  .ab-years strong { font-size: 24px; }
+  .ab-years span { margin-top: 3px; padding: 0 10px; font-size: 8px; }
+  html[lang="bn"] .ab-years span { font-size: 9.5px; }
+  .ab-areas { gap: 10px; }
+  .ab-areas a { gap: 10px; padding: 16px 6px 14px; border-radius: 16px; font-size: 12px; }
+  html[lang="bn"] .ab-areas a { font-size: 12.5px; line-height: 1.45; }
+  .ab-icon { width: 46px; height: 46px; padding: 11px; }
   .map-card { min-height: 320px; }
 
   .video-grid { grid-template-columns: minmax(0, 1fr); }

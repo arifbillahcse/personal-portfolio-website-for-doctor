@@ -16,16 +16,18 @@ the token names, never raw values.
 
 | Shape | What it is | Where |
 |---|---|---|
-| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner |
+| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner, homepage About photo |
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage "What to expect", homepage About, videos, booking info, FAQ "still have a question?" card, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage "What to expect", videos, booking info, FAQ "still have a question?" card, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 | **Orbit** | Round picture in a brass ring with numbered nodes and a travelling brass arc | Homepage "What to expect" |
 
-The lung drawing (`svg[data-lungs]`) is the only illustration. It draws itself
-in on reveal and sits at low contrast behind night panels.
+The lung drawing (`svg[data-lungs]`) and its larger sibling, the chest drawing
+(`svg[data-chest]`: ribs, collarbones, sternum, lungs with the bronchial tree,
+trachea, diaphragm; homepage About only) are the only illustrations. Both are
+generated in `site.js`, draw themselves in on reveal and breathe.
 
 ## Color
 
@@ -105,25 +107,23 @@ in on reveal and sits at low contrast behind night panels.
   With reduced motion nothing moves on its own. Text: `site.visit` in both language files.
 - **Services:** numbered index of links; from tablet up a sticky arch panel
   previews the row under the pointer or keyboard focus (icon, number, summary).
-- **About (night, magazine spread):** the photo runs off the top and right edges
-  of the section (right half from tablet up, full width on top below 960px), with
-  a 140–260px curved bottom-left corner, a brass hairline inset 22px, a night fade
-  on its left edge and a slow 12s "breathing" scale; it wipes in from the right.
-  Beside it: eyebrow, title with the last two words in brass italic (colour only in
-  Bangla), the standfirst behind a brass rule, a sign-off (brass-ringed italic
-  monogram, name, specialty, BMDC number in brass) and white + ghost buttons. A
-  brass disc with the years of practice sits on the photo's bottom edge once "In
-  practice since" is set. The surname, huge, is a faint brass outline along the
-  foot. Underneath, the **credentials bento** ("Trained at home. Recognised
-  worldwide."): a tall Education card (degrees in serif over their full names, a
-  faint brass ring in the corner), the Fellowships as gold medallions with a
-  double ring (English mark split like the hero seal, "FRCP" over italic "Edin",
-  the awarding body below; they tilt on hover), one card per position with a
-  large outlined italic number, and a full-width Today strip linking to the
-  chamber (name, live open/closed pill, hours, round arrow). Tiles are faint
-  glass on night with brass hairline borders and lift on hover. Below 960px they
-  stack; on phones the medallions become rows (medal left, body right). An empty
-  group closes up (`no-edu`, `no-fellow`).
+- **About ("Breath", on sand):** left, the eyebrow, the title with the last two
+  words in brass italic (colour only in Bangla), the standfirst (first paragraph
+  of the bio), the qualifications as pill chips (degrees then fellowships, the
+  bracketed part in small brass italic: "MD *(Chest)*"), the BMDC number in brass
+  once set, and blue + ghost buttons. Right, the chest drawing in brass hairlines
+  (470px wide, 340px on phones) with the About photo in an arch (196 x 290, a sand
+  gap and a brass ring) over its lower half; the brass "years of practice" disc
+  sits on the arch's lower-left edge once "In practice since" is set. The chest
+  draws in, then breathes (lungs swell, diaphragm drops, air runs down the
+  trachea, the airway tips pulse). Under a hairline label "Areas of expertise",
+  the first six services (admin order) as white tiles linking to their pages,
+  each icon animated (`<x-service-icon animated>`, classes `.icon-live .i-*`:
+  the virus turns, cough waves ripple, air runs through the COPD and bronchi
+  lines, the droplet's water sways, the lungs breathe); on hover the icon disc
+  turns navy. Six tiles a row, three below 1100px. Below 960px the drawing comes
+  first, then the copy. The chest and icons pause off screen (`[data-motion]`
+  gets `.in-view` from site.js) and stand still under reduced motion.
   The photo is the admin's "About" upload, else the bundled
   `assets/img/about-photo.webp`.
 - **Chamber:** visit pass with live status, address, hours, week strip (today
@@ -182,9 +182,10 @@ in on reveal and sits at low contrast behind night panels.
 
 ## Motion
 
-- Reveal on scroll (`[data-reveal]`, `[data-stagger]`), lung and icon line
-  drawing, the turning seal, the ticker, the review marquee and the "What to
-  expect" orbit.
+- Reveal on scroll (`[data-reveal]`, `[data-stagger]`), lung, chest and icon
+  line drawing, the turning seal, the ticker, the review marquee, the "What to
+  expect" orbit, and the breathing chest with the animated expertise icons in
+  the homepage About.
 - Everything stops under `prefers-reduced-motion`; the ticker and marquee then
   show as static rows.
 
@@ -193,7 +194,7 @@ in on reveal and sits at low contrast behind night panels.
 - One outline icon set (`x-ui-icon`, `x-service-icon`), 1.5px stroke, navy
   on light, brass-light on dark. No emoji, no filled icon tiles.
 - One portrait, always in the arch. The homepage About photo is the doctor at
-  work (not the portrait), full-bleed in the night spread.
+  work (not the portrait), in a smaller arch inside the chest drawing.
 - The "What to expect" photos are three different scenes (consultation,
   examination, ward round), none of them the About photo, so no picture
   appears twice on the homepage.

@@ -192,10 +192,23 @@
     });
   }
 
-  /* ---------- 7b2. Your visit: step cards that stack as you scroll ---------- */
-  const visit = $('[data-visit]');
-  if (visit) {
-    const cards = $$('.vs-card', visit);
+  /* ---------- 7b2. Your visit: walk the active step round the orbit ---------- */
+  const orbit = $('[data-orbit]');
+  if (orbit) {
+    const section = orbit.closest('.expect');
+    const steps = $$('.ex-step', section);
+    const nodes = $$('.ex-node', orbit);
+    const layers = $$('.ex-layer', orbit);
+    const dwell = 5200;
+    let current = 0;
+    let timer = 0;
+    let auto = !reduceMotion; // stops for good once someone picks a node, or after three rounds
+    let moves = 0;
+    let inView = false;
+    let paused = false;
+    section.style.setProperty('--dwell', `${dwell}ms`);
+    section.classList.add('is-live');
+
     // The ticket's serial number counts up the first time it is seen.
     const countUp = (el) => {
       const to = Number(el.dataset.count) || 1;
@@ -207,48 +220,56 @@
       };
       requestAnimationFrame(tick);
     };
-    if ('IntersectionObserver' in window && !reduceMotion) {
-      const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-shown');
-        const no = $('[data-count]', entry.target);
-        if (no) countUp(no);
-        seen.unobserve(entry.target);
-      }), { threshold: 0.2 });
-      cards.forEach((card) => seen.observe(card));
-    } else {
-      cards.forEach((card) => card.classList.add('is-shown'));
-    }
 
-    // Depth: as the next card slides over one, that one shrinks a little and dims (--p, 0–1).
-    // A card taller than the room under the header would never show its foot, so on short
-    // screens the cards simply scroll (.no-stack).
-    let tops = [];
-    let stacking = true;
-    const measure = () => {
-      visit.classList.remove('no-stack');
-      tops = cards.map((card) => parseFloat(getComputedStyle(card).top) || 0);
-      // Room above the phone action bar, when it is showing.
-      const bar = $('.action-bar');
-      const room = window.innerHeight - (bar && bar.offsetHeight ? bar.offsetHeight : 0) - 8;
-      stacking = cards.every((card, i) => tops[i] + card.offsetHeight <= room);
-      visit.classList.toggle('no-stack', !stacking);
+    const show = (i) => {
+      current = (i + steps.length) % steps.length;
+      orbit.style.setProperty('--sweep', `${current * (360 / nodes.length)}deg`);
+      steps.forEach((s, k) => s.classList.toggle('is-on', k === current));
+      nodes.forEach((n, k) => { n.classList.toggle('is-on', k === current); n.classList.toggle('is-done', k < current); });
+      layers.forEach((l, k) => l.classList.toggle('is-on', k === current));
     };
-    let queued = false;
-    const depth = () => {
-      queued = false;
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        const p = stacking && next ? Math.min(1, Math.max(0, (tops[i] + card.offsetHeight - next.getBoundingClientRect().top) / card.offsetHeight)) : 0;
-        card.style.setProperty('--p', p.toFixed(3));
-      });
+    const play = () => {
+      clearTimeout(timer);
+      const running = auto && inView && !paused && !document.hidden;
+      section.classList.toggle('is-auto', running);
+      if (!running) return;
+      // Restart the hairline that times the current step.
+      const step = steps[current];
+      step.classList.remove('is-on');
+      void step.offsetWidth;
+      step.classList.add('is-on');
+      timer = setTimeout(() => {
+        moves += 1;
+        if (moves >= steps.length * 3) auto = false;
+        show(current + 1);
+        play();
+      }, dwell);
     };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(depth); } };
-    measure();
-    ['resize', 'load'].forEach((type) => window.addEventListener(type, () => { measure(); queue(); }));
-    if (!reduceMotion) {
-      window.addEventListener('scroll', queue, { passive: true });
-      depth();
+
+    // Pointing at a step turns the ring to it; the walk carries on from there.
+    steps.forEach((s, k) => s.addEventListener('pointerenter', () => { if (k !== current) { show(k); play(); } }));
+    nodes.forEach((n, k) => n.addEventListener('click', () => { auto = false; show(k); play(); }));
+    // Hold still while the pointer is on the ring or keyboard focus is in the section.
+    orbit.addEventListener('pointerenter', () => { paused = true; play(); });
+    orbit.addEventListener('pointerleave', () => { paused = false; play(); });
+    section.addEventListener('focusin', () => { paused = true; play(); });
+    section.addEventListener('focusout', (e) => { if (!section.contains(e.relatedTarget)) { paused = false; play(); } });
+    document.addEventListener('visibilitychange', play);
+
+    const ticketNo = $('[data-count]', orbit);
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      let seen = false;
+      new IntersectionObserver((entries) => entries.forEach((entry) => {
+        inView = entry.isIntersecting;
+        if (inView && !seen) {
+          seen = true;
+          orbit.classList.add('is-shown');
+          if (ticketNo) countUp(ticketNo);
+        }
+        play();
+      }), { threshold: 0.35 }).observe(orbit);
+    } else {
+      orbit.classList.add('is-shown');
     }
   }
 

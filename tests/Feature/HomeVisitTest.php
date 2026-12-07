@@ -12,7 +12,7 @@ class HomeVisitTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_homepage_shows_the_four_visit_steps_with_the_ticket_and_photos(): void
+    public function test_homepage_shows_the_four_visit_steps_beside_the_orbit(): void
     {
         $chamber = Chamber::published()->ordered()->first();
         $this->assertNotNull($chamber, 'the seeded site has a chamber');
@@ -20,22 +20,25 @@ class HomeVisitTest extends TestCase
         $html = $this->get('/')->assertOk()
             ->assertSee('<section class="expect" id="what-to-expect">', false)
             ->assertSee('What to expect at the chamber')
-            ->assertSee('href="'.url('/gallery').'"', false)
-            // Step one: the serial ticket with the real chamber, and the booking button.
-            ->assertSee('<li class="vs-card vs-paper" style="--i: 0">', false)
-            ->assertSee('<strong class="vs-ticket-no" data-count="12">12</strong>', false)
-            ->assertSee('<span class="vs-ticket-meta">'.e(Str::before($chamber->name, ' —')).'</span>', false)
-            ->assertSee('href="'.url('/appointment').'#serial-form"', false)
-            ->assertSee('Confirmed by phone')
-            // The other steps, their photos and the "please bring" list.
-            ->assertSee('<span class="vs-num">04</span>', false)
+            // The steps: step one lit, the booking button and the gallery link.
+            ->assertSee('<li class="ex-step is-on">', false)
+            ->assertSee('<span class="ex-num">01</span>', false)
             ->assertSee('A clear plan to go home with')
-            ->assertSee('<p class="vs-label">Please bring</p>', false)
-            ->assertSee('X-rays and test reports')
-            ->assertDontSee('class="mo-item', false)
+            ->assertSee('Bring old prescriptions, X-rays and reports.')
+            ->assertSee('href="'.url('/appointment').'#serial-form"', false)
+            ->assertSee('<a class="ex-link" href="'.url('/gallery').'">', false)
+            // The orbit: decorative, with the ticket (real chamber) and a node per step.
+            ->assertSee('<div class="ex-orbit" data-orbit aria-hidden="true">', false)
+            ->assertSee('<strong class="ex-ticket-no" data-count="12">12</strong>', false)
+            ->assertSee('<span class="ex-ticket-meta">'.e(Str::before($chamber->name, ' —')).'</span>', false)
+            ->assertSee('Confirmed by phone')
+            ->assertSee('<span class="ex-node ex-n1 is-on" style="--i: 0">01<small>Before you come</small></span>', false)
+            ->assertSee('<span class="ex-node ex-n4" style="--i: 3">04<small>Before you leave</small></span>', false)
+            ->assertDontSee('vs-card', false)
             ->getContent();
 
-        $this->assertSame(4, substr_count($html, '<li class="vs-card '));
+        $this->assertSame(4, substr_count($html, '<li class="ex-step'));
+        $this->assertSame(4, substr_count($html, '<div class="ex-layer'));
         foreach (['consultation', 'examination', 'plan'] as $photo) {
             $this->assertStringContainsString(asset("assets/img/visit/{$photo}.webp"), $html);
             $this->assertFileExists(public_path("assets/img/visit/{$photo}.webp"));
@@ -43,10 +46,12 @@ class HomeVisitTest extends TestCase
 
         $this->get('/bn')->assertOk()
             ->assertSee('চেম্বারে এলে যা যা হবে')
-            ->assertSee('<strong class="vs-ticket-no" data-count="12">১২</strong>', false)
-            ->assertSee('<span class="vs-num">০১</span>', false)
-            ->assertSee('<p class="vs-label">সঙ্গে আনুন</p>', false)
-            ->assertSee('href="'.url('/bn/appointment').'#serial-form"', false);
+            ->assertSee('<span class="ex-num">০১</span>', false)
+            ->assertSee('<strong class="ex-ticket-no" data-count="12">১২</strong>', false)
+            ->assertSee('<span class="ex-node ex-n3" style="--i: 2">০৩<small>পরীক্ষা</small></span>', false)
+            ->assertSee('আগের প্রেসক্রিপশন, এক্স-রে ও রিপোর্ট সঙ্গে আনুন।')
+            ->assertSee('href="'.url('/bn/appointment').'#serial-form"', false)
+            ->assertSee('<a class="ex-link" href="'.url('/bn/gallery').'">', false);
     }
 
     public function test_the_homepage_no_longer_loads_gallery_photos(): void
@@ -61,11 +66,11 @@ class HomeVisitTest extends TestCase
         $en = trans('site.visit.steps', [], 'en');
         $bn = trans('site.visit.steps', [], 'bn');
 
-        $this->assertCount(4, $en);
+        $this->assertCount(4, $en, 'the orbit has four nodes');
         $this->assertCount(4, $bn);
         foreach ($en as $i => $step) {
-            $this->assertSame(array_keys($step), array_keys($bn[$i]), "step {$i} has the same fields");
-            $this->assertCount(count($step['points']), $bn[$i]['points'], "step {$i} has as many points");
+            $this->assertSame(['kicker', 'title', 'text'], array_keys($step), "step {$i} fields");
+            $this->assertSame(array_keys($step), array_keys($bn[$i]), "step {$i} has the same fields in Bangla");
         }
     }
 }

@@ -22,6 +22,7 @@ the token names, never raw values.
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
 | **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage "What to expect", homepage About, videos, booking info, FAQ "still have a question?" card, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
+| **Orbit** | Round picture in a brass ring with numbered nodes and a travelling brass arc | Homepage "What to expect" |
 
 The lung drawing (`svg[data-lungs]`) is the only illustration. It draws itself
 in on reveal and sits at low contrast behind night panels.
@@ -84,24 +85,24 @@ in on reveal and sits at low contrast behind night panels.
   surname in brass, short bio with a brass side rule, Book + "Call for a serial").
   Portrait arch over a night panel with the turning seal and a live chamber
   status card. Qualification ticker underneath.
-- **What to expect (night, homepage, after the hero):** split head ("What to
-  expect at the chamber", lead, ghost "View the gallery" button), then four
-  **stacking step cards**. Each card is sticky under the header, 22px lower than
-  the one before (12px on phones), so the earlier ones show as tabs; as the next
-  card slides over, the one beneath scales to 94% and dims under a night veil
-  (`--p` set by site.js). Card tones in order: paper, navy, sand, night-2 with a
-  brass hairline. Inside: big italic step number ("01 / 04"), small-caps kicker,
-  serif title, text, an optional check-list (with a "Please bring" label on step
-  two) and, on step one, the green "Request a serial" button. The visual sits
-  inset on the right with a 180px curved top-left corner (on top below 960px):
-  step one is a white serial ticket (tear-off notches, dashed rule, the real
-  chamber name and hours, number counting up to 12, a green "Confirmed by phone"
-  stamp that pops in) floating over breathing brass rings on navy; steps two to
-  four are photos from `public/assets/img/visit/`. On entry the visual wipes in
-  from the right, the photo settles from a 1.14 zoom and the copy rises line by
-  line. Where a card is taller than the room under the header (and above the
-  phone action bar), the cards simply scroll (`.no-stack`). With reduced motion
-  nothing moves. Text: `site.visit` in both language files.
+- **What to expect (night, homepage, after the hero):** about one screen tall. Left: the
+  heading and lead, then the four steps two by two (one column at 380px and below). Each step
+  opens with a brass italic number and a hairline, then a serif title and one or two lines of
+  text; below them the green "Request a serial" button and a "View the gallery" text link.
+  Right: the **orbit**, a round picture inside a brass ring with a dashed inner ring that turns
+  very slowly and a numbered node per step on the ring (kickers such as "Before you come" as
+  corner labels from 961px up). site.js walks the active step round the ring every 5.2s: a brass
+  arc grows from node 01 to the active node with a glowing head (`--sweep`, a registered
+  property, so it animates), the node fills brass, the picture cross-fades and the matching step
+  lights up while the hairline after its number fills (the time left). Pointing at a step turns
+  the ring to it; the walk pauses while the pointer is on the ring or focus is in the section,
+  stops after three rounds, and stops for good when someone clicks a node. Step one's picture is
+  a white serial ticket (tear-off notches, the real chamber name and hours, the number counting
+  up to 12, a green "Confirmed by phone" stamp) over breathing brass rings on navy; steps two to
+  four are photos from `public/assets/img/visit/`. On entry the picture grows in and the nodes
+  pop in one by one. Below 960px it is one column: heading, orbit (400px, 300px on phones, no
+  labels), steps, button. The orbit is decorative (`aria-hidden`); the list carries the content.
+  With reduced motion nothing moves on its own. Text: `site.visit` in both language files.
 - **Services:** numbered index of links; from tablet up a sticky arch panel
   previews the row under the pointer or keyboard focus (icon, number, summary).
 - **About (night, magazine spread):** the photo runs off the top and right edges
@@ -182,7 +183,8 @@ in on reveal and sits at low contrast behind night panels.
 ## Motion
 
 - Reveal on scroll (`[data-reveal]`, `[data-stagger]`), lung and icon line
-  drawing, the turning seal, the ticker and the review marquee.
+  drawing, the turning seal, the ticker, the review marquee and the "What to
+  expect" orbit.
 - Everything stops under `prefers-reduced-motion`; the ticker and marquee then
   show as static rows.
 

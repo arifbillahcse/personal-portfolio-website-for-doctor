@@ -192,6 +192,39 @@
     });
   }
 
+  /* ---------- 7b2. Moments: one arched window open at a time ----------
+     Hover (after a short pause, so sweeping across the row doesn't flick through every photo),
+     focus or tap opens another. While the row is on screen and nobody has clicked, the brass
+     timer line under the open photo runs and, when it ends, the next window opens. */
+  $$('[data-moments]').forEach((stage) => {
+    const items = $$('.mo-item', stage);
+    if (items.length < 2) return;
+    let current = Math.max(0, items.findIndex((i) => i.classList.contains('is-active')));
+    let hover;
+    const open = (i) => {
+      if (i === current) return;
+      [current, i].forEach((k) => {
+        items[k].classList.toggle('is-active', k === i);
+        $('.mo-panel', items[k]).setAttribute('aria-pressed', String(k === i));
+      });
+      current = i;
+    };
+    items.forEach((item, i) => {
+      const panel = $('.mo-panel', item);
+      panel.addEventListener('click', () => { stage.classList.add('is-touched'); open(i); });
+      panel.addEventListener('focus', () => open(i));
+      if (finePointer) {
+        item.addEventListener('pointerenter', () => { clearTimeout(hover); hover = setTimeout(() => open(i), 160); });
+        item.addEventListener('pointerleave', () => clearTimeout(hover));
+      }
+    });
+    if (reduceMotion || !('IntersectionObserver' in window)) { stage.classList.add('is-touched'); return; }
+    stage.addEventListener('animationend', (e) => {
+      if (e.target.classList.contains('mo-timer') && !stage.classList.contains('is-touched')) open((current + 1) % items.length);
+    });
+    new IntersectionObserver(([entry]) => stage.classList.toggle('is-playing', entry.isIntersecting), { threshold: 0.4 }).observe(stage);
+  });
+
   /* ---------- 7c. Credentials ticker: duplicate once for a seamless loop ---------- */
   const ticker = $('[data-ticker]');
   if (ticker && !reduceMotion) {

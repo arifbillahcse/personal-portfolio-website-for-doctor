@@ -85,15 +85,20 @@ in on reveal and sits at low contrast behind night panels.
   Portrait arch over a night panel with the turning seal and a live chamber
   status card. Qualification ticker underneath.
 - **Moments (night, homepage gallery):** split head ("Moments from the
-  practice", lead, "View the gallery" button), then a five-frame
-  mosaic: a tall arch with an offset brass outline on the left, a wide frame and
-  two small frames in the middle, and a tall frame with a 140px curved
-  bottom-right corner on the right. Each frame has a numbered brass pill (01–05)
-  and its caption; a turning seal (lungs in the centre) sits where the arch
-  meets the middle frames. Photos come from Admin → Gallery (the first five by
+  practice", lead, "View the gallery" button), then a **colonnade of five arched
+  windows** in a row. One is open wide (240px arch top, brass hairline, slow 10s
+  drift, big italic number "01 / 05" and the caption in serif); the others are
+  narrow dimmed slices with the caption running up the side above the number.
+  Hover (after 160ms), focus or tap opens another; the open window's width,
+  arch and caption ease across in 0.9s. A brass timer line under the open
+  caption fills in 6s while the row is on screen and untouched, then the next
+  window opens; hovering or focusing pauses it, a click stops it, and with
+  reduced motion it never runs. The turning seal (lungs in the centre) sits in
+  the empty corner above the last arch. Phones: the windows stack as an
+  accordion: closed ones are 55–60px strips with number and caption, the open
+  one has a 150px arch top. Photos come from Admin → Gallery (the first five by
   order); until there are five, `public/assets/img/gallery-placeholder.webp`
   (a soft out-of-focus light study with a brass camera mark) fills the rest.
-  Phones: two columns, the arch down the left beside two frames, two below.
 - **Services:** numbered index of links; from tablet up a sticky arch panel
   previews the row under the pointer or keyboard focus (icon, number, summary).
 - **About (night, magazine spread):** the photo runs off the top and right edges

@@ -66,6 +66,7 @@ return [
         'lead' => 'Conferences, talks, training and days at the chamber.',
         'view_all' => 'View the gallery',
         'seal' => 'Chest medicine · Talks · Training',
+        'photo' => 'Photo :n',
     ],
 
     'services' => [

@@ -1,7 +1,9 @@
-{{-- Homepage gallery preview: five photos in a mosaic (an arch, a wide frame, a tall frame with a
-     curved corner and two small frames) with a turning seal where they meet.
+{{-- Homepage gallery preview: five photos as a row of arched windows (a colonnade). One is open
+     wide with its number and caption; the others are narrow slices with the caption running up
+     the side. Hover, focus or tap opens another; while nobody interacts, a brass timer line moves
+     on to the next. On phones the windows stack as an accordion.
      Uses the first published photos from Admin → Gallery. Until there are five, a soft placeholder
-     image (public/assets/img/gallery-placeholder.webp) fills the remaining frames, so the section
+     image (public/assets/img/gallery-placeholder.webp) fills the remaining windows, so the section
      always looks complete. Params: $moments --}}
 @php
     $placeholder = ['src' => asset('assets/img/gallery-placeholder.webp'), 'srcset' => null, 'caption' => '', 'placeholder' => true];
@@ -9,6 +11,7 @@
         ? ['src' => $moments[$i]->imageUrl('image', 'card'), 'srcset' => $moments[$i]->imageSrcset('image'), 'caption' => (string) $moments[$i]->caption, 'placeholder' => false]
         : $placeholder);
     $sealText = mb_strtoupper(__('site.moments.seal'));
+    $total = local_digits(str_pad((string) $tiles->count(), 2, '0', STR_PAD_LEFT));
 @endphp
 <section class="moments" id="moments">
     <div class="container">
@@ -23,15 +26,23 @@
             </div>
         </div>
 
-        <div class="moments-grid">
-            <ul class="moments-tiles" data-stagger>
+        <div class="mo-stage" data-moments>
+            <ul class="mo-row" data-stagger>
                 @foreach ($tiles as $tile)
-                    <li @class(['m-tile', 'is-placeholder' => $tile['placeholder']])>
-                        <img src="{{ $tile['src'] }}" @if ($tile['srcset']) srcset="{{ $tile['srcset'] }}" sizes="(max-width: 720px) 50vw, 40vw" @endif alt="{{ $tile['caption'] }}" loading="lazy" decoding="async">
-                        <span class="m-meta">
-                            <span class="m-num" aria-hidden="true">{{ local_digits(str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)) }}</span>
-                            @if ($tile['caption'] !== '')<span class="m-cap">{{ $tile['caption'] }}</span>@endif
-                        </span>
+                    @php $num = local_digits(str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)); @endphp
+                    <li @class(['mo-item', 'is-active' => $loop->first, 'is-placeholder' => $tile['placeholder']])>
+                        <button type="button" class="mo-panel" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
+                            <img src="{{ $tile['src'] }}" @if ($tile['srcset']) srcset="{{ $tile['srcset'] }}" sizes="(max-width: 720px) 100vw, 60vw" @endif alt="" loading="lazy" decoding="async">
+                            <span class="mo-side" aria-hidden="true">
+                                <span class="mo-vcap">{{ $tile['caption'] }}</span>
+                                <span class="mo-snum">{{ $num }}</span>
+                            </span>
+                            <span class="mo-text">
+                                <span class="mo-num" aria-hidden="true">{{ $num }}<small> / {{ $total }}</small></span>
+                                <span class="mo-cap">{{ $tile['caption'] !== '' ? $tile['caption'] : __('site.moments.photo', ['n' => local_digits($loop->iteration)]) }}</span>
+                            </span>
+                            <span class="mo-timer" aria-hidden="true"></span>
+                        </button>
                     </li>
                 @endforeach
             </ul>

@@ -60,7 +60,7 @@ class AddGalleryPhotosTest extends TestCase
         $this->artisan('site:add-gallery-photos')->assertSuccessful();
 
         $html = $this->get('/')->assertOk()
-            ->assertSee('alt="Chest examination"', false)
+            ->assertSee('<span class="mo-cap">Chest examination</span>', false)
             ->assertSee('Explaining a chest X-ray')
             ->getContent();
         $this->assertStringNotContainsString('gallery-placeholder.webp', $html);

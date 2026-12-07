@@ -109,7 +109,7 @@ html[lang="bn"] .section-head h2 { font-weight: 600; letter-spacing: 0; line-hei
 .lead { font-size: 18px; line-height: 1.65; color: var(--muted); max-width: 48ch; text-wrap: pretty; }
 .section-head .lead { margin-top: 18px; }
 .section-head.on-dark h2 { color: #fff; }
-.section-head.on-dark .lead, .on-dark .lead, .moments .lead, .videos .lead { color: rgba(255, 255, 255, .72); }
+.section-head.on-dark .lead, .on-dark .lead, .expect .lead, .videos .lead { color: rgba(255, 255, 255, .72); }
 .section-head.on-dark .eyebrow { color: var(--brass-light); }
 .section-head.on-dark .breath-dot { background: var(--brass-light); }
 .split-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 64px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 64px); }
@@ -325,76 +325,110 @@ html[lang="bn"] .ticker-track strong { font-weight: 600; font-size: 22px; }
 :is(.hero-lungs, .svc-stage-lungs, .booking-lungs, .ph-arch svg, .thumb-art) .tip { fill: var(--brass-light); }
 :is(.hero-lungs, .svc-stage-lungs, .booking-lungs, .ph-arch svg).is-drawn .tip { opacity: .5; }
 
-/* ---------- Moments: homepage gallery as a colonnade of arched windows ---------- */
-.moments {
-  position: relative; overflow: hidden; padding: var(--section) 0; color: #fff;
+/* ---------- Your visit: four steps as cards that stack as you scroll ----------
+   Each card sticks under the header a little lower than the one before. site.js sets --p (0–1)
+   on a card as the next one slides over it, so it shrinks a touch and dims. No overflow on the
+   section: it would stop position: sticky. */
+.expect {
+  position: relative; padding: var(--section) 0; color: #fff;
   background:
     radial-gradient(900px 520px at 100% 0%, rgba(8, 61, 115, .55), rgba(8, 61, 115, 0) 70%),
     radial-gradient(600px 420px at 0% 100%, rgba(168, 131, 74, .10), rgba(168, 131, 74, 0) 70%),
     var(--night);
 }
-.moments-side { display: grid; justify-items: start; gap: 22px; max-width: 440px; }
-.mo-stage { position: relative; }
-.mo-row { display: flex; gap: 14px; height: clamp(440px, 44vw, 600px); margin: 0; padding: 0; list-style: none; }
-.mo-item { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow .9s var(--ease); }
-.mo-item.is-active { flex-grow: 5.5; }
-.mo-panel {
-  position: relative; display: block; width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; cursor: pointer;
-  border: 0; border-radius: 60px 60px 22px 22px; background: var(--night-2); color: #fff; font: inherit; text-align: left;
-  transition: border-radius .9s var(--ease); -webkit-tap-highlight-color: transparent;
+.expect-side { display: grid; justify-items: start; gap: 22px; max-width: 440px; }
+.vs-list { display: grid; gap: 36px; margin: 0; padding: 0; list-style: none; }
+.vs-card {
+  --top: calc(var(--header-h) + 28px + var(--i) * 22px);
+  position: sticky; top: var(--top); z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: clamp(460px, 38vw, 540px);
+  border-radius: var(--r-xl); background: var(--paper); color: var(--ink);
+  box-shadow: 0 -24px 48px -28px rgba(0, 0, 0, .6);
+  transform-origin: 50% 0; transform: scale(calc(1 - var(--p, 0) * .06));
 }
-.mo-item.is-active .mo-panel { border-radius: 240px 240px 22px 22px; cursor: default; }
-.mo-panel:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 4px; }
-.mo-panel img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%;
-  filter: saturate(.7) brightness(.72); transition: filter .9s var(--ease);
-}
-.mo-item:not(.is-active) .mo-panel:hover img { filter: saturate(.9) brightness(.9); }
-.mo-item.is-active .mo-panel img { filter: none; animation: moDrift 10s ease-in-out infinite alternate; }
-.mo-item.is-placeholder .mo-panel img { object-position: 50% 50%; }
-@keyframes moDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
-/* A hairline inside each window (brass on the open one) and a shade at the foot. */
-.mo-panel::before { content: ""; position: absolute; inset: 0; z-index: 1; border: 1px solid rgba(255, 255, 255, .12); border-radius: inherit; pointer-events: none; transition: border-color .9s var(--ease); }
-.mo-item.is-active .mo-panel::before { border-color: rgba(216, 188, 134, .55); }
-.mo-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10, 31, 53, 0) 42%, rgba(10, 31, 53, .86)); }
-/* Closed windows: the caption runs up the side above the number. */
-.mo-side {
-  position: absolute; z-index: 2; inset: 76px 0 24px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px;
-  transition: opacity .35s var(--ease) .4s;
-}
-.mo-item.is-active .mo-side { opacity: 0; transition-delay: 0s; }
-.mo-vcap {
-  min-height: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg);
-  font-family: var(--font-display); font-size: 17px; letter-spacing: .01em; color: rgba(255, 255, 255, .9);
-}
-html[lang="bn"] .mo-vcap { font-family: var(--font-body); font-size: 15.5px; }
-.mo-snum { padding-top: 10px; border-top: 1px solid rgba(216, 188, 134, .5); font-family: var(--font-display); font-style: italic; font-size: 15px; line-height: 1; color: var(--brass-light); }
-/* The open window: big number and the caption. */
-.mo-text {
-  position: absolute; z-index: 2; left: clamp(24px, 3vw, 40px); right: clamp(24px, 3vw, 40px); bottom: 50px; display: grid; gap: 10px;
-  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s var(--ease), transform .6s var(--ease);
-}
-.mo-item.is-active .mo-text { opacity: 1; transform: none; transition-delay: .45s; }
-.mo-num { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 46px; line-height: 1; color: var(--brass-light); }
-.mo-num small { font-size: 16px; font-weight: 400; color: rgba(255, 255, 255, .55); }
-.mo-cap { max-width: 24ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, .4); text-wrap: balance; }
-html[lang="bn"] .mo-cap { font-family: var(--font-body); font-weight: 500; line-height: 1.45; }
-.mo-item.is-placeholder .mo-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* The timer line: while the row is on screen and untouched it fills, then the next window opens. */
-.mo-timer { position: absolute; z-index: 2; left: clamp(24px, 3vw, 40px); right: clamp(24px, 3vw, 40px); bottom: 28px; height: 1px; background: rgba(255, 255, 255, .2); opacity: 0; transition: opacity .4s var(--ease); }
-.mo-timer::after { content: ""; position: absolute; inset: 0; background: var(--brass-light); transform: scaleX(0); transform-origin: left; }
-.js .mo-item.is-active .mo-timer { opacity: 1; transition-delay: .6s; }
-.js .mo-item.is-active .mo-timer::after { animation: moTimer 6s linear forwards; animation-play-state: paused; }
-.js .mo-stage.is-playing:not(:hover):not(:focus-within) .mo-item.is-active .mo-timer::after { animation-play-state: running; }
-.mo-stage.is-touched .mo-timer { display: none; }
-@keyframes moTimer { to { transform: scaleX(1); } }
-/* The turning seal sits in the empty corner above the last window's arch. */
-.m-seal { position: absolute; z-index: 3; right: -30px; top: -54px; width: 120px; height: 120px; border-radius: 50%; box-shadow: var(--shadow-md); }
-.m-seal svg { width: 100%; height: 100%; overflow: visible; }
-.m-seal text { font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: .04em; fill: var(--navy); }
-.m-seal-mark { position: absolute; inset: 0; display: grid; place-items: center; }
-.m-seal-mark svg { width: 30px; height: 30px; fill: none; stroke: var(--navy); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+/* The dimming veil as the next card covers this one. */
+.vs-card::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: var(--night); opacity: calc(var(--p, 0) * .55); pointer-events: none; }
+.vs-navy { background: var(--navy); color: #fff; }
+.vs-sand { background: var(--sand); }
+.vs-night { background: var(--night-2); color: #fff; box-shadow: inset 0 0 0 1px rgba(216, 188, 134, .3), 0 -24px 48px -28px rgba(0, 0, 0, .6); }
 
+.vs-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(32px, 4.4vw, 68px); }
+.vs-count { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 22px; }
+.vs-num { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 60px; line-height: .9; color: var(--brass); }
+.vs-of { font-family: var(--font-display); font-style: italic; font-size: 15px; opacity: .55; }
+.vs-kicker {
+  margin-left: 8px; padding-left: 16px; border-left: 1px solid rgba(168, 131, 74, .45);
+  font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-ink);
+}
+html[lang="bn"] .vs-kicker, html[lang="bn"] .vs-label { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.vs-card h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3vw, 42px); line-height: 1.14; letter-spacing: -.01em; text-wrap: balance; }
+html[lang="bn"] .vs-card h3 { font-weight: 500; line-height: 1.35; letter-spacing: 0; }
+.vs-text { max-width: 46ch; margin: 16px 0 0; font-size: 16.5px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
+.vs-label { margin: 26px 0 -12px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-ink); }
+.vs-points { display: grid; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+.vs-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; }
+.vs-points svg { width: 20px; height: 20px; flex: none; margin-top: 1px; fill: none; stroke: var(--brass); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vs-copy .cta-row { margin-top: 32px; }
+/* Text on the dark cards. */
+:is(.vs-navy, .vs-night) h3 { color: #fff; }
+:is(.vs-navy, .vs-night) .vs-num { color: var(--brass-light); }
+:is(.vs-navy, .vs-night) :is(.vs-kicker, .vs-label) { color: var(--brass-light); border-color: rgba(216, 188, 134, .4); }
+:is(.vs-navy, .vs-night) .vs-text { color: rgba(255, 255, 255, .74); }
+:is(.vs-navy, .vs-night) .vs-points svg { stroke: var(--brass-light); }
+
+/* The visual: a photo (or the ticket) inset on the right with a large curved top-left corner. */
+.vs-visual {
+  position: relative; overflow: hidden; margin: 14px 14px 14px 0; border-radius: calc(var(--r-xl) - 12px); border-top-left-radius: 180px;
+  background: var(--night-2); clip-path: inset(0 0 0 0); transition: clip-path 1.3s var(--ease);
+}
+.vs-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1); transition: transform 2.4s var(--ease); }
+.vs-visual::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); pointer-events: none; }
+/* Entrance (site.js adds .is-shown when a card comes into view): the visual wipes in from the
+   right, the photo settles from a slight zoom and the copy rises line by line. */
+.js .vs-card:not(.is-shown) .vs-visual { clip-path: inset(0 0 0 100%); }
+.js .vs-card:not(.is-shown) .vs-visual img { transform: scale(1.14); }
+.js .vs-copy > * { transition: opacity .8s var(--ease), transform .9s var(--ease); }
+.js .vs-card:not(.is-shown) .vs-copy > * { opacity: 0; transform: translateY(18px); }
+.js .vs-card.is-shown .vs-copy > :nth-child(2) { transition-delay: .08s; }
+.js .vs-card.is-shown .vs-copy > :nth-child(3) { transition-delay: .16s; }
+.js .vs-card.is-shown .vs-copy > :nth-child(4) { transition-delay: .24s; }
+.js .vs-card.is-shown .vs-copy > :nth-child(n+5) { transition-delay: .32s; }
+
+/* Step one: a serial ticket floating over breathing brass rings. */
+.vs-visual.is-ticket { display: grid; place-items: center; background: radial-gradient(circle at 50% 50%, rgba(216, 188, 134, .2), rgba(216, 188, 134, 0) 62%), var(--navy); }
+.vs-visual.is-ticket::before {
+  content: ""; position: absolute; inset: -25%; pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(216, 188, 134, 0) 0 56px, rgba(216, 188, 134, .16) 56px 57px);
+  animation: vsRings 9s ease-in-out infinite;
+}
+@keyframes vsRings { 50% { transform: scale(1.08); opacity: .7; } }
+.vs-ticket {
+  position: relative; display: grid; justify-items: start; gap: 4px; width: min(310px, 78%); padding: 26px 28px 28px;
+  border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 40px 70px -34px rgba(0, 0, 0, .75);
+  transform: rotate(-4deg); animation: vsFloat 7s ease-in-out infinite;
+}
+@keyframes vsFloat { 50% { transform: rotate(-2.5deg) translateY(-10px); } }
+/* Notches where the stub tears off. */
+.vs-ticket::before, .vs-ticket::after { content: ""; position: absolute; top: 132px; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); }
+.vs-ticket::before { left: -11px; }
+.vs-ticket::after { right: -11px; }
+.vs-ticket-label { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--brass-ink); }
+html[lang="bn"] .vs-ticket-label { letter-spacing: 0; font-size: 13px; }
+.vs-ticket-no { font-family: var(--font-display); font-weight: 400; font-size: 88px; line-height: .95; color: var(--navy); font-variant-numeric: tabular-nums; }
+.vs-ticket-rule { justify-self: stretch; height: 0; margin: 12px -4px 12px; border-top: 2px dashed var(--line); }
+.vs-ticket-doc { font-family: var(--font-display); font-size: 16px; line-height: 1.35; }
+.vs-ticket-meta { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.vs-stamp {
+  position: absolute; top: 24px; right: -22px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px 7px 9px;
+  border-radius: 999px; background: var(--green); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+  box-shadow: 0 12px 24px -12px rgba(17, 104, 63, .8); transform: rotate(6deg);
+  transition: transform .7s cubic-bezier(.34, 1.56, .64, 1) .9s, opacity .4s ease .9s;
+}
+.vs-stamp svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.js .vs-card:not(.is-shown) .vs-stamp { opacity: 0; transform: rotate(-10deg) scale(1.8); }
+/* A card too tall for the space under the header (short screens) does not stack; site.js decides. */
+.vs-list.no-stack .vs-card { position: relative; top: auto; transform: none; }
+.vs-list.no-stack .vs-card::after { opacity: 0; }
 /* ---------- Services: hover index with a sticky arch preview ---------- */
 .services { padding: var(--section) 0; background: var(--paper); }
 .svc-index { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
@@ -1313,8 +1347,10 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .cv-today .status { grid-column: 1; grid-row: 3; justify-self: start; }
   .cv-today-hours { grid-column: 2 / -1; grid-row: 3; }
   .cv-go { grid-column: 3; grid-row: 1; }
-  .mo-row { height: 460px; gap: 10px; }
-  .m-seal { right: -12px; top: -44px; width: 96px; height: 96px; }
+  .vs-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .vs-visual { order: -1; aspect-ratio: 16 / 9; margin: 12px 12px 0; border-top-left-radius: 140px; }
+  .vs-visual.is-ticket { aspect-ratio: 16 / 10; }
+  .vs-copy { padding: 30px 36px 40px; }
 
   .svc-index { grid-template-columns: minmax(0, 1fr); }
   .svc-stage { display: none; }
@@ -1407,23 +1443,29 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .ticker-track li::before { margin-left: 22px; }
 
   /* Phone: two columns. The arch runs down the left beside two frames, then two frames below. */
-  /* Phones: the windows stack as an accordion; closed ones are strips with the caption. */
-  .mo-row { flex-direction: column; gap: 10px; height: clamp(560px, 165vw, 720px); }
-  .mo-item.is-active { flex-grow: 6; }
-  .mo-panel { border-radius: 20px; }
-  .mo-item.is-active .mo-panel { border-radius: 150px 150px 20px 20px; }
-  .mo-side { display: none; }
-  .mo-text { left: 18px; right: 18px; bottom: 16px; display: flex; align-items: baseline; gap: 12px; opacity: 1; transform: none; transition: bottom .6s var(--ease); }
-  .mo-item.is-active .mo-text { bottom: 44px; display: grid; gap: 8px; transition-delay: 0s; }
-  .mo-num { font-size: 18px; }
-  .mo-num small { display: none; }
-  .mo-item.is-active .mo-num { font-size: 34px; }
-  .mo-item.is-active .mo-num small { display: inline; font-size: 14px; }
-  .mo-cap { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
-  .mo-item.is-active .mo-cap { white-space: normal; font-size: 22px; }
-  .mo-timer { left: 18px; right: 18px; bottom: 24px; }
-  .m-seal { right: -4px; top: -30px; width: 78px; height: 78px; }
-  .m-seal-mark svg { width: 22px; height: 22px; }
+  .vs-list { gap: 22px; }
+  .vs-card { --top: calc(var(--header-h) + 14px + var(--i) * 12px); border-radius: var(--r-lg); }
+  .vs-visual { aspect-ratio: 16 / 10; margin: 10px 10px 0; border-radius: 16px; border-top-left-radius: 88px; }
+  .vs-visual.is-ticket { aspect-ratio: 5 / 4; }
+  .vs-copy { padding: 22px 22px 28px; }
+  .vs-count { margin-bottom: 14px; }
+  .vs-num { font-size: 42px; }
+  .vs-card h3 { font-size: 25px; }
+  .vs-text { margin-top: 10px; font-size: 15px; line-height: 1.65; }
+  .vs-label { margin-top: 18px; }
+  .vs-points { gap: 6px; margin-top: 18px; }
+  .vs-points li { font-size: 14.5px; }
+  .vs-copy .cta-row { width: 100%; margin-top: 22px; }
+  .vs-copy .cta-row .btn { flex: 1 1 auto; }
+  .vs-ticket { width: 72%; padding: 18px 20px 20px; }
+  .vs-ticket::before, .vs-ticket::after { top: 96px; width: 18px; height: 18px; }
+  .vs-ticket::before { left: -9px; }
+  .vs-ticket::after { right: -9px; }
+  .vs-ticket-no { font-size: 58px; }
+  .vs-ticket-rule { margin: 8px -2px; }
+  .vs-ticket-doc { font-size: 14px; }
+  .vs-ticket-meta { font-size: 12px; }
+  .vs-stamp { top: 16px; right: -14px; padding: 5px 10px 5px 7px; font-size: 11px; }
 
   .svc-row { grid-template-columns: 34px minmax(0, 1fr) 38px; gap: 12px; padding: 20px 0; }
   .svc-title { font-size: 20.5px; }

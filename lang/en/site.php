@@ -60,13 +60,44 @@ return [
         'title' => 'Trained at home. Recognised worldwide.',
     ],
 
-    'moments' => [
-        'eyebrow' => 'Gallery',
-        'title' => 'Moments from the practice',
-        'lead' => 'Conferences, talks, training and days at the chamber.',
-        'view_all' => 'View the gallery',
-        'seal' => 'Chest medicine · Talks · Training',
-        'photo' => 'Photo :n',
+    'visit' => [
+        'eyebrow' => 'Your visit',
+        'title' => 'What to expect at the chamber',
+        'lead' => 'Four simple steps, from booking a serial to going home with a clear plan.',
+        'gallery' => 'View the gallery',
+        'step' => 'Step',
+        'ticket' => 'Serial',
+        'confirmed' => 'Confirmed by phone',
+        'steps' => [
+            [
+                'kicker' => 'Before you come',
+                'title' => 'Book a serial',
+                'text' => 'Send a request online or call the chamber. The team calls you back to confirm your serial number and time.',
+                'points_label' => '',
+                'points' => [],
+            ],
+            [
+                'kicker' => 'At the chamber',
+                'title' => 'Your story, heard in full',
+                'text' => 'The consultation starts with your symptoms, how long you have had them and what has been tried before.',
+                'points_label' => 'Please bring',
+                'points' => ['Previous prescriptions', 'X-rays and test reports', 'The inhalers or medicines you use'],
+            ],
+            [
+                'kicker' => 'Examination',
+                'title' => 'A careful chest examination',
+                'text' => 'The doctor listens to your chest and checks your breathing. A test such as a chest X-ray is asked for only when it is needed, and the results are explained in plain words.',
+                'points_label' => '',
+                'points' => ['Breathing and lungs checked', 'Tests only when needed'],
+            ],
+            [
+                'kicker' => 'Before you leave',
+                'title' => 'A clear plan to go home with',
+                'text' => 'You leave knowing what is wrong, how to take each medicine, how to use your inhaler and when to come back.',
+                'points_label' => '',
+                'points' => ['A written prescription', 'Medicines and inhaler use explained', 'When to come back'],
+            ],
+        ],
     ],
 
     'services' => [

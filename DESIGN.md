@@ -16,11 +16,11 @@ the token names, never raw values.
 
 | Shape | What it is | Where |
 |---|---|---|
-| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner, first gallery frame on the homepage |
-| **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty), homepage gallery (where the frames meet) |
+| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner |
+| **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage gallery, homepage About, videos, booking info, FAQ "still have a question?" card, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage "What to expect", homepage About, videos, booking info, FAQ "still have a question?" card, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 
 The lung drawing (`svg[data-lungs]`) is the only illustration. It draws itself
@@ -84,21 +84,24 @@ in on reveal and sits at low contrast behind night panels.
   surname in brass, short bio with a brass side rule, Book + "Call for a serial").
   Portrait arch over a night panel with the turning seal and a live chamber
   status card. Qualification ticker underneath.
-- **Moments (night, homepage gallery):** split head ("Moments from the
-  practice", lead, "View the gallery" button), then a **colonnade of five arched
-  windows** in a row. One is open wide (240px arch top, brass hairline, slow 10s
-  drift, big italic number "01 / 05" and the caption in serif); the others are
-  narrow dimmed slices with the caption running up the side above the number.
-  Hover (after 160ms), focus or tap opens another; the open window's width,
-  arch and caption ease across in 0.9s. A brass timer line under the open
-  caption fills in 6s while the row is on screen and untouched, then the next
-  window opens; hovering or focusing pauses it, a click stops it, and with
-  reduced motion it never runs. The turning seal (lungs in the centre) sits in
-  the empty corner above the last arch. Phones: the windows stack as an
-  accordion: closed ones are 55–60px strips with number and caption, the open
-  one has a 150px arch top. Photos come from Admin → Gallery (the first five by
-  order); until there are five, `public/assets/img/gallery-placeholder.webp`
-  (a soft out-of-focus light study with a brass camera mark) fills the rest.
+- **What to expect (night, homepage, after the hero):** split head ("What to
+  expect at the chamber", lead, ghost "View the gallery" button), then four
+  **stacking step cards**. Each card is sticky under the header, 22px lower than
+  the one before (12px on phones), so the earlier ones show as tabs; as the next
+  card slides over, the one beneath scales to 94% and dims under a night veil
+  (`--p` set by site.js). Card tones in order: paper, navy, sand, night-2 with a
+  brass hairline. Inside: big italic step number ("01 / 04"), small-caps kicker,
+  serif title, text, an optional check-list (with a "Please bring" label on step
+  two) and, on step one, the green "Request a serial" button. The visual sits
+  inset on the right with a 180px curved top-left corner (on top below 960px):
+  step one is a white serial ticket (tear-off notches, dashed rule, the real
+  chamber name and hours, number counting up to 12, a green "Confirmed by phone"
+  stamp that pops in) floating over breathing brass rings on navy; steps two to
+  four are photos from `public/assets/img/visit/`. On entry the visual wipes in
+  from the right, the photo settles from a 1.14 zoom and the copy rises line by
+  line. Where a card is taller than the room under the header (and above the
+  phone action bar), the cards simply scroll (`.no-stack`). With reduced motion
+  nothing moves. Text: `site.visit` in both language files.
 - **Services:** numbered index of links; from tablet up a sticky arch panel
   previews the row under the pointer or keyboard focus (icon, number, summary).
 - **About (night, magazine spread):** the photo runs off the top and right edges
@@ -189,3 +192,6 @@ in on reveal and sits at low contrast behind night panels.
   on light, brass-light on dark. No emoji, no filled icon tiles.
 - One portrait, always in the arch. The homepage About photo is the doctor at
   work (not the portrait), full-bleed in the night spread.
+- The "What to expect" photos are three different scenes (consultation,
+  examination, ward round), none of them the About photo, so no picture
+  appears twice on the homepage.

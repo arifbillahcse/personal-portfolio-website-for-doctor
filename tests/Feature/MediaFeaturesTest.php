@@ -64,51 +64,6 @@ class MediaFeaturesTest extends TestCase
         $this->assertTrue($item->getFirstMedia('image')->hasGeneratedConversion('card'));
     }
 
-    public function test_home_moments_use_the_placeholder_until_gallery_photos_exist(): void
-    {
-        $placeholder = asset('assets/img/gallery-placeholder.webp');
-
-        $html = $this->get('/')->assertOk()
-            ->assertSee('Moments from the practice')
-            ->assertDontSee('class="cred-index"', false)
-            ->assertSee('View the gallery')
-            ->assertSee('href="'.url('/gallery').'"', false)
-            ->getContent();
-        $this->assertSame(5, substr_count($html, 'src="'.$placeholder.'"'));
-        $this->assertSame(5, substr_count($html, ' is-placeholder">'));
-        $this->assertStringContainsString('<li class="mo-item is-active is-placeholder">', $html, 'the first window starts open');
-        $this->assertSame(1, substr_count($html, 'aria-pressed="true"'));
-        $this->assertStringContainsString('<span class="mo-cap">Photo 2</span>', $html, 'placeholders still have a name for screen readers');
-
-        $this->photo();
-        $this->photo(['caption' => ['en' => 'Hidden one'], 'is_published' => false]);
-
-        $html = $this->get('/')->assertOk()
-            ->assertSee('<li class="mo-item is-active">', false)
-            ->assertSee('<span class="mo-vcap">World Asthma Day talk</span>', false)
-            ->assertSee('<span class="mo-cap">World Asthma Day talk</span>', false)
-            ->assertSee('<span class="mo-num" aria-hidden="true">01<small> / 05</small></span>', false)
-            ->assertDontSee('Hidden one')
-            ->assertSee('View the gallery')
-            ->assertSee('/conversions/', false)
-            ->getContent();
-        $this->assertSame(4, substr_count($html, 'src="'.$placeholder.'"'), 'one real photo, four placeholders');
-
-        $this->get('/bn')->assertOk()->assertSee('কাজের কিছু মুহূর্ত')->assertSee('বিশ্ব অ্যাজমা দিবসের আলোচনা')->assertSee('সব ছবি দেখুন')
-            ->assertSee('<span class="mo-num" aria-hidden="true">০১<small> / ০৫</small></span>', false)
-            ->assertSee('<span class="mo-cap">ছবি ২</span>', false);
-    }
-
-    public function test_home_moments_show_at_most_five_photos(): void
-    {
-        foreach (range(1, 6) as $n) {
-            $this->photo(['caption' => ['en' => "Photo number {$n}"], 'sort_order' => $n]);
-        }
-
-        $html = $this->get('/')->assertOk()->assertSee('Photo number 1')->assertSee('Photo number 5')->assertDontSee('Photo number 6')->getContent();
-        $this->assertStringNotContainsString('gallery-placeholder.webp', $html);
-    }
-
     public function test_images_fall_back_to_the_original_until_conversions_exist(): void
     {
         config(['media-library.queue_conversions_by_default' => true]);

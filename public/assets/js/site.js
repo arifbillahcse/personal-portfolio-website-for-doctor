@@ -192,38 +192,65 @@
     });
   }
 
-  /* ---------- 7b2. Moments: one arched window open at a time ----------
-     Hover (after a short pause, so sweeping across the row doesn't flick through every photo),
-     focus or tap opens another. While the row is on screen and nobody has clicked, the brass
-     timer line under the open photo runs and, when it ends, the next window opens. */
-  $$('[data-moments]').forEach((stage) => {
-    const items = $$('.mo-item', stage);
-    if (items.length < 2) return;
-    let current = Math.max(0, items.findIndex((i) => i.classList.contains('is-active')));
-    let hover;
-    const open = (i) => {
-      if (i === current) return;
-      [current, i].forEach((k) => {
-        items[k].classList.toggle('is-active', k === i);
-        $('.mo-panel', items[k]).setAttribute('aria-pressed', String(k === i));
-      });
-      current = i;
+  /* ---------- 7b2. Your visit: step cards that stack as you scroll ---------- */
+  const visit = $('[data-visit]');
+  if (visit) {
+    const cards = $$('.vs-card', visit);
+    // The ticket's serial number counts up the first time it is seen.
+    const countUp = (el) => {
+      const to = Number(el.dataset.count) || 1;
+      const start = performance.now();
+      const tick = (now) => {
+        const k = Math.min(1, (now - start) / 1200);
+        el.textContent = digits(String(Math.round(1 + (to - 1) * (1 - (1 - k) ** 3))).padStart(2, '0'));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     };
-    items.forEach((item, i) => {
-      const panel = $('.mo-panel', item);
-      panel.addEventListener('click', () => { stage.classList.add('is-touched'); open(i); });
-      panel.addEventListener('focus', () => open(i));
-      if (finePointer) {
-        item.addEventListener('pointerenter', () => { clearTimeout(hover); hover = setTimeout(() => open(i), 160); });
-        item.addEventListener('pointerleave', () => clearTimeout(hover));
-      }
-    });
-    if (reduceMotion || !('IntersectionObserver' in window)) { stage.classList.add('is-touched'); return; }
-    stage.addEventListener('animationend', (e) => {
-      if (e.target.classList.contains('mo-timer') && !stage.classList.contains('is-touched')) open((current + 1) % items.length);
-    });
-    new IntersectionObserver(([entry]) => stage.classList.toggle('is-playing', entry.isIntersecting), { threshold: 0.4 }).observe(stage);
-  });
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-shown');
+        const no = $('[data-count]', entry.target);
+        if (no) countUp(no);
+        seen.unobserve(entry.target);
+      }), { threshold: 0.2 });
+      cards.forEach((card) => seen.observe(card));
+    } else {
+      cards.forEach((card) => card.classList.add('is-shown'));
+    }
+
+    // Depth: as the next card slides over one, that one shrinks a little and dims (--p, 0–1).
+    // A card taller than the room under the header would never show its foot, so on short
+    // screens the cards simply scroll (.no-stack).
+    let tops = [];
+    let stacking = true;
+    const measure = () => {
+      visit.classList.remove('no-stack');
+      tops = cards.map((card) => parseFloat(getComputedStyle(card).top) || 0);
+      // Room above the phone action bar, when it is showing.
+      const bar = $('.action-bar');
+      const room = window.innerHeight - (bar && bar.offsetHeight ? bar.offsetHeight : 0) - 8;
+      stacking = cards.every((card, i) => tops[i] + card.offsetHeight <= room);
+      visit.classList.toggle('no-stack', !stacking);
+    };
+    let queued = false;
+    const depth = () => {
+      queued = false;
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        const p = stacking && next ? Math.min(1, Math.max(0, (tops[i] + card.offsetHeight - next.getBoundingClientRect().top) / card.offsetHeight)) : 0;
+        card.style.setProperty('--p', p.toFixed(3));
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(depth); } };
+    measure();
+    ['resize', 'load'].forEach((type) => window.addEventListener(type, () => { measure(); queue(); }));
+    if (!reduceMotion) {
+      window.addEventListener('scroll', queue, { passive: true });
+      depth();
+    }
+  }
 
   /* ---------- 7c. Credentials ticker: duplicate once for a seamless loop ---------- */
   const ticker = $('[data-ticker]');

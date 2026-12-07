@@ -55,16 +55,14 @@ class AddGalleryPhotosTest extends TestCase
         $this->assertSame(6, GalleryItem::count());
     }
 
-    public function test_bundled_photos_show_on_the_homepage_and_gallery(): void
+    public function test_bundled_photos_show_in_the_gallery(): void
     {
         $this->artisan('site:add-gallery-photos')->assertSuccessful();
 
-        $html = $this->get('/')->assertOk()
-            ->assertSee('<span class="mo-cap">Chest examination</span>', false)
+        $this->get('/gallery')->assertOk()
+            ->assertSee('Chest examination')
             ->assertSee('Explaining a chest X-ray')
-            ->getContent();
-        $this->assertStringNotContainsString('gallery-placeholder.webp', $html);
-
+            ->assertSee('data-lightbox', false);
         $this->get('/bn/gallery')->assertOk()->assertSee('ওয়ার্ড রাউন্ডে');
     }
 }

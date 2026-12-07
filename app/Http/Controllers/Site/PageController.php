@@ -26,9 +26,6 @@ class PageController extends Controller
             'fellowships' => $qualifications->where('type', QualificationType::Fellowship)->values(),
             'positions' => Position::published()->ordered()->get(),
             'featuredServices' => $services->where('is_featured', true)->values(),
-            'moments' => GalleryItem::published()
-                ->whereHas('media', fn ($query) => $query->where('collection_name', 'image'))
-                ->ordered()->with('media')->limit(5)->get(),
             'chambers' => Chamber::published()->ordered()->get(),
             'videos' => $this->homeVideos(),
             'reviews' => Testimonial::published()->ordered()->limit(8)->get(),

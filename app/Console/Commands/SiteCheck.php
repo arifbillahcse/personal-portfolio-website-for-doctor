@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Enums\UserRole;
 use App\Models\DoctorProfile;
 use App\Models\Service;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
@@ -155,6 +156,7 @@ class SiteCheck extends Command
 
         $this->check(app(SeoSettings::class)->allow_indexing, 'Search indexing', 'on', 'Off (noindex) — switch on in Settings > SEO at launch.', blocking: false);
         $this->check(filled($general->google_reviews_url), 'Google reviews link', 'set', 'Not set — needed for the review QR poster.', blocking: false);
+        $this->check(Testimonial::published()->exists(), 'Patient reviews', 'published', 'None yet — the homepage shows sample reviews (tagged) until one is published.', blocking: false);
 
         if ($general->sms_confirmations_enabled || $general->sms_reminders_enabled) {
             $this->check(config('sms.driver') === 'http', 'SMS gateway', 'http', 'Patient SMS is switched on in admin, but SMS_DRIVER is "'.config('sms.driver').'" — texts only go to the log.', blocking: false);

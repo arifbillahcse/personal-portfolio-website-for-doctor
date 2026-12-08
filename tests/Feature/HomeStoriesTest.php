@@ -116,26 +116,41 @@ class HomeStoriesTest extends TestCase
         $settings->save();
     }
 
-    public function test_without_reviews_it_invites_a_google_review(): void
+    public function test_without_reviews_tagged_samples_turn_and_the_aside_asks_for_a_google_review(): void
     {
         $this->googleLink('https://g.page/r/test/review');
 
         $stories = $this->stories($this->get('/')->assertOk()->getContent());
-        $this->assertStringContainsString('<p class="stories-invite-title">Have you visited the chamber?</p>', $stories);
-        $this->assertStringContainsString('href="https://g.page/r/test/review" target="_blank" rel="noopener"><svg', $stories);
+
+        // Five sample cards, each tagged, with no rating, source or average.
+        $this->assertSame(5, substr_count($stories, '<figure class="story'));
+        $this->assertSame(5, substr_count($stories, '<span class="sample-tag">Sample review</span>'));
+        $this->assertStringContainsString('<figure class="story is-active is-sample" lang="en"', $stories);
+        $this->assertStringContainsString('<strong>A. Rahman</strong></span>', $stories);
+        $this->assertStringNotContainsString('class="stars"', $stories);
+        $this->assertStringNotContainsString('stories-score', $stories);
+        $this->assertStringNotContainsString('<small>', $stories, 'no made-up source under the names');
+        $this->assertSame(5, preg_match_all('#<i( class="is-active")?></i>#', $stories), 'one dot per card');
+        $this->assertStringContainsString('aria-label="Next review"', $stories);
+
+        // The aside asks for a real one instead of linking to an empty reviews page.
+        $this->assertStringContainsString('<p class="stories-ask-note" data-reveal style="--d:.1s">Have you visited the chamber? Tell us about your visit.</p>', $stories);
+        $this->assertStringContainsString('<a class="btn btn-blue stories-ask" href="https://g.page/r/test/review" target="_blank" rel="noopener"><svg', $stories);
         $this->assertStringContainsString('<span>Write a Google review</span>', $stories);
-        $this->assertStringNotContainsString('data-stories', $stories);
-        $this->assertStringNotContainsString('All reviews', $stories, 'nothing to list yet');
+        $this->assertStringNotContainsString('All reviews', $stories);
+
+        $bn = $this->stories($this->get('/bn')->assertOk()->getContent());
+        $this->assertSame(5, substr_count($bn, '<span class="sample-tag">নমুনা রিভিউ</span>'));
+        $this->assertStringContainsString('<figure class="story is-active is-sample" lang="bn"', $bn);
+        $this->assertStringContainsString('<strong>আব্দুর রহমান</strong>', $bn);
     }
 
-    public function test_without_reviews_or_a_google_link_it_still_shows_and_asks_for_feedback(): void
+    public function test_without_a_google_link_the_aside_asks_on_whatsapp_or_by_phone(): void
     {
         $this->googleLink(null);
         $this->contact('01711000111', '01811000222');
 
         $stories = $this->stories($this->get('/')->assertOk()->getContent());
-        $this->assertStringContainsString('<p class="stories-invite-title">Have you visited the chamber?</p>', $stories);
-        $this->assertStringContainsString('Tell us about your visit.', $stories);
         $this->assertStringContainsString('href="https://wa.me/8801711000111" target="_blank" rel="noopener"><svg', $stories);
         $this->assertStringContainsString('<span>Send feedback on WhatsApp</span>', $stories);
         $this->assertStringNotContainsString('Write a Google review', $stories);
@@ -148,6 +163,20 @@ class HomeStoriesTest extends TestCase
         $stories = $this->stories($this->get('/')->assertOk()->getContent());
         $this->assertStringContainsString('href="tel:+8801811000222"><svg', $stories);
         $this->assertStringNotContainsString('wa.me', $stories);
+    }
+
+    public function test_the_samples_leave_once_a_real_review_is_published(): void
+    {
+        $this->review('Draft Only', 5, ['is_published' => false]);
+        $this->assertStringContainsString('sample-tag', $this->stories($this->get('/')->getContent()), 'a draft does not count');
+
+        $this->review('Asha Rahman', 5);
+        $stories = $this->stories($this->get('/')->assertOk()->getContent());
+
+        $this->assertStringNotContainsString('sample-tag', $stories);
+        $this->assertStringNotContainsString('A. Rahman', $stories);
+        $this->assertStringContainsString('<strong>Asha Rahman</strong>', $stories);
+        $this->assertSame(1, substr_count($stories, '<figure class="story'));
     }
 
     public function test_the_reviews_page_keeps_its_average(): void

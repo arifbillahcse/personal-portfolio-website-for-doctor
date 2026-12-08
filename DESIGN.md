@@ -152,10 +152,12 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   a brass pill that fills while the card waits) and round previous/next buttons;
   it turns every 7s, holding on hover or focus, off screen, in a background tab
   and under reduced motion, and a swipe turns it on
-  touch screens. Only consented, published reviews (up to eight) appear; with
-  none, the section still shows and the card invites one: a Google review when
-  the review link is set, else feedback on WhatsApp (or a call to the first
-  phone).
+  touch screens. Only consented, published reviews (up to eight) appear. Until
+  the first one is published, five sample cards (lang `reviews.samples`) turn in
+  the same card, each with a brass-outlined "Sample review" tag where the stars
+  go and no rating, source or average; the aside then asks "Have you visited the
+  chamber?" with one button: Google review when the link is set, else WhatsApp,
+  else a call to the first phone. `site:check` warns while samples show.
 - **Footer:** night background with a brass hairline at the top, the brand and
   link columns, then the copyright line. The Follow column opens with a small
   Facebook page preview: a browser bar with the page's real address, a blue

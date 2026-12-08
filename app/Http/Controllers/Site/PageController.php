@@ -33,6 +33,10 @@ class PageController extends Controller
             'videos' => $this->homeVideos(),
             // Patient stories: up to eight turn in the featured card; the average counts them all.
             'reviews' => $reviews->take(8)->values(),
+            // Until the first one is published, labelled sample cards (lang: reviews.samples) take their place.
+            'sampleReviews' => $reviews->isEmpty()
+                ? collect(__('site.reviews.samples'))->map(fn (array $sample) => (object) [...$sample, 'locale' => app()->getLocale()])->all()
+                : [],
             ...$this->ratingSummary($reviews),
         ]);
     }

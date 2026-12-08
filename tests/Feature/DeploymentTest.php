@@ -35,6 +35,7 @@ class DeploymentTest extends TestCase
         $this->assertMatchesRegularExpression('/FAIL\s*\|\s*Scheduler \(cron\)/', $output);
         $this->assertMatchesRegularExpression('/OK\s*\|\s*Migrations/', $output);
         $this->assertMatchesRegularExpression('/WARN\s*\|\s*Condition pages reviewed\s*\|\s*10 not yet checked/', $output);
+        $this->assertMatchesRegularExpression('/WARN\s*\|\s*Patient reviews\s*\|\s*None yet — the homepage shows sample reviews/', $output);
     }
 
     public function test_site_check_passes_for_a_healthy_production_server(): void

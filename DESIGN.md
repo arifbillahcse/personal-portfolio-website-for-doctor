@@ -111,10 +111,14 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   words in brass italic (colour only in Bangla), the standfirst (first paragraph
   of the bio), the qualifications as pill chips (degrees then fellowships, the
   bracketed part in small brass italic: "MD *(Chest)*"), the BMDC number in brass
-  once set, and blue + ghost buttons. Right, the chest drawing in brass hairlines
-  (470px wide, 340px on phones) with the About photo in an arch (196 x 290, a sand
-  gap and a brass ring) over its lower half; the brass "years of practice" disc
-  sits on the arch's lower-left edge once "In practice since" is set. The chest
+  once set, and blue + ghost buttons. Right, a box that fills the column (up to
+  600px wide, 500px once stacked; its shape fixed by `aspect-ratio: 100 / 108`, so
+  everything inside is sized in percentages and scales together): the chest
+  drawing in brass hairlines (122% of the box's width) with the About photo in an
+  arch (46% x 61% of the box, about 253 x 362 on desktop and 165 x 236 on a
+  390px phone; a sand gap and a brass ring) over its lower half; the brass "years
+  of practice" disc sits on the arch's lower-left edge once "In practice since"
+  is set. The chest
   draws in, then breathes (lungs swell, diaphragm drops, air runs down the
   trachea, the airway tips pulse). Under a hairline label "Areas of expertise",
   the first six services (admin order) as white tiles linking to their pages,

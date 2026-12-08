@@ -509,19 +509,21 @@ html[lang="bn"] .ab-chips i { font-style: normal; }
 .ab-reg { margin-top: 14px; font-size: 13px; letter-spacing: .02em; color: var(--brass-ink); }
 .ab-copy .cta-row { margin-top: 30px; }
 
-/* The chest behind, the arch in front of its lower half, the years seal on the arch's edge. */
-.ab-visual { position: relative; height: 470px; }
-.ab-chest { position: absolute; left: 50%; top: -18px; width: 470px; max-width: none; height: auto; aspect-ratio: 400 / 440; translate: -50% 0; }
+/* The chest behind, the arch in front of its lower half, the years seal on the arch's edge.
+   Everything scales with the column: the box keeps its shape (aspect-ratio), so the
+   percentages below hold at every width (top/bottom/height are % of the box's height). */
+.ab-visual { position: relative; justify-self: center; width: min(100%, 600px); aspect-ratio: 100 / 108; }
+.ab-chest { position: absolute; left: 50%; top: -3%; width: 122%; max-width: none; height: auto; aspect-ratio: 400 / 440; translate: -50% 0; }
 .ab-arch {
-  position: absolute; z-index: 1; left: 50%; bottom: 0; width: 196px; height: 290px; margin: 0; translate: -50% 0; overflow: hidden;
+  position: absolute; z-index: 1; left: 50%; bottom: 0; width: 46%; height: 61%; margin: 0; translate: -50% 0; overflow: hidden;
   border-radius: var(--arch); background: var(--night-2);
   box-shadow: 0 0 0 8px var(--sand), 0 0 0 9px rgba(168, 131, 74, .45), var(--shadow-lg);
 }
 .ab-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
 .ab-arch.is-default img { object-position: 51% 30%; }
 .ab-years {
-  position: absolute; z-index: 2; left: calc(50% - 158px); bottom: 30px; margin: 0;
-  display: grid; place-content: center; width: 104px; height: 104px; border-radius: 50%; text-align: center;
+  position: absolute; z-index: 2; left: calc(27% - 62px); bottom: 7%; margin: 0;
+  display: grid; place-content: center; width: 108px; height: 108px; border-radius: 50%; text-align: center;
   background: var(--brass-light); color: var(--night); box-shadow: 0 18px 36px -16px rgba(10, 31, 53, .5);
   outline: 1px solid rgba(168, 131, 74, .5); outline-offset: 5px;
 }
@@ -1311,7 +1313,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 
   .about-intro { grid-template-columns: minmax(0, 1fr); }
   .ab-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .ab-visual { order: -1; height: 440px; }
+  .ab-visual { order: -1; width: min(100%, 500px); }
   /* Your visit: one column; the orbit sits between the heading and the steps. */
   .ex-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ex-copy { display: contents; }
@@ -1440,10 +1442,8 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .ch-phones strong { font-size: 22px; }
   .visit-card .cta-row, .ab-copy .cta-row { width: 100%; }
   .visit-card .cta-row .btn, .ab-copy .cta-row .btn { flex: 1 1 auto; }
-  .ab-visual { height: 360px; }
-  .ab-chest { width: 340px; top: -8px; }
-  .ab-arch { width: 150px; height: 220px; box-shadow: 0 0 0 6px var(--sand), 0 0 0 7px rgba(168, 131, 74, .45), var(--shadow-md); }
-  .ab-years { left: calc(50% - 122px); bottom: 18px; width: 84px; height: 84px; outline-offset: 4px; }
+  .ab-arch { box-shadow: 0 0 0 6px var(--sand), 0 0 0 7px rgba(168, 131, 74, .45), var(--shadow-md); }
+  .ab-years { left: calc(27% - 50px); width: 84px; height: 84px; outline-offset: 4px; }
   .ab-years strong { font-size: 24px; }
   .ab-years span { margin-top: 3px; padding: 0 10px; font-size: 8px; }
   html[lang="bn"] .ab-years span { font-size: 9.5px; }

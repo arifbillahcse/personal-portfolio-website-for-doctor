@@ -69,7 +69,7 @@
                 <div class="ab-visual">
                     <svg class="ab-chest" viewBox="0 0 400 440" data-chest aria-hidden="true"></svg>
                     <figure @class(['ab-arch', 'is-default' => ! $doctor->hasAboutPhoto()]) data-reveal style="--d:.15s">
-                        <img src="{{ $doctor->aboutPhotoUrl('large') }}" @if ($srcset = $doctor->imageSrcset('about_photo')) srcset="{{ $srcset }}" sizes="560px" @endif alt="{{ $doctor->fullName() }}" loading="lazy" decoding="async">
+                        <img src="{{ $doctor->aboutPhotoUrl('large') }}" @if ($srcset = $doctor->imageSrcset('about_photo')) srcset="{{ $srcset }}" sizes="280px" @endif alt="{{ $doctor->fullName() }}" loading="lazy" decoding="async">
                     </figure>
                     @if ($years)
                         <p class="ab-years" data-reveal style="--d:.4s"><strong>{{ local_digits($years) }}+</strong><span>{{ __('site.about.years') }}</span></p>

@@ -125,7 +125,7 @@ class HomeAboutTest extends TestCase
             ->assertSee('<figure class="ab-arch" data-reveal style="--d:.15s">', false)
             ->assertDontSee('about-photo.webp')
             ->getContent();
-        $this->assertMatchesRegularExpression('#<figure class="ab-arch" data-reveal style="--d:\.15s">\s*<img src="[^"]*/conversions/[^"]*large\.webp"\s+srcset="[^"]+" sizes="560px"#', $html);
+        $this->assertMatchesRegularExpression('#<figure class="ab-arch" data-reveal style="--d:\.15s">\s*<img src="[^"]*/conversions/[^"]*large\.webp"\s+srcset="[^"]+" sizes="280px"#', $html);
     }
 
     public function test_animated_service_icons_keep_the_drawing_and_add_moving_parts(): void

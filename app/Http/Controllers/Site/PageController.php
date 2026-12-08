@@ -13,6 +13,7 @@ use App\Models\Service;
 use App\Models\Testimonial;
 use App\Models\Video;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -20,12 +21,14 @@ class PageController extends Controller
     public function home(): View
     {
         $qualifications = Qualification::published()->ordered()->get();
+        $fellowships = $qualifications->where('type', QualificationType::Fellowship)->values();
         $services = Service::published()->ordered()->get();
         $reviews = Testimonial::published()->ordered()->get();
 
         return view('site.home', [
             'qualifications' => $qualifications,
-            'fellowships' => $qualifications->where('type', QualificationType::Fellowship)->values(),
+            'fellowships' => $fellowships,
+            'heroFacts' => $this->heroFacts($fellowships),
             'featuredServices' => $services->where('is_featured', true)->values(),
             // The About section's "areas of expertise" tiles: the first six services.
             'expertise' => $services->take(6)->values(),
@@ -70,6 +73,38 @@ class PageController extends Controller
         $reviews = Testimonial::published()->ordered()->get();
 
         return view('site.reviews', ['reviews' => $reviews, ...$this->ratingSummary($reviews)]);
+    }
+
+    /**
+     * The facts under the hero buttons: the first two fellowships ("FRCP" over "Edin") and the
+     * first published position marked "Highlight on homepage" ("Director" over "Former · NIDCH").
+     *
+     * @param  Collection<int, Qualification>  $fellowships
+     * @return list<array{value: string, label: string}>
+     */
+    private function heroFacts(Collection $fellowships): array
+    {
+        // "FRCP (Edin)" -> ["FRCP", "Edin"]; text without brackets keeps an empty second part.
+        $split = fn (string $text): array => preg_match('/^(.*?)\s*\((.*)\)$/u', $text, $m) ? [$m[1], $m[2]] : [$text, ''];
+
+        $facts = $fellowships->take(2)->map(function (Qualification $fellowship) use ($split): array {
+            [$value, $label] = $split((string) $fellowship->abbreviation);
+
+            return ['value' => $value, 'label' => $label];
+        })->all();
+
+        $post = Position::published()->where('is_highlighted', true)->ordered()->first();
+        if ($post) {
+            [$value, $note] = $split((string) $post->title);
+            // The institution in short: the acronym in brackets in its English name ("NIDCH"),
+            // else its name up to the first comma.
+            $place = preg_match('/\(([^)]+)\)/u', (string) $post->getTranslation('institution', 'en'), $m)
+                ? $m[1]
+                : Str::before((string) $post->institution, ',');
+            $facts[] = ['value' => $value, 'label' => implode(' · ', array_filter([Str::ucfirst($note), $place]))];
+        }
+
+        return $facts;
     }
 
     /**

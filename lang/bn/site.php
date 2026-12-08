@@ -48,6 +48,8 @@ return [
     ],
 
     'hero' => [
+        // The vertical label on the night block behind the hero portrait.
+        'rail' => 'বক্ষব্যাধি চিকিৎসা · ঢাকা',
         'lung_title' => 'সহজ হোক প্রতিটি নিঃশ্বাস',
         'lung_text' => 'অ্যাজমা, সিওপিডি ও ফুসফুসের রোগের বিশেষায়িত চিকিৎসা',
     ],

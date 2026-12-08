@@ -51,6 +51,8 @@ return [
     ],
 
     'hero' => [
+        // The vertical label on the night block behind the hero portrait.
+        'rail' => 'Respiratory medicine · Dhaka',
         'lung_title' => 'Breathe easier',
         'lung_text' => 'Specialist care for asthma, COPD & lung disease',
     ],

@@ -215,18 +215,9 @@ html[lang="bn"] .brand-sub { letter-spacing: 0; text-transform: none; font-size:
 .mobile-menu a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--navy); text-decoration: none; font-family: var(--font-display); font-size: 22px; }
 .mobile-menu .btn { margin-top: 20px; }
 
-/* ---------- Hero: copy on paper, portrait arch over a night panel ---------- */
+/* ---------- Hero ("Editorial"): copy and three facts on paper; the portrait as a tall print
+   on a night block set off behind it, the seal and the chamber card on its corners ---------- */
 .hero { --ticker-h: 76px; position: relative; isolation: isolate; overflow: hidden; background: var(--paper); }
-.hero-panel {
-  position: absolute; z-index: -1; top: 0; right: 0; bottom: var(--ticker-h);
-  width: calc((100% - min(100%, 1200px)) / 2 + min(100%, 1200px) * .34);
-  border-bottom-left-radius: 240px; overflow: hidden;
-  background:
-    radial-gradient(520px 420px at 80% 18%, rgba(8, 61, 115, .75), rgba(8, 61, 115, 0) 70%),
-    radial-gradient(420px 360px at 0% 100%, rgba(168, 131, 74, .16), rgba(168, 131, 74, 0) 70%),
-    var(--night);
-}
-.hero-lungs { position: absolute; right: -90px; top: 50%; width: 620px; max-width: none; translate: 0 -50%; overflow: visible; }
 
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: 48px;
@@ -260,15 +251,35 @@ html[lang="bn"] .hero-title em { font-style: normal; font-weight: 600; }
 html[lang="bn"] .hero-call small { letter-spacing: 0; text-transform: none; font-size: 13.5px; }
 html[lang="bn"] .hero-call strong { font-weight: 600; }
 
-.hero-visual { position: relative; justify-self: center; width: min(100%, 440px); aspect-ratio: 44 / 56; }
-.arch, .arch-outline { position: absolute; inset: 0; border-radius: var(--arch); }
-.arch-outline { border: 1px solid var(--brass-light); opacity: .7; transform: translate(22px, -22px); }
-.arch { margin: 0; overflow: hidden; background: linear-gradient(180deg, #E9E4DA, var(--sand)); box-shadow: 0 60px 120px -50px rgba(0, 0, 0, .6); }
-.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 8%; }
-.arch::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10, 31, 53, 0) 60%, rgba(10, 31, 53, .3) 100%); }
+/* Facts under the buttons: two fellowships and the highlighted post, on hairlines */
+.hero-facts { display: flex; max-width: 540px; margin: 40px 0 0; padding: 24px 0 0; list-style: none; border-top: 1px solid var(--line); animation: rise 1.1s var(--ease) .4s both; }
+.hero-facts li { flex: 1; min-width: 0; padding: 0 20px; border-left: 1px solid var(--line); }
+.hero-facts li:first-child { padding-left: 0; border-left: 0; }
+.hero-facts strong { display: block; font-family: var(--font-display); font-size: 25px; font-weight: 400; line-height: 1.1; color: var(--navy); }
+.hero-facts span { display: block; margin-top: 7px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+html[lang="bn"] .hero-facts strong { font-size: 22px; font-weight: 600; }
+html[lang="bn"] .hero-facts span { letter-spacing: 0; text-transform: none; font-size: 13px; }
+
+/* The portrait: a tall print; behind it a night block set --off down and to the right, the lungs
+   drawn in its corner and a vertical label down its right edge. */
+.hero-visual { --off: 44px; position: relative; justify-self: center; width: min(calc(100% - var(--off)), 390px); aspect-ratio: 39 / 52; margin-right: var(--off); }
+.hero-frame { position: absolute; inset: 0; }
+.hero-block {
+  position: absolute; inset: var(--off) calc(-1 * var(--off)) calc(-1 * var(--off)) var(--off); overflow: hidden; border-radius: var(--r-lg);
+  background: radial-gradient(360px 300px at 90% 6%, rgba(8, 61, 115, .85), rgba(8, 61, 115, 0) 70%), var(--night);
+}
+.hero-lungs { position: absolute; right: -150px; bottom: -120px; width: 440px; max-width: none; overflow: visible; }
+.hero-rail {
+  position: absolute; top: 40px; right: 0; width: var(--off); display: flex; align-items: center; gap: 14px;
+  writing-mode: vertical-rl; white-space: nowrap; font-size: 10.5px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--brass-light);
+}
+.hero-rail::before { content: ""; width: 1px; height: 40px; flex: none; background: currentColor; opacity: .7; }
+html[lang="bn"] .hero-rail { letter-spacing: .06em; text-transform: none; font-size: 12.5px; }
+.hero-portrait { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--r-lg); background: linear-gradient(180deg, #E9E4DA, var(--sand)); box-shadow: var(--shadow-lg); }
+.hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 8%; }
 
 /* Seal: the first fellowship's title runs round a slowly turning ring. */
-.seal { position: absolute; z-index: 2; left: -66px; top: 24%; width: 150px; height: 150px; border-radius: 50%; box-shadow: var(--shadow-md); }
+.seal { position: absolute; z-index: 2; left: -64px; top: -40px; width: 132px; height: 132px; border-radius: 50%; box-shadow: var(--shadow-md); }
 .seal svg { width: 100%; height: 100%; overflow: visible; }
 .seal-disc { fill: var(--paper); stroke: var(--line); }
 .seal-ring { fill: none; stroke: var(--brass); stroke-width: .8; }
@@ -280,7 +291,7 @@ html[lang="bn"] .hero-call strong { font-weight: 600; }
 .seal-mark small { margin-top: 5px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 13px; color: var(--brass-ink); }
 
 .hero-status {
-  position: absolute; z-index: 2; right: -36px; bottom: 48px; width: 250px;
+  position: absolute; z-index: 2; left: -72px; bottom: 36px; width: 240px;
   display: flex; flex-direction: column; gap: 4px; padding: 16px 20px 18px; border-radius: var(--r);
   background: rgba(255, 255, 255, .97); box-shadow: var(--shadow-md); text-decoration: none; color: inherit;
   transition: transform .4s var(--ease);
@@ -1283,20 +1294,22 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 .hero-title em { animation: rise 1.1s var(--ease) .14s both; }
 .hero-lead { animation: rise 1.1s var(--ease) .24s both; }
 .hero-cta { animation: rise 1.1s var(--ease) .32s both; }
-.hero-visual .arch { animation: archReveal 1.4s var(--ease) both; }
-.hero-visual .arch img { animation: settle 2.2s var(--ease) both; }
+/* backwards, not both: once in, the clip goes so the portrait keeps its shadow */
+.hero-portrait { animation: printReveal 1.4s var(--ease) backwards; }
+.hero-portrait img { animation: settle 2.2s var(--ease) both; }
 .page-hero .breadcrumb { animation: rise .8s var(--ease) both; }
 .page-hero .page-title { animation: rise 1s var(--ease) .05s both; }
 .page-hero .page-lead { animation: rise 1s var(--ease) .12s both; }
 @keyframes rise { from { transform: translateY(22px); } to { transform: none; } }
 @keyframes settle { from { transform: scale(1.1); } to { transform: none; } }
-@keyframes archReveal {
-  from { clip-path: inset(40% 0 0 0 round 999px 999px 24px 24px); }
-  to { clip-path: inset(0 0 0 0 round 999px 999px 24px 24px); }
+@keyframes printReveal {
+  from { clip-path: inset(36% 0 0 0 round var(--r-lg)); }
+  to { clip-path: inset(0 round var(--r-lg)); }
 }
-.js .hero-visual :is(.arch-outline, .seal, .hero-status) { opacity: 0; transition: opacity .8s var(--ease), transform 1s var(--ease); }
-.js .hero-visual :is(.seal, .hero-status) { translate: 0 16px; transition: opacity .8s var(--ease), translate 1s var(--ease); }
-.js .hero-visual.is-in .arch-outline { opacity: .7; transition-delay: 1s; }
+/* The night block slides out from behind the print once it is in. */
+.js .hero-visual .hero-block { opacity: 0; translate: calc(-1 * var(--off)) calc(-1 * var(--off)); transition: opacity 1s var(--ease) .5s, translate 1.2s var(--ease) .5s; }
+.js .hero-visual.is-in .hero-block { opacity: 1; translate: 0 0; }
+.js .hero-visual :is(.seal, .hero-status) { opacity: 0; translate: 0 16px; transition: opacity .8s var(--ease), translate 1s var(--ease); }
 .js .hero-visual.is-in :is(.seal, .hero-status) { opacity: 1; translate: 0 0; }
 .js .hero-visual.is-in .hero-status { transition-delay: 1.1s; }
 .js .hero-visual.is-in .seal { transition-delay: 1.25s; }
@@ -1315,7 +1328,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 @media (max-width: 1100px) {
   .ab-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ex-orbit { --tk: .8; }
-  .hero-status { right: -12px; }
+  .hero-status { left: -44px; width: 220px; }
   .seal { left: -40px; }
   .page-hero-grid { grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; }
   .ph-arch { height: 320px; }
@@ -1332,20 +1345,16 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .topbar-place { display: none; }
   .topbar-right { margin-inline: auto; }
 
-  /* Hero: copy first, then the portrait on its own night panel */
-  .hero-panel { display: none; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; padding-block: 48px 0; }
-  .hero-visual {
-    justify-self: stretch; width: auto; aspect-ratio: auto; margin: 56px calc(-1 * var(--gutter)) 0;
-    display: flex; flex-direction: column; align-items: center; padding: 56px var(--gutter) 40px;
-    border-top-left-radius: 140px; overflow: hidden;
-    background: radial-gradient(420px 320px at 70% 10%, rgba(8, 61, 115, .75), rgba(8, 61, 115, 0) 70%), var(--night);
-  }
-  .arch { position: relative; inset: auto; width: min(76%, 380px); aspect-ratio: 44 / 56; outline: 1px solid rgba(216, 188, 134, .45); outline-offset: 10px; }
-  .arch-outline { display: none; }
-  .seal { left: var(--gutter); top: 36px; bottom: auto; width: 124px; height: 124px; }
-  .hero-status { position: relative; inset: auto; width: min(100%, 420px); margin-top: 36px; }
-  .js .hero-visual.is-in .arch-outline { opacity: 0; }
+  /* Hero: copy and facts first, then the print (centred with its block) and the chamber card under it */
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; padding-block: 48px 56px; }
+  .hero-visual { --off: 28px; width: min(calc(100% - var(--off)), 320px); aspect-ratio: auto; margin: 72px var(--off) 0 0; display: flex; flex-direction: column; }
+  .hero-frame { position: relative; inset: auto; aspect-ratio: 39 / 52; }
+  .hero-lungs { right: -120px; bottom: -100px; width: 340px; }
+  .hero-rail { top: 28px; gap: 10px; font-size: 9.5px; letter-spacing: .26em; }
+  .hero-rail::before { height: 28px; }
+  html[lang="bn"] .hero-rail { font-size: 11.5px; letter-spacing: .04em; }
+  .seal { left: -22px; top: -36px; width: 112px; height: 112px; }
+  .hero-status { position: relative; inset: auto; width: auto; margin: calc(var(--off) + 24px) calc(-1 * var(--off)) 0 0; }
 
   .about-intro { grid-template-columns: minmax(0, 1fr); }
   .ab-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -1442,12 +1451,16 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .hero-lead { margin-top: 26px; padding-left: 18px; font-size: 16.5px; }
   .hero-cta { margin-top: 32px; gap: 18px; }
   .hero-cta .btn { width: 100%; }
-  .hero-visual { margin-top: 44px; padding: 48px var(--gutter) 32px; border-top-left-radius: 100px; }
-  .arch { width: min(78%, 320px); }
-  .seal { top: 24px; width: 100px; height: 100px; }
+  .hero-facts { margin-top: 32px; padding-top: 20px; }
+  .hero-facts li { padding: 0 12px; }
+  .hero-facts strong { font-size: 19px; }
+  .hero-facts span { margin-top: 5px; font-size: 10px; letter-spacing: .1em; }
+  html[lang="bn"] .hero-facts strong { font-size: 17px; }
+  html[lang="bn"] .hero-facts span { font-size: 12px; }
+  .hero-visual { margin-top: 64px; }
+  .seal { left: -14px; top: -30px; width: 96px; height: 96px; }
   .seal-mark strong { font-size: 19px; }
   .seal-mark small { font-size: 11px; margin-top: 3px; }
-  .hero-status { width: 100%; margin-top: 30px; }
   .ticker-track strong { font-size: 19px; }
   .ticker-track span { font-size: 10.5px; }
   .ticker-track li { gap: 10px; padding-right: 22px; }

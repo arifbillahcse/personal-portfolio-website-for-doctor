@@ -4,16 +4,16 @@
     $nameWords = preg_split('/\s+/u', trim((string) $doctor->name));
     $nameEnd = array_pop($nameWords);
     $nameStart = implode(' ', $nameWords);
-    // Seal: the first fellowship, its full title running round the edge.
+    // Seal: the first fellowship, its full English title running round the edge (like the
+    // abbreviation in the middle; Bangla script breaks apart when spaced round a small ring).
     $seal = $fellowships->first();
     $sealAbbr = $seal ? $seal->getTranslation('abbreviation', 'en') : '';
     [$sealMain, $sealSub] = preg_match('/^(.*?)\s*\((.*)\)$/u', $sealAbbr, $m) ? [$m[1], $m[2]] : [$sealAbbr, ''];
 @endphp
+{{-- "Editorial": the copy and three facts on paper; the portrait as a tall print on a night block
+     set off behind it (the lungs drawn in the block, a vertical label down its right edge), with
+     the turning fellowship seal and the live chamber card on its corners. --}}
 <section class="hero" id="top">
-    <div class="hero-panel" aria-hidden="true">
-        <svg class="hero-lungs" viewBox="0 0 200 180" data-lungs="big"></svg>
-    </div>
-
     <div class="container hero-grid">
         <div class="hero-copy">
             <p class="eyebrow hero-eyebrow"><span class="breath-dot"></span><span>{{ $doctor->specialty }}</span></p>
@@ -38,13 +38,26 @@
                     <span><small>{{ __('site.cta.call_serial') }}</small><strong>{{ BangladeshPhone::format($general->primary_phone, $locale) }}</strong></span>
                 </a>
             </div>
+
+            @if ($heroFacts)
+                <ul class="hero-facts">
+                    @foreach ($heroFacts as $fact)
+                        <li><strong>{{ $fact['value'] }}</strong>@if ($fact['label'] !== '')<span>{{ $fact['label'] }}</span>@endif</li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
 
         <div class="hero-visual" data-hero-visual>
-            <div class="arch-outline" aria-hidden="true"></div>
-            <figure class="arch">
-                <img src="{{ $doctor->portraitUrl('large') }}" alt="{{ $doctor->fullName() }}" fetchpriority="high">
-            </figure>
+            <div class="hero-frame">
+                <div class="hero-block" aria-hidden="true">
+                    <svg class="hero-lungs" viewBox="0 0 200 180" data-lungs="big"></svg>
+                    <span class="hero-rail">{{ __('site.hero.rail') }}</span>
+                </div>
+                <figure class="hero-portrait">
+                    <img src="{{ $doctor->portraitUrl('large') }}" alt="{{ $doctor->fullName() }}" fetchpriority="high">
+                </figure>
+            </div>
 
             @if ($seal)
                 <div class="seal" aria-hidden="true">
@@ -53,7 +66,7 @@
                         <circle class="seal-disc" cx="80" cy="80" r="79"/>
                         <circle class="seal-ring" cx="80" cy="80" r="44"/>
                         <g class="seal-spin">
-                            <text><textPath href="#seal-path" textLength="372" lengthAdjust="spacing">{{ mb_strtoupper((string) $seal->title) }} ·</textPath></text>
+                            <text><textPath href="#seal-path" textLength="372" lengthAdjust="spacing" data-ring="372">{{ mb_strtoupper((string) $seal->getTranslation('title', 'en')) }} ·</textPath></text>
                         </g>
                     </svg>
                     <span class="seal-mark"><strong>{{ $sealMain }}</strong>@if ($sealSub)<small>{{ $sealSub }}</small>@endif</span>

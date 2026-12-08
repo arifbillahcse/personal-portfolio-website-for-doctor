@@ -16,11 +16,12 @@ the token names, never raw values.
 
 | Shape | What it is | Where |
 |---|---|---|
-| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner |
+| **Arch** | Rounded top, soft bottom (`--arch`) | Services preview panel, inner-page banner |
+| **Print on a block** | Tall `--r-lg` portrait with a night block set off down-right behind it, a vertical brass label down the block's edge | Hero portrait |
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage "What to expect", videos, booking info, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Inner-page banner, homepage "What to expect", videos, booking info, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 | **Orbit** | Round picture in a brass ring with numbered nodes and a travelling brass arc | Homepage "What to expect" |
 
@@ -69,7 +70,7 @@ generated in `site.js`, draw themselves in on reveal and breathe.
 - Content width 1200px. Most sections use a **split head**: title on the left,
   lead or action on the right, aligned to the bottom.
 - Breakpoints: 1180 (nav folds into the menu) · 1100 · 960 (single column,
-  hero portrait moves onto its own night block) · 720 (phone; fixed Call /
+  hero portrait goes under the copy, chamber card under it) · 720 (phone; fixed Call /
   Serial bar) · 520 · 380.
 
 ## Shape and depth
@@ -83,10 +84,16 @@ generated in `site.js`, draw themselves in on reveal and breathe.
 
 ## Sections
 
-- **Hero:** copy on paper (eyebrow, "Prof. Dr." prefix, two-line name with the
-  surname in brass, short bio with a brass side rule, Book + "Call for a serial").
-  Portrait arch over a night panel with the turning seal and a live chamber
-  status card. Qualification ticker underneath.
+- **Hero ("Editorial"):** all on paper. Copy: eyebrow, "Prof. Dr." prefix, two-line
+  name with the surname in brass, short bio with a brass side rule, Book + "Call for
+  a serial", then three facts on hairlines (the first two fellowships, "FRCP" over
+  "Edin", and the first position marked *Highlight on homepage*, "Director" over
+  "Former · NIDCH"). Portrait: a tall print (`--r-lg`) on a night block set 44px
+  (phones 28px) down and to the right, the lungs drawn in its corner and a vertical
+  label ("Respiratory medicine · Dhaka") down its right edge; the turning seal
+  (English fellowship title in both languages) on the top-left corner, the live
+  chamber card on the bottom-left (under the print on phones). The block slides
+  out from behind the print as it comes in. Qualification ticker underneath.
 - **What to expect (night, homepage, after the hero):** about one screen tall. Left: the
   heading and lead, then the four steps two by two (one column at 380px and below). Each step
   opens with a brass italic number and a hairline, then a serif title and one or two lines of

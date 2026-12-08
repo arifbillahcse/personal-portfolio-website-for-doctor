@@ -144,13 +144,14 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   patients say", a line saying reviews are shared with permission, the average
   rating (a large light numeral, five brass stars filled to the average, "from N
   rated reviews") between hairlines, and blue "All reviews" + ghost "Read reviews
-  on Google" buttons. Right, one review at a time in a white card (`--r-xl`,
-  large brass quotation mark, stars top right, the quote in light Fraunces or
+  on Google" buttons. Right, one review at a time in a single white card
+  (`--r-xl`, soft shadow, no stacked cards or rules): a brass quotation mark top
+  left level with the stars top right, the quote in light Fraunces (17-20px) or
   Hind Siliguri for Bangla reviews, a navy initial disc with the name and
-  source). With two or more, two paler cards stack behind it like letters and a
-  footer row holds the counter (01 / 04), a brass progress line and round
-  previous/next buttons; it turns every 7s, holding on hover or focus, off
-  screen, in a background tab and under reduced motion, and a swipe turns it on
+  source. With two or more, a footer row holds a dot per review (the active one
+  a brass pill that fills while the card waits) and round previous/next buttons;
+  it turns every 7s, holding on hover or focus, off screen, in a background tab
+  and under reduced motion, and a swipe turns it on
   touch screens. Only consented, published reviews (up to eight) appear; with
   none, the section still shows and the card invites one: a Google review when
   the review link is set, else feedback on WhatsApp (or a call to the first

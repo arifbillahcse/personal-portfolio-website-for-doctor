@@ -354,20 +354,21 @@
   }
 
   /* ---------- 9. Patient stories: one review at a time, turning by itself ---------- */
-  // Every 7s (the progress bar in site.css runs as long) the next review fades in. It holds while
+  // Every 7s (the active dot in site.css fills as long) the next review fades in. It holds while
   // the pointer or focus is on the card, off screen, in a background tab and under reduced
   // motion; the buttons and a swipe turn it by hand, and only those changes are announced.
   $$('[data-stories]').forEach((deck) => {
     const slides = $$('.story', deck);
     if (slides.length < 2) return;
     const slidesBox = $('.stories-slides', deck);
-    const current = $('[data-current]', deck);
+    const dots = $$('.stories-dots i', deck);
     let at = 0; let timer = 0; let visible = false; let held = false;
     const show = (n) => {
       slides[at].classList.remove('is-active');
+      dots[at]?.classList.remove('is-active');
       at = (n + slides.length) % slides.length;
       slides[at].classList.add('is-active');
-      current.textContent = digits(String(at + 1).padStart(2, '0'));
+      dots[at]?.classList.add('is-active');
     };
     const restartBar = () => { deck.classList.remove('is-ticking'); void deck.offsetWidth; deck.classList.add('is-ticking'); };
     const run = () => {

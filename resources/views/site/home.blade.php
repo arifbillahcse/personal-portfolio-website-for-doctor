@@ -167,7 +167,7 @@
                 @endif
             </div>
 
-            <div @class(['stories-stage', 'is-stacked' => $reviews->count() > 1]) data-reveal style="--d:.1s">
+            <div class="stories-stage" data-reveal style="--d:.1s">
                 @if ($reviews->isNotEmpty())
                     <div class="stories-deck" data-stories role="region" aria-roledescription="carousel" aria-label="{{ __('site.reviews.carousel') }}">
                         <div class="stories-slides" aria-live="off">
@@ -186,8 +186,11 @@
                         </div>
                         @if ($reviews->count() > 1)
                             <div class="stories-nav">
-                                <p class="stories-count" aria-hidden="true"><span data-current>{{ local_digits('01') }}</span> / {{ local_digits(str_pad((string) $reviews->count(), 2, '0', STR_PAD_LEFT)) }}</p>
-                                <span class="stories-bar" aria-hidden="true"><i></i></span>
+                                <span class="stories-dots" aria-hidden="true">
+                                    @foreach ($reviews as $review)
+                                        <i{!! $loop->first ? ' class="is-active"' : '' !!}></i>
+                                    @endforeach
+                                </span>
                                 <button class="stories-btn" type="button" data-prev aria-label="{{ __('site.reviews.prev') }}"><x-ui-icon name="arrow" /></button>
                                 <button class="stories-btn" type="button" data-next aria-label="{{ __('site.reviews.next') }}"><x-ui-icon name="arrow" /></button>
                             </div>

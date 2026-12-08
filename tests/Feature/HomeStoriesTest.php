@@ -64,10 +64,11 @@ class HomeStoriesTest extends TestCase
         $this->assertStringNotContainsString('No Consent', $stories);
         $this->assertStringNotContainsString('Hidden Draft', $stories);
 
-        // Two or more: the stacked cards, the counter, the progress bar and both buttons.
-        $this->assertStringContainsString('<div class="stories-stage is-stacked" data-reveal', $stories);
+        // Two or more: a dot per review (the first one active) and both buttons.
         $this->assertStringContainsString('<div class="stories-deck" data-stories role="region" aria-roledescription="carousel" aria-label="Patient reviews">', $stories);
-        $this->assertStringContainsString('<span data-current>01</span> / 02', $stories);
+        $this->assertSame(2, preg_match_all('#<i( class="is-active")?></i>#', $stories), 'one dot per review');
+        $this->assertStringContainsString('<span class="stories-dots" aria-hidden="true">', $stories);
+        $this->assertStringNotContainsString('stories-bar', $stories);
         $this->assertStringContainsString('aria-label="Previous review"', $stories);
         $this->assertStringContainsString('aria-label="Next review"', $stories);
 
@@ -79,7 +80,6 @@ class HomeStoriesTest extends TestCase
         $this->assertStringContainsString('href="https://g.page/r/test/review"', $stories);
 
         $bn = $this->stories($this->get('/bn')->assertOk()->getContent());
-        $this->assertStringContainsString('<span data-current>০১</span> / ০২', $bn);
         $this->assertStringContainsString('<strong>৪.৫</strong>', $bn);
         $this->assertStringContainsString('২ টি রেটিংয়ের গড়', $bn);
         $this->assertStringContainsString('aria-label="২-এর মধ্যে ১"', $bn);
@@ -93,7 +93,6 @@ class HomeStoriesTest extends TestCase
         $stories = $this->stories($this->get('/')->assertOk()->getContent());
 
         $this->assertStringContainsString('<figure class="story is-active is-long"', $stories);
-        $this->assertStringContainsString('<div class="stories-stage" data-reveal', $stories, 'no stacked cards behind a single review');
         $this->assertStringNotContainsString('stories-nav', $stories);
         $this->assertStringContainsString('from 1 rated review<', $stories);
     }

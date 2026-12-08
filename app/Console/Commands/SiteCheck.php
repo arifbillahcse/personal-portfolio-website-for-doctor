@@ -9,9 +9,9 @@ use App\Models\Testimonial;
 use App\Models\User;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
+use App\Support\SchedulerHeartbeat;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
@@ -113,12 +113,12 @@ class SiteCheck extends Command
         $this->check(is_link(public_path('storage')) || is_dir(public_path('storage')), 'Storage link', 'public/storage exists', 'Run php artisan storage:link (uploaded photos 404 otherwise).');
         $this->check(is_writable(storage_path('framework')) && is_writable(storage_path('logs')), 'Writable storage', 'ok', 'storage/ must be writable by the web user.');
 
-        $beat = Cache::get('site:scheduler-heartbeat');
+        $beat = SchedulerHeartbeat::last();
         $this->check(
-            $beat && Carbon::parse($beat)->gt(now()->subMinutes(5)),
+            $beat && $beat->gt(now()->subMinutes(5)),
             'Scheduler (cron)',
-            'last ran '.($beat ? Carbon::parse($beat)->diffForHumans() : ''),
-            $beat ? 'Last ran '.Carbon::parse($beat)->diffForHumans().' — is the cron entry installed?' : 'Never ran — install deploy/cron/doctor-site.',
+            'last ran '.$beat?->diffForHumans(),
+            $beat ? 'Last ran '.$beat->diffForHumans().' — is the cron entry installed?' : 'Never ran — add the schedule:run cron entry (docs/DEPLOYMENT.md).',
         );
 
         if (config('queue.default') === 'database') {

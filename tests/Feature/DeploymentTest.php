@@ -3,11 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Support\SchedulerHeartbeat;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class DeploymentTest extends TestCase
@@ -17,6 +17,28 @@ class DeploymentTest extends TestCase
     protected bool $seed = true;
 
     protected string $seeder = DatabaseSeeder::class;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        @unlink(SchedulerHeartbeat::path());
+    }
+
+    protected function tearDown(): void
+    {
+        @unlink(SchedulerHeartbeat::path());
+        parent::tearDown();
+    }
+
+    public function test_the_heartbeat_survives_a_cache_clear(): void
+    {
+        SchedulerHeartbeat::beat();
+        Artisan::call('cache:clear');
+
+        [, $output] = $this->siteCheck();
+
+        $this->assertMatchesRegularExpression('/OK\s*\|\s*Scheduler \(cron\)/', $output);
+    }
 
     private function siteCheck(): array
     {
@@ -47,7 +69,7 @@ class DeploymentTest extends TestCase
             'session.secure' => true,
         ]);
         User::factory()->admin()->create();
-        Cache::forever('site:scheduler-heartbeat', now()->toIso8601String());
+        SchedulerHeartbeat::beat();
 
         // A fresh checkout (CI) has no public/storage link yet; create it
         // for this test and remove it again only if we made it.
@@ -71,7 +93,7 @@ class DeploymentTest extends TestCase
 
     public function test_stale_scheduler_heartbeat_is_reported(): void
     {
-        Cache::forever('site:scheduler-heartbeat', now()->subHour()->toIso8601String());
+        file_put_contents(SchedulerHeartbeat::path(), now()->subHour()->toIso8601String());
 
         [, $output] = $this->siteCheck();
 

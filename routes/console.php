@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Support\Facades\Cache;
+use App\Support\SchedulerHeartbeat;
 use Illuminate\Support\Facades\Schedule;
 
 // Deletes closed appointment requests older than the retention window
@@ -20,7 +20,7 @@ Schedule::command('site:send-reminders')->everyFifteenMinutes()->timezone(config
 // Monthly report to the staff email list (counts only, no patient data).
 Schedule::command('site:report --email')->monthlyOn(1, '09:10')->timezone(config('site.timezone'));
 
-// Heartbeat so `php artisan site:check` can tell whether cron is running.
-Schedule::call(fn () => Cache::forever('site:scheduler-heartbeat', now()->toIso8601String()))
+// Heartbeat so `php artisan site:check` can tell whether cron is running (a file, so deploys don't wipe it).
+Schedule::call(fn () => SchedulerHeartbeat::beat())
     ->everyMinute()
     ->name('scheduler-heartbeat');

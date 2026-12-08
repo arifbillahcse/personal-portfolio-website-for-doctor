@@ -353,11 +353,46 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   }
 
-  /* ---------- 9. Reviews marquee: duplicate for a seamless loop ---------- */
-  const track = $('.marquee-track');
-  if (track && !reduceMotion && track.children.length > 2) {
-    Array.from(track.children).forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); track.appendChild(k); });
-  } else if (track) { track.classList.add('is-static'); }
+  /* ---------- 9. Patient stories: one review at a time, turning by itself ---------- */
+  // Every 7s (the progress bar in site.css runs as long) the next review fades in. It holds while
+  // the pointer or focus is on the card, off screen, in a background tab and under reduced
+  // motion; the buttons and a swipe turn it by hand, and only those changes are announced.
+  $$('[data-stories]').forEach((deck) => {
+    const slides = $$('.story', deck);
+    if (slides.length < 2) return;
+    const slidesBox = $('.stories-slides', deck);
+    const current = $('[data-current]', deck);
+    let at = 0; let timer = 0; let visible = false; let held = false;
+    const show = (n) => {
+      slides[at].classList.remove('is-active');
+      at = (n + slides.length) % slides.length;
+      slides[at].classList.add('is-active');
+      current.textContent = digits(String(at + 1).padStart(2, '0'));
+    };
+    const restartBar = () => { deck.classList.remove('is-ticking'); void deck.offsetWidth; deck.classList.add('is-ticking'); };
+    const run = () => {
+      clearInterval(timer); timer = 0; deck.classList.remove('is-ticking');
+      if (reduceMotion || !visible || held || document.hidden) return;
+      timer = setInterval(() => { slidesBox.setAttribute('aria-live', 'off'); show(at + 1); restartBar(); }, 7000);
+      restartBar();
+    };
+    const step = (d) => { slidesBox.setAttribute('aria-live', 'polite'); show(at + d); run(); };
+    $('[data-prev]', deck).addEventListener('click', () => step(-1));
+    $('[data-next]', deck).addEventListener('click', () => step(1));
+    deck.addEventListener('pointerenter', () => { held = true; run(); });
+    deck.addEventListener('pointerleave', () => { held = false; run(); });
+    deck.addEventListener('focusin', () => { held = true; run(); });
+    deck.addEventListener('focusout', (e) => { if (!deck.contains(e.relatedTarget)) { held = false; run(); } });
+    document.addEventListener('visibilitychange', run);
+    let x0 = null;
+    deck.addEventListener('pointerdown', (e) => { x0 = e.pointerType === 'mouse' ? null : e.clientX; });
+    deck.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) step(e.clientX < x0 ? 1 : -1); x0 = null; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.35 }).observe(deck);
+    } else {
+      visible = true; run();
+    }
+  });
 
   /* ---------- 10. Video facades → privacy-friendly embeds on click ---------- */
   $$('[data-video]').forEach((btn) => btn.addEventListener('click', () => {

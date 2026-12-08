@@ -12,6 +12,7 @@ use App\Models\Qualification;
 use App\Models\Service;
 use App\Models\Testimonial;
 use App\Models\Video;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -20,6 +21,7 @@ class PageController extends Controller
     {
         $qualifications = Qualification::published()->ordered()->get();
         $services = Service::published()->ordered()->get();
+        $reviews = Testimonial::published()->ordered()->get();
 
         return view('site.home', [
             'qualifications' => $qualifications,
@@ -29,8 +31,9 @@ class PageController extends Controller
             'expertise' => $services->take(6)->values(),
             'chambers' => Chamber::published()->ordered()->get(),
             'videos' => $this->homeVideos(),
-            'reviews' => Testimonial::published()->ordered()->limit(8)->get(),
-            'faqs' => Faq::published()->ordered()->limit(6)->get(),
+            // Patient stories: up to eight turn in the featured card; the average counts them all.
+            'reviews' => $reviews->take(8)->values(),
+            ...$this->ratingSummary($reviews),
         ]);
     }
 
@@ -61,13 +64,24 @@ class PageController extends Controller
     public function reviews(): View
     {
         $reviews = Testimonial::published()->ordered()->get();
+
+        return view('site.reviews', ['reviews' => $reviews, ...$this->ratingSummary($reviews)]);
+    }
+
+    /**
+     * The average star rating of the given reviews and how many carry one.
+     *
+     * @param  Collection<int, Testimonial>  $reviews
+     * @return array{average: float|null, ratedCount: int}
+     */
+    private function ratingSummary(Collection $reviews): array
+    {
         $rated = $reviews->whereNotNull('rating');
 
-        return view('site.reviews', [
-            'reviews' => $reviews,
+        return [
             'average' => $rated->isNotEmpty() ? round($rated->avg('rating'), 1) : null,
             'ratedCount' => $rated->count(),
-        ]);
+        ];
     }
 
     public function gallery(): View

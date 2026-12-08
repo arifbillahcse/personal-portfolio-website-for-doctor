@@ -738,17 +738,59 @@ html[lang="bn"] .video-card h3 { font-weight: 600; font-size: 18px; }
 .video-frame { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--r); background: var(--night); }
 .thumb .video-note { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 20px; text-align: center; color: #fff; font-size: 14.5px; background: rgba(10, 31, 53, .88); }
 
-/* ---------- Reviews ---------- */
-.reviews { padding: var(--section) 0; background: var(--paper); overflow: hidden; }
-.reviews .btn svg { fill: var(--brass); stroke: none; }
-.marquee { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; gap: 24px; width: max-content; padding: 8px 0 12px; animation: marquee 56s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(calc(-50% - 12px)); } }
-.marquee-track.is-static { animation: none; flex-wrap: wrap; justify-content: center; width: auto; padding-inline: var(--gutter); }
-.marquee:has(.is-static) { -webkit-mask-image: none; mask-image: none; }
+/* ---------- Homepage patient stories: one featured review at a time ---------- */
+.stories { padding: var(--section) 0; background: var(--paper); overflow: hidden; }
+.stories-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 48px clamp(48px, 7vw, 96px); align-items: center; }
+.stories-aside .lead { margin-top: 18px; max-width: 40ch; }
+.stories-score { display: flex; align-items: center; gap: 18px; margin-top: 32px; padding: 18px 0; border-block: 1px solid var(--line); }
+.stories-score strong { font-family: var(--font-display); font-weight: 300; font-size: 56px; line-height: 1; color: var(--navy); }
+.stories-score small { display: block; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.score-stars { position: relative; display: inline-block; font-size: 19px; line-height: 1; letter-spacing: 4px; color: rgba(168, 131, 74, .25); }
+.score-stars::after { content: "\2605\2605\2605\2605\2605"; position: absolute; left: 0; top: 0; width: var(--fill, 100%); overflow: hidden; white-space: nowrap; color: var(--brass); }
+.stories-aside .cta-row { margin-top: 32px; }
+.stories-aside .btn-ghost svg { fill: var(--brass); stroke: none; }
+.stories-invite .btn svg { fill: var(--brass-light); stroke: none; }
+/* The featured card; once there are two or more, two paler cards stack behind it like letters. */
+.stories-stage { position: relative; isolation: isolate; }
+.stories-stage.is-stacked { margin: 0 32px 32px 0; }
+.stories-stage.is-stacked::before, .stories-stage.is-stacked::after { content: ""; position: absolute; border-radius: var(--r-xl); background: var(--white); border: 1px solid var(--line); }
+.stories-stage.is-stacked::before { z-index: -1; inset: 16px -16px -16px 16px; opacity: .75; }
+.stories-stage.is-stacked::after { z-index: -2; inset: 32px -32px -32px 32px; opacity: .45; }
+.stories-deck, .stories-invite { position: relative; padding: 76px clamp(28px, 4.5vw, 56px) 28px; border-radius: var(--r-xl); background: var(--white); box-shadow: var(--shadow-lg); }
+.stories-deck::before, .stories-invite::before { content: "\201C"; position: absolute; top: 2px; left: clamp(22px, 4.2vw, 50px); font-family: "Fraunces", Georgia, serif; font-size: 112px; line-height: 1; color: var(--brass); }
+.stories-slides { display: grid; }
+.story { grid-area: 1 / 1; display: flex; flex-direction: column; margin: 0; transition: opacity .5s var(--ease), translate .5s var(--ease), visibility 0s .5s; }
+.story:not(.is-active) { opacity: 0; translate: 0 12px; visibility: hidden; }
+.story.is-active { transition: opacity .6s var(--ease) .15s, translate .6s var(--ease) .15s; }
+.story .stars { top: 40px; right: clamp(28px, 4.5vw, 56px); font-size: 15px; }
+.story blockquote { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.5; color: var(--ink); }
+.story.is-long blockquote { font-size: clamp(18px, 1.5vw, 20px); }
+.story:lang(bn) blockquote { font-family: var(--font-body); font-weight: 400; font-size: clamp(19px, 1.75vw, 22px); line-height: 1.75; }
+.story.is-long:lang(bn) blockquote { font-size: clamp(17px, 1.4vw, 19px); }
+.story figcaption { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 28px; }
+.story .avatar { width: 48px; height: 48px; flex: none; background: var(--navy); color: var(--brass-light); font-size: 18px; box-shadow: 0 0 0 3px var(--white), 0 0 0 4px rgba(168, 131, 74, .5); }
+.story strong { display: block; font-size: 15.5px; color: var(--navy); }
+.story small { font-size: 13px; color: var(--muted); }
+.stories-nav { display: flex; align-items: center; gap: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+.stories-count { margin: 0 6px 0 0; font-family: "Fraunces", Georgia, serif; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stories-count span { color: var(--navy); }
+.stories-bar { position: relative; flex: 1; height: 1px; margin-right: 6px; overflow: hidden; background: var(--line); }
+.stories-bar i { position: absolute; inset: 0; background: var(--brass); transform: scaleX(0); transform-origin: left; }
+.stories-deck.is-ticking .stories-bar i { animation: storyTick 7s linear forwards; }
+@keyframes storyTick { to { transform: scaleX(1); } }
+.stories-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--navy); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.stories-btn:hover, .stories-btn:focus-visible { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.stories-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.stories-btn[data-prev] svg { rotate: 180deg; }
+html:not(.js) .stories-nav { display: none; }
+.stories-invite { padding-bottom: 40px; }
+.stories-invite-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.25; color: var(--navy); }
+html[lang="bn"] .stories-invite-title { font-weight: 600; font-size: 24px; }
+.stories-invite p:not(.stories-invite-title) { max-width: 44ch; margin: 10px 0 26px; color: var(--muted); }
+
+/* ---------- Review cards (the reviews page) ---------- */
 .review {
-  position: relative; width: 400px; flex: none; margin: 0; display: flex; flex-direction: column; gap: 16px;
+  position: relative; margin: 0; display: flex; flex-direction: column; gap: 16px;
   padding: 64px 32px 28px; border-radius: var(--r-lg); background: var(--white); border: 1px solid var(--line);
 }
 .review::before { content: "\201C"; position: absolute; top: 14px; left: 28px; font-family: "Fraunces", Georgia, serif; font-size: 80px; line-height: 1; color: var(--brass); }
@@ -760,7 +802,6 @@ html[lang="bn"] .review blockquote { font-family: var(--font-body); font-weight:
 .review strong { display: block; font-size: 14.5px; color: var(--navy); }
 .review small { font-size: 12.5px; color: var(--muted); }
 .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.review-grid .review { width: auto; }
 .review-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 28px; font-size: 16px; text-align: center; }
 .review-summary .stars { position: static; font-size: 20px; }
 
@@ -838,24 +879,6 @@ html[lang="bn"] .field label, html[lang="bn"] .field legend { letter-spacing: 0;
    Both columns share one height: the card sits at the bottom, level with the list's last line. ---------- */
 .faq { padding: var(--section) 0; background: var(--paper); }
 .faq-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 48px 96px; align-items: start; }
-.faq-grid:has(.faq-aside) { align-items: stretch; }
-.faq-aside { display: flex; flex-direction: column; gap: 40px; }
-.faq-ask {
-  position: relative; overflow: hidden; margin-top: auto; padding: 36px 36px 30px 40px; color: #fff;
-  border-radius: 88px var(--r-lg) var(--r-lg) var(--r-lg);
-  background: radial-gradient(360px 220px at 100% 0%, rgba(8, 61, 115, .85), rgba(8, 61, 115, 0) 72%), var(--night);
-}
-.faq-ask::after {
-  content: ""; position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 50%;
-  border: 1px solid rgba(216, 188, 134, .22); box-shadow: 0 0 0 18px rgba(216, 188, 134, .04);
-}
-.faq-ask-title { position: relative; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.2; }
-html[lang="bn"] .faq-ask-title { font-weight: 600; font-size: 22px; }
-.faq-ask p:not(.faq-ask-title) { position: relative; max-width: 34ch; margin: 8px 0 24px; font-size: 15px; color: rgba(255, 255, 255, .72); }
-.faq-ask-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 24px; }
-.faq-ask a { display: flex; align-items: center; gap: 10px; padding: 14px 0 4px; border-top: 1px solid var(--line-dark); color: #fff; text-decoration: none; font-family: var(--font-display); font-size: 21px; letter-spacing: .01em; white-space: nowrap; transition: color .2s; }
-.faq-ask a svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--brass-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.faq-ask a:hover { color: var(--brass-light); }
 .faq-list { border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary {
@@ -1300,13 +1323,13 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .ph-arch { height: 320px; }
   .ph-seal { left: -46px; width: 104px; height: 104px; }
   .faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
-  .faq-ask { padding-inline: 32px; }
   /* Brand on its own row, then three equal columns, so the Facebook card keeps its width. */
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; }
   .footer-brand { grid-column: 1 / -1; }
 }
 
 @media (max-width: 960px) {
+  .stories-grid { grid-template-columns: minmax(0, 1fr); }
   :root { --header-h: 66px; }
   .topbar-place { display: none; }
   .topbar-right { margin-inline: auto; }
@@ -1368,9 +1391,6 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .booking { grid-template-columns: minmax(0, 1fr); }
 
   .faq-grid { grid-template-columns: minmax(0, 1fr); }
-  .faq-aside { display: contents; }
-  .faq-list { order: 2; }
-  .faq-ask { order: 3; margin-top: 8px; padding: 32px 28px 26px; border-radius: 64px var(--r-lg) var(--r-lg) var(--r-lg); }
 
   .footer-grid { padding-block: 56px 36px; }
   .footer-tag { margin-top: 12px; max-width: 48ch; }
@@ -1393,6 +1413,16 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 }
 
 @media (max-width: 720px) {
+  .stories-stage.is-stacked { margin: 0 18px 18px 0; }
+  .stories-stage.is-stacked::before { inset: 9px -9px -9px 9px; }
+  .stories-stage.is-stacked::after { inset: 18px -18px -18px 18px; }
+  .stories-deck, .stories-invite { padding: 66px 22px 22px; }
+  .stories-deck::before, .stories-invite::before { left: 18px; font-size: 96px; }
+  .story .stars { top: 32px; right: 22px; }
+  .story figcaption { padding-top: 22px; }
+  .stories-score strong { font-size: 46px; }
+  .stories-nav { gap: 10px; margin-top: 24px; padding-top: 16px; }
+  .stories-btn { width: 40px; height: 40px; }
   :root { --section: 76px; }
   /* Room for the fixed action bar, inside the footer so no light strip shows below it. */
   .site-footer { padding-bottom: 76px; }
@@ -1474,7 +1504,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .video-grid { grid-template-columns: minmax(0, 1fr); }
   .video-grid > :first-child { grid-column: auto; }
   .video-grid > :first-child h3 { font-size: 22px; }
-  .review { width: 300px; padding: 58px 24px 24px; }
+  .review { padding: 58px 24px 24px; }
   .review blockquote { font-size: 17px; }
 
   .booking { border-radius: var(--r-lg); }
@@ -1541,6 +1571,5 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
-  .marquee-track, .ticker-track, .ph-rings span { animation: none; }
-  .marquee { overflow-x: auto; }
+  .ticker-track, .ph-rings span { animation: none; }
 }

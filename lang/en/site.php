@@ -140,8 +140,18 @@ return [
     ],
 
     'reviews' => [
-        'eyebrow' => 'Reviews',
+        'eyebrow' => 'Patient stories',
         'title' => 'What patients say',
+        'lead' => 'Words from patients and their families, shared with their permission.',
+        'rated' => '{1} from 1 rated review|[2,*] from :count rated reviews',
+        'all' => 'All reviews',
+        'carousel' => 'Patient reviews',
+        'slide' => ':current of :total',
+        'prev' => 'Previous review',
+        'next' => 'Next review',
+        'invite_title' => 'Have you visited the chamber?',
+        'invite_text' => 'A few words about your visit help other patients find the right care.',
+        'write' => 'Write a Google review',
         'stars' => ':count out of 5',
         'empty' => 'Patient reviews will appear here soon.',
         'source' => ['google' => 'Google review', 'facebook' => 'Facebook', 'in_person' => 'Patient feedback', 'other' => 'Patient feedback'],
@@ -263,8 +273,6 @@ return [
         'eyebrow' => 'FAQ',
         'title' => 'Before your visit',
         'lead' => 'Quick answers to the questions patients ask most often.',
-        'ask_title' => 'Still have a question?',
-        'ask_text' => 'Call the chamber and the team will help you.',
     ],
 
     'footer' => [

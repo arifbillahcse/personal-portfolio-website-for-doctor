@@ -20,7 +20,7 @@ the token names, never raw values.
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage "What to expect", videos, booking info, FAQ "still have a question?" card, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Hero panel, inner-page banner, homepage "What to expect", videos, booking info, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 | **Orbit** | Round picture in a brass ring with numbered nodes and a travelling brass arc | Homepage "What to expect" |
 
@@ -137,13 +137,23 @@ generated in `site.js`, draw themselves in on reveal and breathe.
 - **Chamber:** visit pass with live status, address, hours, week strip (today
   highlighted), serial numbers, and the Google map.
 - **Videos (night):** first video large (2×2), the rest around it.
-- **Reviews:** slow marquee of review cards.
 - **Booking:** night info panel with three numbered steps and the phones,
   beside the white form card.
-- **FAQ:** title on the left with a compact night "still have a question?" card
-  (curved top-left corner, both phones side by side); numbered questions on the
-  right. Both columns share one height, so the card's bottom sits level with the
-  list's last line.
+- **Patient stories (paper, after the booking form; the homepage has no FAQ,
+  which lives on `/faq` and the chamber page):** left, the eyebrow, "What
+  patients say", a line saying reviews are shared with permission, the average
+  rating (a large light numeral, five brass stars filled to the average, "from N
+  rated reviews") between hairlines, and blue "All reviews" + ghost "Read reviews
+  on Google" buttons. Right, one review at a time in a white card (`--r-xl`,
+  large brass quotation mark, stars top right, the quote in light Fraunces or
+  Hind Siliguri for Bangla reviews, a navy initial disc with the name and
+  source). With two or more, two paler cards stack behind it like letters and a
+  footer row holds the counter (01 / 04), a brass progress line and round
+  previous/next buttons; it turns every 7s, holding on hover or focus, off
+  screen, in a background tab and under reduced motion, and a swipe turns it on
+  touch screens. Only consented, published reviews (up to eight) appear; with
+  none, the card invites a Google review; with no Google link either, the
+  section is left out.
 - **Footer:** night background with a brass hairline at the top, the brand and
   link columns, then the copyright line. The Follow column opens with a small
   Facebook page preview: a browser bar with the page's real address, a blue
@@ -191,11 +201,11 @@ generated in `site.js`, draw themselves in on reveal and breathe.
 ## Motion
 
 - Reveal on scroll (`[data-reveal]`, `[data-stagger]`), lung, chest and icon
-  line drawing, the turning seal, the ticker, the review marquee, the "What to
-  expect" orbit, and the homepage About seal (turning text around the breathing
+  line drawing, the turning seal, the ticker, the turning patient stories, the
+  "What to expect" orbit, and the homepage About seal (turning text around the breathing
   chest) with the animated expertise icons.
-- Everything stops under `prefers-reduced-motion`; the ticker and marquee then
-  show as static rows.
+- Everything stops under `prefers-reduced-motion`; the ticker then shows as a
+  static row and the patient stories turn only by hand.
 
 ## Imagery and icons
 

@@ -91,6 +91,28 @@
   }
   $$('svg[data-chest]').forEach(buildChest);
 
+  // Text on a circle (the About seal, textPath[data-ring]): fit it to its ring once the fonts are
+  // in, whatever the language or font. Near the ring's length the letter spacing takes up the
+  // difference; far from it the font size moves too, so Bangla never ends up strung out.
+  function fitRing(tp) {
+    const text = tp.parentNode;
+    const ring = Number(tp.dataset.ring);
+    tp.removeAttribute('textLength');
+    text.style.fontSize = '';
+    const natural = text.getComputedTextLength();
+    if (natural && ring) {
+      const ratio = ring / natural;
+      if (ratio < 0.85 || ratio > 1.2) {
+        const size = parseFloat(getComputedStyle(text).fontSize) * Math.min(Math.max(ratio, 0.75), 1.3);
+        text.style.fontSize = `${size.toFixed(2)}px`;
+      }
+    }
+    tp.setAttribute('textLength', ring);
+  }
+  const rings = $$('textPath[data-ring]');
+  rings.forEach(fitRing);
+  if (rings.length && document.fonts) document.fonts.ready.then(() => rings.forEach(fitRing));
+
   /* ---------- 2. Hero title: animated in CSS (keeps LCP fast) ---------- */
 
   /* ---------- 3. Live chamber status (Asia/Dhaka) ---------- */

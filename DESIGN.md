@@ -16,7 +16,7 @@ the token names, never raw values.
 
 | Shape | What it is | Where |
 |---|---|---|
-| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner, homepage About photo |
+| **Arch** | Rounded top, soft bottom (`--arch`) | Hero portrait, services preview panel, inner-page banner |
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Services, FAQ |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
@@ -24,9 +24,9 @@ the token names, never raw values.
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 | **Orbit** | Round picture in a brass ring with numbered nodes and a travelling brass arc | Homepage "What to expect" |
 
-The lung drawing (`svg[data-lungs]`) and its larger sibling, the chest drawing
+The lung drawing (`svg[data-lungs]`) and its fuller sibling, the chest drawing
 (`svg[data-chest]`: ribs, collarbones, sternum, lungs with the bronchial tree,
-trachea, diaphragm; homepage About only) are the only illustrations. Both are
+trachea, diaphragm; inside the homepage About seal) are the only illustrations. Both are
 generated in `site.js`, draw themselves in on reveal and breathe.
 
 ## Color
@@ -111,22 +111,26 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   words in brass italic (colour only in Bangla), the standfirst (first paragraph
   of the bio), the qualifications as pill chips (degrees then fellowships, the
   bracketed part in small brass italic: "MD *(Chest)*"), the BMDC number in brass
-  once set, and blue + ghost buttons. Right, a box that fills the column (up to
-  600px wide, 500px once stacked; its shape fixed by `aspect-ratio: 100 / 108`, so
-  everything inside is sized in percentages and scales together): the chest
-  drawing in brass hairlines (122% of the box's width) with the About photo in an
-  arch (46% x 61% of the box, about 253 x 362 on desktop and 165 x 236 on a
-  390px phone; a sand gap and a brass ring) over its lower half; the brass "years
-  of practice" disc sits on the arch's lower-left edge once "In practice since"
-  is set. The chest
+  once set, and blue + ghost buttons (the copy takes .95fr, the visual 1.1fr).
+  Right, a box that fills its column (540px at most once stacked; its shape fixed
+  by `aspect-ratio: 585 / 610`, so everything inside is sized in percentages and
+  scales together): the About photo, big, in a rounded frame (`--r-xl`, a sand
+  gap and a brass ring; 84% x 90% of the box, about 483 x 540 on desktop and
+  300 x 336 on a 390px phone). On its top-right corner sits the seal (40% of the
+  box's width): a sand disc whose ring of brass text ("Respiratory medicine •
+  Chest specialist", twice round in Bangla) turns slowly around the chest drawing,
+  drawn in heavier brass lines at this size. The text is fitted to its circle by
+  `site.js` (`textPath[data-ring]`) once the fonts load, so neither language ends
+  up strung out or cut off. The brass "years of practice" disc sits on the
+  photo's left edge once "In practice since" is set. The chest
   draws in, then breathes (lungs swell, diaphragm drops, air runs down the
   trachea, the airway tips pulse). Under a hairline label "Areas of expertise",
   the first six services (admin order) as white tiles linking to their pages,
   each icon animated (`<x-service-icon animated>`, classes `.icon-live .i-*`:
   the virus turns, cough waves ripple, air runs through the COPD and bronchi
   lines, the droplet's water sways, the lungs breathe); on hover the icon disc
-  turns navy. Six tiles a row, three below 1100px. Below 960px the drawing comes
-  first, then the copy. The chest and icons pause off screen (`[data-motion]`
+  turns navy. Six tiles a row, three below 1100px. Below 960px the photo and seal
+  come first, then the copy. The seal, chest and icons pause off screen (`[data-motion]`
   gets `.in-view` from site.js) and stand still under reduced motion.
   The photo is the admin's "About" upload, else the bundled
   `assets/img/about-photo.webp`.
@@ -188,8 +192,8 @@ generated in `site.js`, draw themselves in on reveal and breathe.
 
 - Reveal on scroll (`[data-reveal]`, `[data-stagger]`), lung, chest and icon
   line drawing, the turning seal, the ticker, the review marquee, the "What to
-  expect" orbit, and the breathing chest with the animated expertise icons in
-  the homepage About.
+  expect" orbit, and the homepage About seal (turning text around the breathing
+  chest) with the animated expertise icons.
 - Everything stops under `prefers-reduced-motion`; the ticker and marquee then
   show as static rows.
 
@@ -198,7 +202,7 @@ generated in `site.js`, draw themselves in on reveal and breathe.
 - One outline icon set (`x-ui-icon`, `x-service-icon`), 1.5px stroke, navy
   on light, brass-light on dark. No emoji, no filled icon tiles.
 - One portrait, always in the arch. The homepage About photo is the doctor at
-  work (not the portrait), in a smaller arch inside the chest drawing.
+  work (not the portrait), big in a rounded frame with the chest seal on its corner.
 - The "What to expect" photos are three different scenes (consultation,
   examination, ward round), none of them the About photo, so no picture
   appears twice on the homepage.

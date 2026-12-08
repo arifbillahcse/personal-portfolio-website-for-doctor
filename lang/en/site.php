@@ -118,6 +118,7 @@ return [
         'registration' => 'BMDC registration no. :number',
         'years' => 'years of practice',
         'expertise' => 'Areas of expertise',
+        'seal' => 'Respiratory medicine • Chest specialist • ',
     ],
 
     'chamber' => [

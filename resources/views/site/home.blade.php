@@ -67,10 +67,18 @@
                 </div>
 
                 <div class="ab-visual">
-                    <svg class="ab-chest" viewBox="0 0 400 440" data-chest aria-hidden="true"></svg>
-                    <figure @class(['ab-arch', 'is-default' => ! $doctor->hasAboutPhoto()]) data-reveal style="--d:.15s">
-                        <img src="{{ $doctor->aboutPhotoUrl('large') }}" @if ($srcset = $doctor->imageSrcset('about_photo')) srcset="{{ $srcset }}" sizes="280px" @endif alt="{{ $doctor->fullName() }}" loading="lazy" decoding="async">
+                    <figure @class(['ab-photo', 'is-default' => ! $doctor->hasAboutPhoto()]) data-reveal style="--d:.15s">
+                        <img src="{{ $doctor->aboutPhotoUrl('large') }}" @if ($srcset = $doctor->imageSrcset('about_photo')) srcset="{{ $srcset }}" sizes="(max-width: 960px) 460px, 500px" @endif alt="{{ $doctor->fullName() }}" loading="lazy" decoding="async">
                     </figure>
+                    {{-- The seal on the photo's top-right corner: a turning ring of text around the breathing chest. --}}
+                    <div class="ab-seal" data-reveal style="--d:.3s" aria-hidden="true">
+                        <svg class="ab-seal-text" viewBox="0 0 200 200">
+                            <defs><path id="ab-seal-path" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs>
+                            <g class="ab-seal-spin"><text><textPath href="#ab-seal-path" textLength="524" lengthAdjust="spacing" data-ring="524">{{ __('site.about.seal') }}</textPath></text></g>
+                        </svg>
+                        <span class="ab-seal-in"></span>
+                        <svg class="ab-chest" viewBox="70 10 260 352" data-chest></svg>
+                    </div>
                     @if ($years)
                         <p class="ab-years" data-reveal style="--d:.4s"><strong>{{ local_digits($years) }}+</strong><span>{{ __('site.about.years') }}</span></p>
                     @endif

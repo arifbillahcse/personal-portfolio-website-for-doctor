@@ -35,14 +35,17 @@ class HomeAboutTest extends TestCase
         return $m[1];
     }
 
-    public function test_about_shows_the_chest_drawing_photo_chips_and_six_animated_expertise_tiles(): void
+    public function test_about_shows_the_photo_chest_seal_chips_and_six_animated_expertise_tiles(): void
     {
         $html = $this->get('/')->assertOk()
             ->assertSee('<section class="about-breath" id="about" data-motion>', false)
             ->assertSee('A career devoted to <em>chest medicine</em>', false)
-            // The chest is drawn by site.js into an empty, decorative svg; the photo sits in the arch.
-            ->assertSee('<svg class="ab-chest" viewBox="0 0 400 440" data-chest aria-hidden="true"></svg>', false)
-            ->assertSee('<figure class="ab-arch is-default" data-reveal style="--d:.15s">', false)
+            // The big photo, and on its corner the decorative seal: a ring of text (fitted to the
+            // circle by site.js) around the chest, which site.js draws into the empty svg.
+            ->assertSee('<figure class="ab-photo is-default" data-reveal style="--d:.15s">', false)
+            ->assertSee('<div class="ab-seal" data-reveal style="--d:.3s" aria-hidden="true">', false)
+            ->assertSee('lengthAdjust="spacing" data-ring="524">Respiratory medicine • Chest specialist • </textPath>', false)
+            ->assertSee('<svg class="ab-chest" viewBox="70 10 260 352" data-chest></svg>', false)
             ->assertSee(asset('assets/img/about-photo.webp'), false)
             // Qualifications as chips, the bracketed part set apart.
             ->assertSee('<ul class="ab-chips" aria-label="Qualifications" data-stagger>', false)
@@ -68,6 +71,7 @@ class HomeAboutTest extends TestCase
         $bn = $this->get('/bn')->assertOk()
             ->assertSee('বক্ষব্যাধি চিকিৎসায় নিবেদিত <em>একটি পেশাজীবন</em>', false)
             ->assertSee('<li>এমডি <i>(চেস্ট)</i></li>', false)
+            ->assertSee('data-ring="524">রেসপিরেটরি মেডিসিন • বক্ষব্যাধি বিশেষজ্ঞ • রেসপিরেটরি মেডিসিন • বক্ষব্যাধি বিশেষজ্ঞ • </textPath>', false)
             ->assertSee('<p class="ab-label">যেসব রোগের চিকিৎসা করেন</p>', false)
             ->getContent();
         $this->assertStringContainsString('<a href="'.url('/bn/services/asthma').'">', $this->expertiseList($bn));
@@ -122,10 +126,10 @@ class HomeAboutTest extends TestCase
         DoctorProfile::current()->addMedia(UploadedFile::fake()->image('ward.jpg', 1600, 1200))->toMediaCollection('about_photo');
 
         $html = $this->get('/')->assertOk()
-            ->assertSee('<figure class="ab-arch" data-reveal style="--d:.15s">', false)
+            ->assertSee('<figure class="ab-photo" data-reveal style="--d:.15s">', false)
             ->assertDontSee('about-photo.webp')
             ->getContent();
-        $this->assertMatchesRegularExpression('#<figure class="ab-arch" data-reveal style="--d:\.15s">\s*<img src="[^"]*/conversions/[^"]*large\.webp"\s+srcset="[^"]+" sizes="280px"#', $html);
+        $this->assertMatchesRegularExpression('#<figure class="ab-photo" data-reveal style="--d:\.15s">\s*<img src="[^"]*/conversions/[^"]*large\.webp"\s+srcset="[^"]+" sizes="\(max-width: 960px\) 460px, 500px"#', $html);
     }
 
     public function test_animated_service_icons_keep_the_drawing_and_add_moving_parts(): void

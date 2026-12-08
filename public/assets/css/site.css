@@ -497,7 +497,7 @@ html[lang="bn"] .standfirst { font-weight: 400; font-size: 18px; }
    About photo in an arch at its heart, then six services as tiles whose icons move. On sand, so it
    parts from the paper Services above and Chamber below. */
 .about-breath { position: relative; overflow: hidden; padding: clamp(72px, 7vw, 104px) 0; background: var(--sand); }
-.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 5vw, 64px); align-items: center; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr); gap: clamp(40px, 5vw, 64px); align-items: center; }
 html[lang="bn"] .ab-copy h2 em { font-style: normal; }
 .ab-lead { margin-top: 22px; max-width: 60ch; font-size: 16.5px; line-height: 1.75; color: var(--muted); text-wrap: pretty; }
 html[lang="bn"] .ab-lead { font-size: 17px; line-height: 1.85; }
@@ -509,20 +509,29 @@ html[lang="bn"] .ab-chips i { font-style: normal; }
 .ab-reg { margin-top: 14px; font-size: 13px; letter-spacing: .02em; color: var(--brass-ink); }
 .ab-copy .cta-row { margin-top: 30px; }
 
-/* The chest behind, the arch in front of its lower half, the years seal on the arch's edge.
-   Everything scales with the column: the box keeps its shape (aspect-ratio), so the
-   percentages below hold at every width (top/bottom/height are % of the box's height). */
-.ab-visual { position: relative; justify-self: center; width: min(100%, 600px); aspect-ratio: 100 / 108; }
-.ab-chest { position: absolute; left: 50%; top: -3%; width: 122%; max-width: none; height: auto; aspect-ratio: 400 / 440; translate: -50% 0; }
-.ab-arch {
-  position: absolute; z-index: 1; left: 50%; bottom: 0; width: 46%; height: 61%; margin: 0; translate: -50% 0; overflow: hidden;
-  border-radius: var(--arch); background: var(--night-2);
+/* A big rounded photo; on its top-right corner a seal, a ring of text turning around the
+   breathing chest; the years disc on the photo's left edge. Everything is sized in % of a box
+   that keeps its shape (aspect-ratio), so the group scales with the column. */
+.ab-visual { position: relative; width: 100%; aspect-ratio: 585 / 610; }
+.ab-photo {
+  position: absolute; z-index: 1; left: 0; bottom: 0; width: 84%; height: 90%; margin: 0; overflow: hidden;
+  border-radius: var(--r-xl); background: var(--night-2);
   box-shadow: 0 0 0 8px var(--sand), 0 0 0 9px rgba(168, 131, 74, .45), var(--shadow-lg);
 }
-.ab-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
-.ab-arch.is-default img { object-position: 51% 30%; }
+.ab-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.ab-photo.is-default img { object-position: 46% 28%; }
+.ab-seal {
+  position: absolute; z-index: 2; right: -2%; top: -2%; width: 40%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--sand); box-shadow: 0 0 0 1px rgba(168, 131, 74, .5), 0 26px 50px -26px rgba(10, 31, 53, .55);
+}
+.ab-seal-text { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ab-seal-text text { font-family: var(--font-body); font-size: 13.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; fill: var(--brass-ink); }
+html[lang="bn"] .ab-seal-text text { font-size: 17px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.ab-seal-spin { transform-box: view-box; transform-origin: 50% 50%; animation: spin 36s linear infinite; }
+.ab-seal-in { position: absolute; inset: 15%; border-radius: 50%; border: 1px solid rgba(168, 131, 74, .45); background: #fbf8f2; }
+.ab-chest { position: absolute; left: 50%; top: 50%; width: 47%; max-width: none; height: auto; aspect-ratio: 260 / 352; translate: -50% -50%; }
 .ab-years {
-  position: absolute; z-index: 2; left: calc(27% - 62px); bottom: 7%; margin: 0;
+  position: absolute; z-index: 3; left: -40px; bottom: 12%; margin: 0;
   display: grid; place-content: center; width: 108px; height: 108px; border-radius: 50%; text-align: center;
   background: var(--brass-light); color: var(--night); box-shadow: 0 18px 36px -16px rgba(10, 31, 53, .5);
   outline: 1px solid rgba(168, 131, 74, .5); outline-offset: 5px;
@@ -569,6 +578,12 @@ html[lang="bn"] .ab-areas a { font-size: 14px; line-height: 1.5; }
 .chest .dia { stroke: rgba(168, 131, 74, .55); stroke-width: 1.4; }
 .chest .lobes { transform-box: view-box; transform-origin: 200px 340px; }
 .chest .tip { transform-box: fill-box; transform-origin: center; }
+.ab-seal .chest :is(.rib, .bone) { stroke: rgba(168, 131, 74, .38); stroke-width: 2.4; }
+.ab-seal .chest :is(.lobe, .trachea, .dia) { stroke-width: 2.8; }
+.ab-seal .chest .ring { stroke-width: 2; }
+.ab-seal .chest .airway { stroke-width: 1.7; }
+.ab-seal .chest .flow { stroke-width: 3.6; }
+.ab-seal .chest .tip { r: 3.2px; }
 .js .chest .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease) var(--dl, 0s); }
 .js .chest .lobe.draw { fill-opacity: 0; transition: stroke-dashoffset 1.8s var(--ease) var(--dl, 0s), fill-opacity 1s ease calc(var(--dl, 0s) + 1.2s); }
 .js .chest :is(.tip, .flow, .ring, .dia) { opacity: 0; transition: opacity .8s ease var(--dl, 1.4s); }
@@ -617,7 +632,7 @@ html[lang="bn"] .ab-areas a { font-size: 14px; line-height: 1.5; }
 @keyframes iconRise { 0%, 100% { transform: scaleY(.4); } 55% { transform: scaleY(1); } }
 @keyframes iconBreathe { 50% { transform: scale(1.1); } }
 /* Off screen, the chest and the icons hold still (site.js toggles .in-view on [data-motion]). */
-.js [data-motion]:not(.in-view) :is(.chest, .icon-live) * { animation-play-state: paused; }
+.js [data-motion]:not(.in-view) :is(.chest, .icon-live) *, .js [data-motion]:not(.in-view) .ab-seal-spin { animation-play-state: paused; }
 
 .journey { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; }
 .journey::before, .journey::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(168, 131, 74, .3); }
@@ -1313,7 +1328,8 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 
   .about-intro { grid-template-columns: minmax(0, 1fr); }
   .ab-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .ab-visual { order: -1; width: min(100%, 500px); }
+  .ab-visual { order: -1; justify-self: center; width: min(100%, 540px); }
+  .ab-years { left: 10px; }
   /* Your visit: one column; the orbit sits between the heading and the steps. */
   .ex-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ex-copy { display: contents; }
@@ -1442,8 +1458,10 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .ch-phones strong { font-size: 22px; }
   .visit-card .cta-row, .ab-copy .cta-row { width: 100%; }
   .visit-card .cta-row .btn, .ab-copy .cta-row .btn { flex: 1 1 auto; }
-  .ab-arch { box-shadow: 0 0 0 6px var(--sand), 0 0 0 7px rgba(168, 131, 74, .45), var(--shadow-md); }
-  .ab-years { left: calc(27% - 50px); width: 84px; height: 84px; outline-offset: 4px; }
+  .ab-photo { box-shadow: 0 0 0 6px var(--sand), 0 0 0 7px rgba(168, 131, 74, .45), var(--shadow-md); }
+  .ab-seal-text text { font-size: 15px; }
+  html[lang="bn"] .ab-seal-text text { font-size: 18.5px; }
+  .ab-years { width: 84px; height: 84px; outline-offset: 4px; }
   .ab-years strong { font-size: 24px; }
   .ab-years span { margin-top: 3px; padding: 0 10px; font-size: 8px; }
   html[lang="bn"] .ab-years span { font-size: 9.5px; }

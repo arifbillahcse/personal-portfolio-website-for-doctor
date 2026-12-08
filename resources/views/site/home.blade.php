@@ -138,71 +138,78 @@
     @include('site.partials.appointment')
 
     {{-- Patient stories (consented, published reviews only): one review at a time in a featured
-         card that turns by itself (site.js), beside the average rating. With no reviews yet, an
-         invitation to leave one on Google; with neither, the section is left out. --}}
-    @if ($reviews->isNotEmpty() || $general->google_reviews_url)
-        <section class="stories" id="reviews">
-            <div class="container stories-grid">
-                <div class="stories-aside">
-                    <div class="section-head" data-reveal>
-                        <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.reviews.eyebrow') }}</span></p>
-                        <h2>{{ __('site.reviews.title') }}</h2>
-                        <p class="lead">{{ __('site.reviews.lead') }}</p>
-                    </div>
-                    @if ($average)
-                        <div class="stories-score" data-reveal style="--d:.1s">
-                            <strong>{{ local_digits(number_format($average, 1)) }}</strong>
-                            <span>
-                                <span class="score-stars" style="--fill:{{ round($average / 5 * 100) }}%" role="img" aria-label="{{ __('site.reviews.stars', ['count' => local_digits(number_format($average, 1))]) }}">★★★★★</span>
-                                <small>{{ trans_choice('site.reviews.rated', $ratedCount, ['count' => local_digits($ratedCount)]) }}</small>
-                            </span>
-                        </div>
-                    @endif
-                    @if ($reviews->isNotEmpty())
-                        <div class="cta-row" data-reveal style="--d:.15s">
-                            <a class="btn btn-blue" href="{{ localized_route('reviews') }}"><span>{{ __('site.reviews.all') }}</span><x-ui-icon name="arrow" /></a>
-                            @if ($general->google_reviews_url)
-                                <a class="btn btn-ghost" href="{{ $general->google_reviews_url }}" target="_blank" rel="noopener"><x-ui-icon name="star" /><span>{{ __('site.cta.google_reviews') }}</span></a>
-                            @endif
-                        </div>
-                    @endif
+         card that turns by itself (site.js), beside the average rating. With no reviews yet, the
+         card invites one: on Google when the review link is set, else by WhatsApp or phone. --}}
+    <section class="stories" id="reviews">
+        <div class="container stories-grid">
+            <div class="stories-aside">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.reviews.eyebrow') }}</span></p>
+                    <h2>{{ __('site.reviews.title') }}</h2>
+                    <p class="lead">{{ __('site.reviews.lead') }}</p>
                 </div>
+                @if ($average)
+                    <div class="stories-score" data-reveal style="--d:.1s">
+                        <strong>{{ local_digits(number_format($average, 1)) }}</strong>
+                        <span>
+                            <span class="score-stars" style="--fill:{{ round($average / 5 * 100) }}%" role="img" aria-label="{{ __('site.reviews.stars', ['count' => local_digits(number_format($average, 1))]) }}">★★★★★</span>
+                            <small>{{ trans_choice('site.reviews.rated', $ratedCount, ['count' => local_digits($ratedCount)]) }}</small>
+                        </span>
+                    </div>
+                @endif
+                @if ($reviews->isNotEmpty())
+                    <div class="cta-row" data-reveal style="--d:.15s">
+                        <a class="btn btn-blue" href="{{ localized_route('reviews') }}"><span>{{ __('site.reviews.all') }}</span><x-ui-icon name="arrow" /></a>
+                        @if ($general->google_reviews_url)
+                            <a class="btn btn-ghost" href="{{ $general->google_reviews_url }}" target="_blank" rel="noopener"><x-ui-icon name="star" /><span>{{ __('site.cta.google_reviews') }}</span></a>
+                        @endif
+                    </div>
+                @endif
+            </div>
 
-                <div @class(['stories-stage', 'is-stacked' => $reviews->count() > 1]) data-reveal style="--d:.1s">
-                    @if ($reviews->isNotEmpty())
-                        <div class="stories-deck" data-stories role="region" aria-roledescription="carousel" aria-label="{{ __('site.reviews.carousel') }}">
-                            <div class="stories-slides" aria-live="off">
-                                @foreach ($reviews as $review)
-                                    <figure @class(['story', 'is-active' => $loop->first, 'is-long' => mb_strlen($review->body) > 240]) lang="{{ $review->locale }}" role="group" aria-roledescription="slide" aria-label="{{ __('site.reviews.slide', ['current' => local_digits($loop->iteration), 'total' => local_digits($loop->count)]) }}">
-                                        @if ($review->rating)
-                                            <div class="stars" role="img" aria-label="{{ __('site.reviews.stars', ['count' => local_digits($review->rating)]) }}">{{ str_repeat('★', $review->rating) }}</div>
-                                        @endif
-                                        <blockquote>{{ $review->body }}</blockquote>
-                                        <figcaption>
-                                            <span class="avatar" aria-hidden="true">{{ mb_substr($review->display_name, 0, 1) }}</span>
-                                            <span><strong>{{ $review->display_name }}</strong><small>{{ __('site.reviews.source.'.$review->source->value) }}</small></span>
-                                        </figcaption>
-                                    </figure>
-                                @endforeach
-                            </div>
-                            @if ($reviews->count() > 1)
-                                <div class="stories-nav">
-                                    <p class="stories-count" aria-hidden="true"><span data-current>{{ local_digits('01') }}</span> / {{ local_digits(str_pad((string) $reviews->count(), 2, '0', STR_PAD_LEFT)) }}</p>
-                                    <span class="stories-bar" aria-hidden="true"><i></i></span>
-                                    <button class="stories-btn" type="button" data-prev aria-label="{{ __('site.reviews.prev') }}"><x-ui-icon name="arrow" /></button>
-                                    <button class="stories-btn" type="button" data-next aria-label="{{ __('site.reviews.next') }}"><x-ui-icon name="arrow" /></button>
-                                </div>
-                            @endif
+            <div @class(['stories-stage', 'is-stacked' => $reviews->count() > 1]) data-reveal style="--d:.1s">
+                @if ($reviews->isNotEmpty())
+                    <div class="stories-deck" data-stories role="region" aria-roledescription="carousel" aria-label="{{ __('site.reviews.carousel') }}">
+                        <div class="stories-slides" aria-live="off">
+                            @foreach ($reviews as $review)
+                                <figure @class(['story', 'is-active' => $loop->first, 'is-long' => mb_strlen($review->body) > 240]) lang="{{ $review->locale }}" role="group" aria-roledescription="slide" aria-label="{{ __('site.reviews.slide', ['current' => local_digits($loop->iteration), 'total' => local_digits($loop->count)]) }}">
+                                    @if ($review->rating)
+                                        <div class="stars" role="img" aria-label="{{ __('site.reviews.stars', ['count' => local_digits($review->rating)]) }}">{{ str_repeat('★', $review->rating) }}</div>
+                                    @endif
+                                    <blockquote>{{ $review->body }}</blockquote>
+                                    <figcaption>
+                                        <span class="avatar" aria-hidden="true">{{ mb_substr($review->display_name, 0, 1) }}</span>
+                                        <span><strong>{{ $review->display_name }}</strong><small>{{ __('site.reviews.source.'.$review->source->value) }}</small></span>
+                                    </figcaption>
+                                </figure>
+                            @endforeach
                         </div>
-                    @else
-                        <div class="stories-invite">
-                            <p class="stories-invite-title">{{ __('site.reviews.invite_title') }}</p>
+                        @if ($reviews->count() > 1)
+                            <div class="stories-nav">
+                                <p class="stories-count" aria-hidden="true"><span data-current>{{ local_digits('01') }}</span> / {{ local_digits(str_pad((string) $reviews->count(), 2, '0', STR_PAD_LEFT)) }}</p>
+                                <span class="stories-bar" aria-hidden="true"><i></i></span>
+                                <button class="stories-btn" type="button" data-prev aria-label="{{ __('site.reviews.prev') }}"><x-ui-icon name="arrow" /></button>
+                                <button class="stories-btn" type="button" data-next aria-label="{{ __('site.reviews.next') }}"><x-ui-icon name="arrow" /></button>
+                            </div>
+                        @endif
+                    </div>
+                @else
+                    <div class="stories-invite">
+                        <p class="stories-invite-title">{{ __('site.reviews.invite_title') }}</p>
+                        @if ($general->google_reviews_url)
                             <p>{{ __('site.reviews.invite_text') }}</p>
                             <a class="btn btn-blue" href="{{ $general->google_reviews_url }}" target="_blank" rel="noopener"><x-ui-icon name="star" /><span>{{ __('site.reviews.write') }}</span></a>
-                        </div>
-                    @endif
-                </div>
+                        @else
+                            <p>{{ __('site.reviews.invite_feedback') }}</p>
+                            @if ($general->whatsapp_number)
+                                <a class="btn btn-blue" href="https://wa.me/{{ ltrim(\App\Support\BangladeshPhone::toE164($general->whatsapp_number), '+') }}" target="_blank" rel="noopener"><x-ui-icon name="whatsapp" /><span>{{ __('site.reviews.feedback_whatsapp') }}</span></a>
+                            @elseif ($phones)
+                                <a class="btn btn-blue" href="tel:{{ \App\Support\BangladeshPhone::toE164($phones[0]) }}"><x-ui-icon name="phone" /><span>{{ \App\Support\BangladeshPhone::format($phones[0], $locale) }}</span></a>
+                            @endif
+                        @endif
+                    </div>
+                @endif
             </div>
-        </section>
-    @endif
+        </div>
+    </section>
 @endsection

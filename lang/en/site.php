@@ -152,6 +152,8 @@ return [
         'invite_title' => 'Have you visited the chamber?',
         'invite_text' => 'A few words about your visit help other patients find the right care.',
         'write' => 'Write a Google review',
+        'invite_feedback' => 'Tell us about your visit. With your permission, your words can help other patients here.',
+        'feedback_whatsapp' => 'Send feedback on WhatsApp',
         'stars' => ':count out of 5',
         'empty' => 'Patient reviews will appear here soon.',
         'source' => ['google' => 'Google review', 'facebook' => 'Facebook', 'in_person' => 'Patient feedback', 'other' => 'Patient feedback'],

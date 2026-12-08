@@ -108,7 +108,16 @@ class HomeStoriesTest extends TestCase
         $this->assertStringNotContainsString('stories-score', $stories);
     }
 
-    public function test_without_reviews_it_invites_a_google_review_or_is_left_out(): void
+    private function contact(?string $whatsapp, string $phone): void
+    {
+        $settings = app(GeneralSettings::class);
+        $settings->whatsapp_number = $whatsapp;
+        $settings->primary_phone = $phone;
+        $settings->secondary_phone = null;
+        $settings->save();
+    }
+
+    public function test_without_reviews_it_invites_a_google_review(): void
     {
         $this->googleLink('https://g.page/r/test/review');
 
@@ -118,9 +127,28 @@ class HomeStoriesTest extends TestCase
         $this->assertStringContainsString('<span>Write a Google review</span>', $stories);
         $this->assertStringNotContainsString('data-stories', $stories);
         $this->assertStringNotContainsString('All reviews', $stories, 'nothing to list yet');
+    }
 
+    public function test_without_reviews_or_a_google_link_it_still_shows_and_asks_for_feedback(): void
+    {
         $this->googleLink(null);
-        $this->get('/')->assertOk()->assertDontSee('<section class="stories"', false);
+        $this->contact('01711000111', '01811000222');
+
+        $stories = $this->stories($this->get('/')->assertOk()->getContent());
+        $this->assertStringContainsString('<p class="stories-invite-title">Have you visited the chamber?</p>', $stories);
+        $this->assertStringContainsString('Tell us about your visit.', $stories);
+        $this->assertStringContainsString('href="https://wa.me/8801711000111" target="_blank" rel="noopener"><svg', $stories);
+        $this->assertStringContainsString('<span>Send feedback on WhatsApp</span>', $stories);
+        $this->assertStringNotContainsString('Write a Google review', $stories);
+
+        $bn = $this->stories($this->get('/bn')->assertOk()->getContent());
+        $this->assertStringContainsString('<span>হোয়াটসঅ্যাপে মতামত দিন</span>', $bn);
+
+        // No WhatsApp: a call to the first phone instead.
+        $this->contact(null, '01811000222');
+        $stories = $this->stories($this->get('/')->assertOk()->getContent());
+        $this->assertStringContainsString('href="tel:+8801811000222"><svg', $stories);
+        $this->assertStringNotContainsString('wa.me', $stories);
     }
 
     public function test_the_reviews_page_keeps_its_average(): void

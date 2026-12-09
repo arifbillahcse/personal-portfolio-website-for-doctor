@@ -8,6 +8,7 @@
         'title' => __('site.chamber.title'),
         'lead' => implode(' · ', $chamberHours),
         'crumbs' => [__('site.nav.chamber') => null],
+        'variant' => 'photo',
     ])
     @foreach ($chambers as $chamber)
         <section class="chamber">

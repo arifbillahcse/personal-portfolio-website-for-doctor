@@ -131,6 +131,15 @@ return [
         ],
     ],
 
+    // Inner-page banners (resources/views/site/partials/page-hero/): labels on the pictures.
+    'page_hero' => [
+        'xray' => 'Chest X-ray · PA view',
+        'air' => 'Air in · oxygen to every alveolus',
+        'breathe' => 'Breathe',
+        'breath' => ['in' => 'in', 'hold' => 'hold', 'out' => 'out'],
+        'legend' => ['in' => 'Inhale 4s', 'hold' => 'Hold 1s', 'out' => 'Exhale 5s'],
+    ],
+
     'about' => [
         'eyebrow' => 'About',
         'title' => 'A career devoted to chest medicine',

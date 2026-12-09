@@ -237,7 +237,32 @@ at that size.
   serial"). On the right, an arch with a brass outline holding the lung drawing
   (or the service's own icon on a service page) and a turning specialty seal.
   Below 960px the arch is hidden. The corner shows the next section's colour
-  (sand or night) so there is no seam.
+  (sand or night) so there is no seam. Used on the pages without a variant
+  (service and article pages, gallery, reviews, booking, serial pages).
+- **Banner variants** (`'variant' => …` on the page-hero include; one partial
+  each in `partials/page-hero/`, the words shared in `copy.blade.php`). Same
+  breadcrumb, title, lead and meta row; a different picture per page:
+  - *portrait* (About): sand, no corner. The name in up to 104px Fraunces (72px
+    Hind Siliguri), each word rising out of its own clipped line. The About photo
+    in a 340 × 450 arch that wipes up into view and zooms slowly, a brass outline
+    offset 16px, the specialty seal on its left edge. The credentials ticker runs
+    along the foot (decoration: `aria-hidden`, the page lists them in full).
+  - *xray* (Services): the chest on a lightbox film (brass clip, R marker, PA,
+    ruler ticks). The film flickers on, the chest draws in pale blue, and a brass
+    scan line sweeps down every 4.6s. Caption with a pinging dot.
+  - *photo* (Chamber): the consultation photo over the right two thirds, slowly
+    drifting, under a night gradient, with a brass light sweep. Two glass chips
+    read the main chamber from the admin: name and branch, room and building.
+    Below 960px the photo fills the top and only the first chip stays.
+  - *air* (Videos, FAQ): a canvas. Brass specks stream down the trachea into a
+    seeded bronchial tree and light the air sacs, fast while breathing in, a
+    trickle out (6s cycle). On phones it sits faint behind the words. Before the
+    night videos section the corner is drawn as a brass hairline.
+  - *breath* (Health tips): a guide circle (in 4s, hold 1s, out 5s) with the word
+    and a countdown, and the same breath as a monitor trace scrolling along the
+    foot with a dot at the cursor.
+  Loops run only while the banner is on screen; with reduced motion each shows
+  a finished still (the canvas and trace draw one frame).
 
 ## Components
 

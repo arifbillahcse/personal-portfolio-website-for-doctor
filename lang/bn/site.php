@@ -128,6 +128,15 @@ return [
         ],
     ],
 
+    // Inner-page banners (resources/views/site/partials/page-hero/): labels on the pictures.
+    'page_hero' => [
+        'xray' => 'বুকের এক্স-রে · পিএ ভিউ',
+        'air' => 'শ্বাস ভেতরে · প্রতিটি বায়ুথলিতে অক্সিজেন',
+        'breathe' => 'শ্বাস',
+        'breath' => ['in' => 'নিন', 'hold' => 'ধরে রাখুন', 'out' => 'ছাড়ুন'],
+        'legend' => ['in' => 'শ্বাস নিন ৪ সে.', 'hold' => 'ধরে রাখুন ১ সে.', 'out' => 'ছাড়ুন ৫ সে.'],
+    ],
+
     'about' => [
         'eyebrow' => 'পরিচিতি',
         'title' => 'বক্ষব্যাধি চিকিৎসায় নিবেদিত একটি পেশাজীবন',

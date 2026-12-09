@@ -14,6 +14,7 @@
         'title' => __('site.faq.title'),
         'lead' => __('site.faq.lead'),
         'crumbs' => [__('site.nav.faq') => null],
+        'variant' => 'air',
     ])
     <section class="faq page-section">
         <div class="container" style="max-width:860px">

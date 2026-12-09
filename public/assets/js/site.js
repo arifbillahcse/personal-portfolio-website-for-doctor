@@ -426,10 +426,164 @@
   }
 
   /* ---------- 7c. Credentials ticker: duplicate once for a seamless loop ---------- */
-  const ticker = $('[data-ticker]');
-  if (ticker && !reduceMotion) {
-    Array.from(ticker.children).forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); ticker.appendChild(k); });
-    ticker.classList.add('is-moving');
+  if (!reduceMotion) {
+    $$('[data-ticker]').forEach((ticker) => {
+      Array.from(ticker.children).forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); ticker.appendChild(k); });
+      ticker.classList.add('is-moving');
+    });
+  }
+
+  /* ---------- 7d. Banner variants (partials/page-hero/*.blade.php): airflow and breathing guide ----------
+     Both draw only while on screen (and not at all in a hidden tab); with reduced motion, one still frame. */
+  const onScreen = (el, cb) => {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver((entries) => entries.forEach((e) => cb(e.isIntersecting))).observe(el);
+  };
+  const easeCos = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));
+
+  // Air: glowing specks stream down the trachea and along a seeded bronchial tree to the air sacs,
+  // which light up as the air arrives. A fast stream while breathing in, a trickle while breathing out.
+  const airCanvas = $('canvas[data-airflow]');
+  const airCtx = airCanvas && airCanvas.getContext ? airCanvas.getContext('2d') : null;
+  if (airCtx) {
+    const lobeL = new Path2D('M156 74C124 80 98 132 90 204C84 258 86 306 98 332C124 344 162 336 186 320C190 272 189 220 185 172C183 128 175 90 156 74Z');
+    const lobeR = new Path2D('M244 74C276 80 302 132 310 204C316 258 314 306 302 332C276 344 240 338 214 320C222 300 230 286 228 268C216 250 212 214 215 172C217 128 225 90 244 74Z');
+    const rnd = seeded(97);
+    const branches = [];
+    const leaves = [];
+    const quad = (x, y, cx, cy, x2, y2, n) => {
+      const pts = [];
+      for (let i = 1; i <= n; i += 1) { const t = i / n; pts.push([(1 - t) * (1 - t) * x + 2 * (1 - t) * t * cx + t * t * x2, (1 - t) * (1 - t) * y + 2 * (1 - t) * t * cy + t * t * y2]); }
+      return pts;
+    };
+    const growAir = (x, y, a, len, depth, max, base) => {
+      const x2 = x + Math.sin(a) * len;
+      const y2 = y + Math.cos(a) * len;
+      const bend = (rnd() - 0.5) * len * 0.3;
+      const pts = quad(x, y, (x + x2) / 2 + Math.cos(a) * bend, (y + y2) / 2 - Math.sin(a) * bend, x2, y2, 6);
+      branches.push({ pts: [[x, y], ...pts], depth });
+      const path = base.concat(pts);
+      if (depth >= max) { leaves.push({ path, x: x2, y: y2, glow: 0 }); return; }
+      const spread = 0.34 + rnd() * 0.2;
+      const k = 0.7 + rnd() * 0.08;
+      growAir(x2, y2, a - spread, len * k, depth + 1, max, path);
+      growAir(x2, y2, a + spread * (0.9 + rnd() * 0.25), len * k, depth + 1, max, path);
+    };
+    const trachea = [];
+    for (let y = -30; y <= 138; y += 12) trachea.push([200, y]);
+    const toL = trachea.concat(quad(200, 138, 196, 156, 176, 168, 5));
+    const toR = trachea.concat(quad(200, 138, 204, 156, 224, 168, 5));
+    growAir(176, 168, -0.5, 40, 1, 5, toL); growAir(174, 162, -2.25, 24, 2, 5, toL);
+    growAir(224, 168, 0.5, 40, 1, 5, toR); growAir(226, 162, 2.25, 24, 2, 5, toR);
+    leaves.forEach((lf) => {
+      let acc = 0; lf.len = [0];
+      for (let i = 1; i < lf.path.length; i += 1) { acc += Math.hypot(lf.path[i][0] - lf.path[i - 1][0], lf.path[i][1] - lf.path[i - 1][1]); lf.len.push(acc); }
+      lf.total = acc;
+    });
+    const along = (lf, s) => {
+      const target = s * lf.total; let i = 1;
+      while (i < lf.len.length - 1 && lf.len[i] < target) i += 1;
+      const f = (target - lf.len[i - 1]) / ((lf.len[i] - lf.len[i - 1]) || 1);
+      const a = lf.path[i - 1]; const b = lf.path[i];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    };
+    // One soft brass speck, drawn once and stamped for every particle and air sac.
+    const speck = document.createElement('canvas');
+    speck.width = speck.height = 48;
+    const sg = speck.getContext('2d');
+    const glow = sg.createRadialGradient(24, 24, 0, 24, 24, 24);
+    glow.addColorStop(0, 'rgba(255,246,225,1)'); glow.addColorStop(0.25, 'rgba(232,206,150,.85)'); glow.addColorStop(1, 'rgba(216,188,134,0)');
+    sg.fillStyle = glow; sg.fillRect(0, 0, 48, 48);
+
+    const parts = [];
+    let W = 0; let H = 0; let dpr = 1; let running = false; let last = 0; let carry = 0;
+    const t0 = performance.now();
+    const size = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = airCanvas.clientWidth; H = airCanvas.clientHeight; airCanvas.width = W * dpr; airCanvas.height = H * dpr; };
+    const draw = (now) => {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      const cyc = ((now - t0) / 1000) % 6;
+      const b = cyc < 2.6 ? easeCos(cyc / 2.6) : 1 - easeCos((cyc - 2.6) / 3.4);
+      carry += dt * (cyc < 2.6 ? 70 : 10);
+      while (carry >= 1) { carry -= 1; parts.push({ lf: leaves[Math.floor(Math.random() * leaves.length)], s: 0, v: 0.36 + Math.random() * 0.22, r: 0.5 + Math.random() * 0.7 }); }
+      airCtx.setTransform(dpr, 0, 0, dpr, 0, 0); airCtx.clearRect(0, 0, W, H);
+      const k = Math.min(W / 330, H / 420); const scale = k * (1 + b * 0.03);
+      airCtx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (W / 2 - 200 * scale), dpr * (H / 2 - 200 * scale));
+      airCtx.lineCap = 'round'; airCtx.lineJoin = 'round';
+      airCtx.fillStyle = `rgba(8,61,115,${0.18 + b * 0.12})`; airCtx.fill(lobeL); airCtx.fill(lobeR);
+      airCtx.strokeStyle = `rgba(216,188,134,${0.3 + b * 0.2})`; airCtx.lineWidth = 1.3 / k; airCtx.stroke(lobeL); airCtx.stroke(lobeR);
+      airCtx.strokeStyle = 'rgba(216,188,134,.42)'; airCtx.lineWidth = 1.2 / k;
+      airCtx.beginPath(); airCtx.moveTo(192, -30); airCtx.lineTo(192, 138); airCtx.quadraticCurveTo(189, 156, 172, 168); airCtx.moveTo(208, -30); airCtx.lineTo(208, 138); airCtx.quadraticCurveTo(211, 156, 228, 168); airCtx.stroke();
+      branches.forEach((br) => {
+        airCtx.strokeStyle = `rgba(216,188,134,${0.34 - br.depth * 0.04})`; airCtx.lineWidth = Math.max(0.5, 2.6 - br.depth * 0.42);
+        airCtx.beginPath(); br.pts.forEach(([x, y], i) => (i ? airCtx.lineTo(x, y) : airCtx.moveTo(x, y))); airCtx.stroke();
+      });
+      airCtx.globalCompositeOperation = 'lighter';
+      leaves.forEach((lf) => { lf.glow *= 0.965; const r = 5 + lf.glow * 9; airCtx.globalAlpha = Math.min(1, 0.18 + lf.glow); airCtx.drawImage(speck, lf.x - r, lf.y - r, r * 2, r * 2); });
+      for (let i = parts.length - 1; i >= 0; i -= 1) {
+        const p = parts[i]; p.s += dt * p.v;
+        if (p.s >= 1) { p.lf.glow = Math.min(1, p.lf.glow + 0.35); parts.splice(i, 1); continue; }
+        const [x, y] = along(p.lf, p.s); const r = 3 + p.r * 3;
+        airCtx.globalAlpha = Math.min(1, p.s * 8) * 0.9; airCtx.drawImage(speck, x - r, y - r, r * 2, r * 2);
+      }
+      airCtx.globalAlpha = 1; airCtx.globalCompositeOperation = 'source-over';
+    };
+    const loop = (now) => { if (!running) return; draw(now); requestAnimationFrame(loop); };
+    size();
+    window.addEventListener('resize', () => { size(); if (!running) draw(performance.now()); });
+    if (reduceMotion) {
+      leaves.forEach((lf) => { lf.glow = 0.4; });
+      draw(t0 + 2600);
+    } else {
+      onScreen(airCanvas, (vis) => {
+        if (vis && !running) { running = true; last = 0; requestAnimationFrame(loop); } else if (!vis) running = false;
+      });
+    }
+  }
+
+  // Breath: in for 4s, hold 1s, out over 4.6s, a short rest. The rings swell with it (--b), the word and
+  // count follow it, and the same breath scrolls past as a monitor trace with a dot at the cursor.
+  const breathBox = $('[data-breath]');
+  if (breathBox) {
+    const guide = $('.phx-breath-guide', breathBox);
+    const word = $('.phx-breath-word', breathBox);
+    const count = $('.phx-breath-count', breathBox);
+    const line = $('.phx-breath-line', breathBox);
+    const area = $('.phx-breath-area', breathBox);
+    const dot = $('.phx-breath-dot', breathBox);
+    const grid = $('.phx-breath-grid', breathBox);
+    const words = { in: breathBox.dataset.in, hold: breathBox.dataset.hold, out: breathBox.dataset.out };
+    const CYC = 10; const CUR = 1120; const PPS = 64;
+    const breath = (t) => {
+      const c = ((t % CYC) + CYC) % CYC;
+      if (c < 4) return easeCos(c / 4);
+      if (c < 5) return 1;
+      if (c < 9.6) return 1 - easeCos((c - 5) / 4.6);
+      return 0;
+    };
+    const Y = (v) => 132 - v * 104;
+    // Vertical grid lines scroll with the trace; a fixed pool of them, moved each frame.
+    const ns = 'http://www.w3.org/2000/svg';
+    const vlines = Array.from({ length: 8 }, () => { const l = document.createElementNS(ns, 'line'); l.setAttribute('y1', '18'); l.setAttribute('y2', '140'); grid.appendChild(l); return l; });
+    [28, 132].forEach((y) => { const l = document.createElementNS(ns, 'line'); l.setAttribute('x1', '0'); l.setAttribute('x2', '1440'); l.setAttribute('y1', y); l.setAttribute('y2', y); grid.appendChild(l); });
+    let running = false; let shown = '';
+    const t0 = performance.now();
+    const draw = (t) => {
+      let d = '';
+      for (let x = 0; x <= CUR; x += 8) d += `${x ? 'L' : 'M'}${x} ${Y(breath(t - (CUR - x) / PPS)).toFixed(1)}`;
+      line.setAttribute('d', d); area.setAttribute('d', `${d}L${CUR} 150L0 150Z`);
+      const v = breath(t);
+      dot.style.top = `${((Y(v) / 150) * 100).toFixed(2)}%`;
+      guide.style.setProperty('--b', v.toFixed(3));
+      const c = ((t % CYC) + CYC) % CYC;
+      const [phase, left] = c < 4 ? ['in', 4 - c] : c < 5 ? ['hold', 5 - c] : ['out', Math.max(0, 9.6 - c)];
+      if (phase !== shown) { shown = phase; word.textContent = words[phase]; }
+      count.textContent = digits(Math.max(1, Math.ceil(left)));
+      const off = (t * PPS) % 160;
+      vlines.forEach((l, i) => { const x = (CUR - off - i * 160).toFixed(1); l.setAttribute('x1', x); l.setAttribute('x2', x); });
+    };
+    const loop = (now) => { if (!running) return; draw((now - t0) / 1000); requestAnimationFrame(loop); };
+    if (reduceMotion) draw(4.5);
+    else onScreen(breathBox, (vis) => { if (vis && !running) { running = true; requestAnimationFrame(loop); } else if (!vis) running = false; });
   }
 
   /* ---------- 8. Mobile menu ---------- */

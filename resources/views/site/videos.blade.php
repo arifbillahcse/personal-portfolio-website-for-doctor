@@ -16,6 +16,7 @@
         'title' => __('site.videos.title'),
         'lead' => __('site.videos.lead'),
         'crumbs' => [__('site.nav.videos') => null],
+        'variant' => 'air',
     ])
     <section class="videos page-section">
         <div class="container">

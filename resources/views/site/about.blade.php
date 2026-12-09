@@ -8,6 +8,7 @@
         'title' => $doctor->fullName(),
         'lead' => $doctor->specialty,
         'crumbs' => [__('site.nav.about') => null],
+        'variant' => 'portrait',
     ])
 
     {{-- Profile: framed portrait on the left; heading, bio and a name-plate sign-off on the right --}}

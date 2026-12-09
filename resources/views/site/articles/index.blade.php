@@ -12,6 +12,7 @@
         'title' => __('site.articles.title'),
         'lead' => __('site.articles.lead'),
         'crumbs' => [__('site.nav.articles') => null],
+        'variant' => 'breath',
     ])
     <section class="page-section alt">
         <div class="container">

@@ -8,6 +8,7 @@
         'title' => __('site.services.title'),
         'lead' => __('site.services.lead'),
         'crumbs' => [__('site.nav.services') => null],
+        'variant' => 'xray',
     ])
     @include('site.partials.symptom-index')
     <section class="services">

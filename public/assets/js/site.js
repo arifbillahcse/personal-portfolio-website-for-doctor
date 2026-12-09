@@ -113,6 +113,120 @@
   rings.forEach(fitRing);
   if (rings.length && document.fonts) document.fonts.ready.then(() => rings.forEach(fitRing));
 
+  /* ---------- 1b. Services plate: glass lungs that breathe and open into their lobes ----------
+     The five lobes in rose-gold glass over a glowing bronchial tree, built into [data-lungs3d].
+     Each lobe is its own layer, so its lighting filter is painted once; all the motion is
+     transform and opacity (site.css). The lungs breathe, light runs down the airways on every
+     breath, and every third breath (or while the pointer is on them) the lobes part along their
+     fissures to show the airways. On first view they come together from that open state. */
+  const GL_R = 'M86 28C70 26 50 46 40 74C30 102 23 140 25 170C26 186 31 197 40 197C58 187 84 180 106 186C110 162 108 138 103 120C99 106 100 90 99 70C98 50 95 34 86 28Z';
+  const GL_L = 'M154 30C170 28 190 48 200 76C210 104 217 142 215 170C214 185 209 195 201 195C186 187 168 183 148 190C151 177 161 165 161 151C161 137 147 129 142 117C140 101 141 85 141 70C142 52 145 36 154 30Z';
+  // Each lobe: its lung, the region its fissures cut out, how far it moves when the lungs open
+  // (x, y in viewBox units), its turn in degrees, and the point it turns about.
+  const GL_LOBES = [
+    [GL_R, 'M0 0H120V110H103C82 110 54 114 28 121H0Z', -15, -11, -5, 68, 78],
+    [GL_R, 'M103 110C82 110 54 114 28 121C44 140 62 165 76 184L80 240H120V110Z', -5, 10, 4, 80, 145],
+    [GL_R, 'M28 121C44 140 62 165 76 184L80 240H0V121Z', -17, 13, -6, 42, 165],
+    [GL_L, 'M120 0H240V100H207C194 126 181 158 172 186L168 240H120Z', 15, -10, 5, 168, 100],
+    [GL_L, 'M207 100C194 126 181 158 172 186L168 240H240V100Z', 17, 13, -6, 198, 160],
+  ];
+  // Lobar bronchi (x1, y1, x2, y2, width) and the two main bronchi (path, width).
+  const GL_LOBAR = [[105, 94, 86, 77, 4.2], [102, 102, 91, 137, 3.6], [102, 102, 80, 151, 4.2], [143, 98, 161, 77, 4.2], [146, 104, 156, 135, 3.4], [146, 104, 169, 149, 4.2]];
+  const GL_MAIN = [['M116 72C113 84 108 92 101 101', 7.2], ['M124 72C129 84 137 93 147 101', 6.2]];
+
+  function buildGlassLungs(host) {
+    const rnd = seeded(1234);
+    const out = []; const tips = [];
+    const grow = (x, y, a, len, depth, w) => {
+      const x2 = x + Math.sin(a) * len; const y2 = y + Math.cos(a) * len; const bend = (rnd() - 0.5) * len * 0.3;
+      out.push([`M${x.toFixed(1)} ${y.toFixed(1)}Q${((x + x2) / 2 + Math.cos(a) * bend).toFixed(1)} ${((y + y2) / 2 - Math.sin(a) * bend).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, depth, w]);
+      if (depth >= 5) { tips.push([x2, y2]); return; }
+      const s = 0.36 + rnd() * 0.2; const k = 0.7 + rnd() * 0.08;
+      grow(x2, y2, a - s, len * k, depth + 1, w * 0.66);
+      grow(x2, y2, a + s * (0.9 + rnd() * 0.25), len * k, depth + 1, w * 0.66);
+    };
+    GL_LOBAR.forEach(([x1, y1, x2, y2, w]) => {
+      const a = Math.atan2(x2 - x1, y2 - y1);
+      out.push([`M${x1} ${y1}L${x2} ${y2}`, 1, w]);
+      grow(x2, y2, a - 0.34, 14, 2, w * 0.7);
+      grow(x2, y2, a + 0.38, 13, 2, w * 0.7);
+    });
+    const id = `gl${Math.random().toString(36).slice(2, 7)}`;
+    const u = (n) => `url(#${id}${n})`;
+    const layer = (cls, inner, style = '') => `<svg class="gl-layer ${cls}" viewBox="0 0 240 220"${style}>${inner}</svg>`;
+    const tree = (extra = '', keep = () => true) => out.filter(keep).map(([d, depth, w]) => `<path d="${d}" stroke-width="${Math.max(0.45, w).toFixed(2)}" style="--dp:${depth}"${extra}/>`).join('');
+    // Tissue lighting: a blurred alpha plus fine noise as the height map, lit from the top left,
+    // with a soft specular and slow mottling.
+    const lit = (fid, blur, scale, spec, extra) => `<filter id="${id}${fid}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">${extra[0]}
+      <feDiffuseLighting in="h" surfaceScale="${scale}" diffuseConstant="1.16" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
+      <feSpecularLighting in="h" surfaceScale="${scale}" specularConstant="${spec}" specularExponent="22" lighting-color="#FFF4E6" result="s"><fePointLight x="55" y="18" z="150"/></feSpecularLighting>
+      <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.12" result="lit"/>${extra[1]}
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="sIn"/>
+      <feComposite in="lit" in2="sIn" operator="arithmetic" k2="1" k3=".8" result="o"/>
+      <feComposite in="o" in2="SourceAlpha" operator="in"/></filter>`;
+    const defs = `<defs>
+      <radialGradient id="${id}t" cx=".42" cy=".36" r=".8"><stop offset="0" stop-color="#F9DFCF"/><stop offset=".45" stop-color="#E8B19D"/><stop offset="1" stop-color="#A9696F"/></radialGradient>
+      <radialGradient id="${id}i" cx=".46" cy=".46" r=".62"><stop offset="0" stop-color="#FFD9B8" stop-opacity=".34"/><stop offset=".7" stop-color="#C98A80" stop-opacity=".24"/><stop offset="1" stop-color="#6A3E52" stop-opacity=".38"/></radialGradient>
+      <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4DE"/><stop offset=".5" stop-color="#E3C891" stop-opacity=".6"/><stop offset="1" stop-color="#8C6A3A" stop-opacity=".4"/></linearGradient>
+      <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="#BFA581"/><stop offset=".4" stop-color="#F6EBD8"/><stop offset="1" stop-color="#A88E6E"/></linearGradient>
+      <radialGradient id="${id}s"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      ${lit('L', 5.5, 6, 0.55, [
+        '<feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="h1"/><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="2" seed="7" result="n"/><feComposite in="n" in2="h1" operator="arithmetic" k2=".028" k3="1" result="h"/>',
+        '<feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="11" result="m"/><feColorMatrix in="m" values=".36 0 0 0 .76  .36 0 0 0 .74  .36 0 0 0 .76  0 0 0 0 1" result="mm"/><feComposite in="lit" in2="mm" operator="arithmetic" k1="1" result="lit"/>',
+      ])}
+      ${lit('S', 1.4, 3, 0.6, ['<feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="h"/>', ''])}
+      <filter id="${id}g" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="${id}G" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="${id}b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+      <filter id="${id}h" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+      <clipPath id="${id}k"><path d="${GL_R}"/><path d="${GL_L}"/></clipPath>
+      ${GL_LOBES.map(([, region], i) => `<clipPath id="${id}k${i}"><path d="${region}"/></clipPath>`).join('')}
+    </defs>`;
+    const trachea = `<g filter="${u('S')}"><rect x="112.6" y="2" width="14.8" height="74" rx="3" fill="#B08A7E"/><g fill="${u('c')}">${Array.from({ length: 13 }, (_, i) => `<rect x="112" y="${(4 + i * 5.3).toFixed(1)}" width="16" height="3.9" rx="1.95"/>`).join('')}</g></g>`;
+    const bronchi = `<g filter="${u('S')}" fill="none">${GL_MAIN.map(([d, w]) => `<path d="${d}" stroke="#E2D2BB" stroke-width="${w + 0.6}" stroke-linecap="round"/><path d="${d}" stroke="#A88E78" stroke-width="${w + 0.6}" stroke-dasharray="1.3 2.6"/>`).join('')}</g>`;
+    const lobes = GL_LOBES.map(([lung, , tx, ty, turn, ox, oy], i) => {
+      const style = ` style="--tx:${(tx / 2.4).toFixed(2)}%;--ty:${(ty / 2.2).toFixed(2)}%;--r:${turn}deg;transform-origin:${(ox / 2.4).toFixed(2)}% ${(oy / 2.2).toFixed(2)}%"`;
+      const clip = `clip-path="${u(`k${i}`)}"`;
+      return layer('gl-shade', `<g filter="${u('b')}"><path d="${lung}" ${clip} fill="#020A14" transform="translate(0 3)"/></g>`, style)
+        + layer('gl-lobe', `<path d="${lung}" ${clip} fill="${u('i')}"/><g opacity=".7" filter="${u('L')}"><path d="${lung}" ${clip} fill="${u('t')}"/></g>`
+          + `<path d="${lung}" ${clip} fill="none" stroke="${u('r')}" stroke-width="1.25"/>`
+          + `<g ${clip}><g filter="${u('h')}" fill="none" stroke="#fff" stroke-linecap="round"><path d="M80 35C63 40 50 56 44 78" stroke-opacity=".55" stroke-width="2"/><path d="M150 38C158 34 170 38 180 48" stroke-opacity=".3" stroke-width="1.6"/><path d="M40 194C58 185 84 178 104 183" stroke-opacity=".3" stroke-width="1.4"/></g></g>`, style);
+    }).join('');
+    host.innerHTML = `<div class="gl-breath">${layer('gl-base', `${defs}<ellipse cx="120" cy="206" rx="96" ry="8" fill="${u('s')}"/>${trachea}${bronchi}`)}`
+      + layer('gl-tree', `<g clip-path="${u('k')}" filter="${u('g')}" fill="none" stroke="#EFD6A2" stroke-linecap="round">${tree()}</g>`)
+      + lobes
+      + layer('gl-front', `<g clip-path="${u('k')}" fill="none" stroke-linecap="round"><g stroke="#FFF0D2" opacity=".38">${tree()}</g><g class="gl-pulses" stroke="#FFF6E0" filter="${u('G')}">${tree(' pathLength="1"', ([, depth]) => depth <= 4)}</g></g>`)
+      + layer('gl-tips', `<g clip-path="${u('k')}"><g fill="#FFF3D8" filter="${u('G')}">${tips.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.2"/>`).join('')}</g></g>`)
+      + '</div>';
+
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const breath = $('.gl-breath', host);
+    const open = (on) => host.classList.toggle('is-open', on);
+    let first = true; let breaths = 0; let timer = 0;
+    host.classList.add('is-open', 'is-pre');
+    // Breathe only while on screen; the first time, come together from the open state.
+    new IntersectionObserver(([e]) => {
+      host.classList.toggle('is-live', e.isIntersecting);
+      if (e.isIntersecting && first) {
+        first = false;
+        host.classList.remove('is-pre');
+        setTimeout(() => open(false), 900);
+      }
+    }, { threshold: 0.3 }).observe(host);
+    breath.addEventListener('animationiteration', (e) => {
+      if (e.target !== breath || (breaths += 1) % 3) return;
+      open(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => open(false), 3600);
+    });
+    if (finePointer) {
+      const heart = host.closest('.svc-heart') || host;
+      heart.addEventListener('pointerenter', () => host.classList.add('is-hover'));
+      heart.addEventListener('pointerleave', () => host.classList.remove('is-hover'));
+    }
+  }
+  $$('[data-lungs3d]').forEach(buildGlassLungs);
+
   /* ---------- 2. Hero title: animated in CSS (keeps LCP fast) ---------- */
 
   /* ---------- 3. Live chamber status (Asia/Dhaka) ---------- */

@@ -44,7 +44,7 @@ class ServicesPlateTest extends TestCase
             ['is-left', 1, ['Asthma', 'Pneumonia', 'Tuberculosis']],
             ['is-right', 4, ['Chronic cough', 'COPD']],
         ], $this->columns($html));
-        $this->assertStringContainsString('<svg class="svc-lungs" viewBox="0 0 200 180" data-lungs="big"></svg>', $html);
+        $this->assertStringContainsString('<div class="svc-lungs3d" data-lungs3d></div>', $html);
         $this->assertStringContainsString('<span class="svc-cap">5 conditions · one specialist</span>', $html);
         // The heading sits inside the night panel, and the summaries are shown.
         $this->assertMatchesRegularExpression('#<div class="svc-plate">\s*<div class="section-head on-dark svc-head"#', $html);

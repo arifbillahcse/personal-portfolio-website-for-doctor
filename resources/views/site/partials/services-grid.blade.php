@@ -1,5 +1,5 @@
-{{-- Services as an anatomy plate ("Plate"): a night panel with the lungs drawn in rings at the
-     centre and the services labelled down both sides (the first half left, the rest right), each
+{{-- Services as an anatomy plate ("Plate"): a night panel with breathing glass lungs (built by
+     site.js into [data-lungs3d]) in rings at the centre and the services labelled down both sides (the first half left, the rest right), each
      label with its icon, number, title and summary, and a brass leader line pointing in. Below
      960px the lungs sit on top and the labels form one list (two columns on tablets).
      Params: $services, $headingTag (default h3; h2 when the page has no section heading),
@@ -37,7 +37,7 @@
                 @if ($loop->first)
                     <div class="svc-heart" aria-hidden="true">
                         <span class="svc-ring"></span><span class="svc-ring"></span><span class="svc-ring"></span>
-                        <svg class="svc-lungs" viewBox="0 0 200 180" data-lungs="big"></svg>
+                        <div class="svc-lungs3d" data-lungs3d></div>
                         <span class="svc-cap">{{ __('site.services.plate_caption', ['count' => local_digits((string) $services->count())]) }}</span>
                     </div>
                 @endif

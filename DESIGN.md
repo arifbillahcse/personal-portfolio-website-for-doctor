@@ -20,7 +20,7 @@ the token names, never raw values.
 | **Print on a block** | Tall `--r-lg` portrait with a night block set off down-right behind it, a vertical brass label down the block's edge | Hero portrait |
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | FAQ |
-| **Plate** | Anatomy plate on a full-width night section: the lung drawing in three rings, labels down both sides with brass leader lines and dots | Services (homepage and services page) |
+| **Plate** | Anatomy plate on a full-width night section: breathing glass lungs in three rings, labels down both sides with brass leader lines and dots | Services (homepage and services page) |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
 | **Night panel** | `--night` block with a large curved corner (88–240px radius) | Inner-page banner, videos, booking info, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
@@ -119,9 +119,18 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   1200px), the one dark block between the sand "What to expect" above it and the
   sand About below. On the services page it follows the banner, so the banner's
   curved corner shows night. On the homepage the eyebrow, title and lead sit centred inside it; on the
-  services page the banner carries them. At the centre the lung drawing in three
-  rings (the outer dashed and turning very slowly), with "10 conditions · one
-  specialist" under it (`site.services.plate_caption`, Bangla digits in Bangla).
+  services page the banner carries them. At the centre, in three rings (the outer
+  dashed and turning very slowly), **glass lungs** built by site.js into
+  `[data-lungs3d]`: the five lobes (three right, two left with the cardiac notch)
+  in lit rose-gold glass over a glowing bronchial tree, a ringed trachea above.
+  They breathe (6.4s: the lungs swell, light runs down the airways a level at a
+  time, the alveoli spark), and every third breath, or while the pointer is on
+  them, the lobes part along their fissures to show the airways and come back.
+  On first view they come together from that open state. Each lobe is its own
+  layer, so the lighting filter is painted once and the motion is transform and
+  opacity only; it runs only while on screen, and with reduced motion it stays
+  still and closed. "10 conditions · one specialist" sits under it
+  (`site.services.plate_caption`, Bangla digits in Bangla).
   The services run down both sides, the larger half on the left (one list each,
   numbering carried on): icon in a brass ring, number, title, summary, and a
   brass leader line ending in a dot that points in. Hover or focus fills the

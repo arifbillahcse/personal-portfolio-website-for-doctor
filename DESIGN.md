@@ -20,7 +20,7 @@ the token names, never raw values.
 | **Print on a block** | Tall `--r-lg` portrait with a night block set off down-right behind it, a vertical brass label down the block's edge | Hero portrait |
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | FAQ |
-| **Plate** | Anatomy plate on a night panel: the lung drawing in three rings, labels down both sides with brass leader lines and dots | Services (homepage and services page) |
+| **Plate** | Anatomy plate on a full-width night section: the lung drawing in three rings, labels down both sides with brass leader lines and dots | Services (homepage and services page) |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
 | **Night panel** | `--night` block with a large curved corner (88–240px radius) | Inner-page banner, videos, booking info, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
@@ -115,9 +115,10 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   pop in one by one. Below 960px it is one column: heading, orbit (400px, 300px on phones, no
   labels), steps, button. The orbit is decorative (`aria-hidden`); the list carries the content.
   With reduced motion nothing moves on its own. Text: `site.visit` in both language files.
-- **Services ("Plate"):** on paper, a night panel (`--r-xl`, up to 1320px, wider
-  than the text column), the one dark block between the sand "What to expect"
-  above it and the sand About below. On the homepage the eyebrow, title and lead sit centred inside it; on the
+- **Services ("Plate"):** a full-width night section (the content keeps to
+  1200px), the one dark block between the sand "What to expect" above it and the
+  sand About below. On the services page it follows the banner, so the banner's
+  curved corner shows night. On the homepage the eyebrow, title and lead sit centred inside it; on the
   services page the banner carries them. At the centre the lung drawing in three
   rings (the outer dashed and turning very slowly), with "10 conditions · one
   specialist" under it (`site.services.plate_caption`, Bangla digits in Bangla).

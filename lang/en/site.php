@@ -111,6 +111,26 @@ return [
         'on_page' => 'On this page',
     ],
 
+    'symptom_index' => [
+        'eyebrow' => 'Start with a symptom',
+        'title' => 'What are you',
+        'title_em' => 'feeling?',
+        'lead' => 'Find the symptom that troubles you most to see the conditions it is often linked to. The cause is confirmed at the visit, with an examination and tests where needed.',
+        'urgent_title' => 'Needs care now',
+        'urgent_text' => 'Severe breathlessness, chest pain that does not ease, or coughing up a lot of blood: go to the nearest hospital emergency department now. Do not wait for a serial.',
+        'list_label' => 'Common symptoms and the conditions they are often linked to',
+        'items' => [
+            'cough' => 'A cough that will not go away',
+            'breath' => 'Shortness of breath',
+            'wheeze' => 'Wheezing or a tight chest',
+            'fever' => 'Fever with a cough',
+            'chest_pain' => 'Chest pain when you breathe in',
+            'blood' => 'Coughing up blood',
+            'sweats' => 'Night sweats or weight loss',
+            'triggers' => 'Sneezing, or a cough set off by dust or smoke',
+        ],
+    ],
+
     'about' => [
         'eyebrow' => 'About',
         'title' => 'A career devoted to chest medicine',

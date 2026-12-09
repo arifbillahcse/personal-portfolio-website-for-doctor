@@ -957,6 +957,45 @@ html[lang="bn"] .faq-q { font-family: var(--font-body); font-weight: 600; font-s
 }
 .faq details p { padding: 0 48px 28px 60px; font-size: 16px; line-height: 1.7; color: var(--muted); }
 
+/* ---------- Symptom index (services page): start with what you feel ----------
+   Paper, between the night banner and the night plate. The head and an emergency note on the
+   left (sticky beside the list on wide screens); a two-column hairline index on the right,
+   numbered like the FAQ, each symptom with the conditions it is often linked to as small links
+   (the service icon in a brass disc + title; on hover the disc turns navy and the title underlines). */
+.symptoms { padding: clamp(72px, 8vw, 116px) 0; background: var(--paper); }
+.sx-grid { display: grid; grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr); gap: 48px clamp(40px, 5vw, 80px); align-items: start; }
+.symptoms .section-head h2 { font-size: clamp(32px, 3.6vw, 48px); }
+.sx-side { position: sticky; top: 120px; }
+.sx-urgent {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; max-width: 440px;
+  margin-top: 32px; padding: 18px 20px 18px 18px; border-radius: var(--r); background: var(--white); box-shadow: inset 0 0 0 1px var(--line);
+}
+.sx-urgent-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(168, 131, 74, .12); color: var(--brass-ink); }
+.sx-urgent-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sx-urgent p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.sx-urgent strong { display: block; margin-bottom: 2px; font-weight: 600; color: var(--navy); }
+.sx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 3vw, 48px); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.sx-item { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 8px; align-content: start; padding: 20px 0 22px; border-bottom: 1px solid var(--line); }
+.sx-n { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 15px; line-height: 26px; color: var(--brass); }
+.sx-name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.3; color: var(--navy); text-wrap: balance; }
+html[lang="bn"] .sx-name { font-family: var(--font-body); font-weight: 600; font-size: 17.5px; line-height: 1.45; }
+.sx-links { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; padding: 0; list-style: none; }
+.sx-links a {
+  display: inline-flex; align-items: center; gap: 7px; padding: 1px 0;
+  font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--muted); text-decoration: none;
+  transition: color .3s var(--ease);
+}
+.sx-links a span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease); }
+.sx-links svg {
+  width: 21px; height: 21px; flex: none; padding: 3.5px; border-radius: 50%; fill: none; stroke: var(--brass-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  background: rgba(168, 131, 74, .1); transition: background-color .3s var(--ease), stroke .3s var(--ease);
+}
+.sx-links a:hover { color: var(--navy); }
+.sx-links a:hover span { background-size: 100% 1px; }
+.sx-links a:hover svg { background-color: var(--navy); stroke: var(--brass-light); }
+.sx-links a:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
+html[lang="bn"] .sx-links a { font-size: 14.5px; }
+
 /* ---------- Footer: closing call, columns, wordmark ---------- */
 .site-footer { position: relative; overflow: hidden; background: var(--night); color: rgba(255, 255, 255, .66); font-size: 15px; }
 .site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; opacity: .5; background: linear-gradient(90deg, transparent, var(--brass-light) 20%, var(--brass-light) 80%, transparent); }
@@ -1356,6 +1395,9 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .menu-toggle { display: block; }
 }
 @media (max-width: 1100px) {
+  .sx-grid { grid-template-columns: minmax(0, 1fr); }
+  .sx-side { position: static; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 56px; align-items: end; }
+  .sx-urgent { margin-top: 0; }
   .ab-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ex-orbit { --tk: .8; }
   .hero-status { left: -44px; width: 246px; }
@@ -1454,6 +1496,10 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 }
 
 @media (max-width: 720px) {
+  .sx-side { grid-template-columns: minmax(0, 1fr); }
+  .sx-list { grid-template-columns: minmax(0, 1fr); }
+  .sx-item { padding: 18px 0 20px; }
+  .sx-name { font-size: 19px; }
   .stories-deck { padding: 56px 22px 22px; }
   .stories-deck::before { top: 14px; left: 18px; font-size: 68px; }
   .story .stars { top: 18px; right: 22px; }

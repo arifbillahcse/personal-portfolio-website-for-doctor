@@ -47,6 +47,23 @@ return [
      */
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 
+    /*
+     * The services page's symptom index ("What are you feeling?"): each common symptom, in
+     * order, with the services (by slug) it is most often linked to, as listed under each
+     * service's "Common symptoms". Labels are in lang/en/site.php and lang/bn/site.php (symptom_index.items).
+     * Services that are unpublished or renamed are skipped; a symptom left with none is hidden.
+     */
+    'symptom_index' => [
+        'cough' => ['chronic-cough', 'tuberculosis', 'copd', 'bronchitis'],
+        'breath' => ['asthma', 'copd', 'pleural-effusion', 'chronic-respiratory-diseases'],
+        'wheeze' => ['asthma', 'copd', 'bronchitis', 'allergic-respiratory-problems'],
+        'fever' => ['pneumonia-lung-infections', 'tuberculosis', 'bronchitis', 'fever-general-medicine'],
+        'chest_pain' => ['pneumonia-lung-infections', 'pleural-effusion'],
+        'blood' => ['tuberculosis', 'pneumonia-lung-infections'],
+        'sweats' => ['tuberculosis'],
+        'triggers' => ['allergic-respiratory-problems', 'asthma'],
+    ],
+
     'appointments' => [
         /*
          * Days on which no serial can be requested (0 = Sunday … 6 = Saturday).

@@ -9,6 +9,7 @@
         'lead' => __('site.services.lead'),
         'crumbs' => [__('site.nav.services') => null],
     ])
+    @include('site.partials.symptom-index')
     <section class="services">
         @include('site.partials.services-grid', ['headingTag' => 'h2'])
     </section>

@@ -19,7 +19,7 @@ the token names, never raw values.
 | **Arch** | Rounded top, soft bottom (`--arch`) | Inner-page banner |
 | **Print on a block** | Tall `--r-lg` portrait with a night block set off down-right behind it, a vertical brass label down the block's edge | Hero portrait |
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship, the breathing chest inside), inner-page banner (specialty) |
-| **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | FAQ |
+| **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | FAQ, services page symptom index |
 | **Plate** | Anatomy plate on a full-width night section: breathing glass lungs in three rings, labels down both sides with brass leader lines and dots | Services (homepage and services page) |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
 | **Night panel** | `--night` block with a large curved corner (88–240px radius) | Inner-page banner, videos, booking info, footer |
@@ -122,8 +122,8 @@ at that size.
   With reduced motion nothing moves on its own. Text: `site.visit` in both language files.
 - **Services ("Plate"):** a full-width night section (the content keeps to
   1200px), the one dark block between the sand "What to expect" above it and the
-  sand About below. On the services page it follows the banner, so the banner's
-  curved corner shows night. On the homepage the eyebrow, title and lead sit centred inside it; on the
+  sand About below. On the services page the symptom index (paper) sits between
+  the banner and the plate, so the two night panels never meet. On the homepage the eyebrow, title and lead sit centred inside it; on the
   services page the banner carries them. At the centre, in three rings (the outer
   dashed and turning very slowly), **glass lungs** built by site.js into
   `[data-lungs3d]`: the five lobes (three right, two left with the cardiac notch)
@@ -143,6 +143,20 @@ at that size.
   from their side. Below 960px the lungs sit on top (300px, 240px on phones)
   and the labels form two columns on tablets and one on phones, with hairlines
   and no leader lines.
+- **Symptom index (paper, services page only, between the banner and the plate):**
+  "Start with a symptom" / "What are you *feeling?*". On the left (sticky beside
+  the list on wide screens) the head and a white note with a warning icon on when
+  to go to emergency instead of waiting for a serial. On the right a two-column
+  hairline index of eight common symptoms, numbered in brass italic (Bangla
+  digits in Bangla), each with the conditions it is often linked to as small
+  links: the service icon in a brass disc and the title; on hover the disc turns
+  navy and the title underlines. The symptom → service map is
+  `config('site.symptom_index')` (slugs, taken from each service's "Common
+  symptoms"); labels are `site.symptom_index` in both language files. Unpublished
+  or missing services are skipped and a symptom left with none is hidden; with
+  none at all the section is left out and the banner meets the plate again.
+  Below 1100px the head and the note sit side by side above the list; on phones
+  everything is one column.
 - **About ("Breath", on sand):** left, the eyebrow, the title with the last two
   words in brass italic (colour only in Bangla), the standfirst (first paragraph
   of the bio), the qualifications as pill chips (degrees then fellowships, the

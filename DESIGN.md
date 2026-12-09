@@ -18,7 +18,7 @@ the token names, never raw values.
 |---|---|---|
 | **Arch** | Rounded top, soft bottom (`--arch`) | Inner-page banner |
 | **Print on a block** | Tall `--r-lg` portrait with a night block set off down-right behind it, a vertical brass label down the block's edge | Hero portrait |
-| **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
+| **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship, the breathing chest inside), inner-page banner (specialty) |
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | FAQ |
 | **Plate** | Anatomy plate on a full-width night section: breathing glass lungs in three rings, labels down both sides with brass leader lines and dots | Services (homepage and services page) |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
@@ -28,8 +28,11 @@ the token names, never raw values.
 
 The lung drawing (`svg[data-lungs]`) and its fuller sibling, the chest drawing
 (`svg[data-chest]`: ribs, collarbones, sternum, lungs with the bronchial tree,
-trachea, diaphragm; inside the homepage About seal) are the only illustrations. Both are
-generated in `site.js`, draw themselves in on reveal and breathe.
+trachea, diaphragm; inside the homepage About seal and, as `data-chest="mini"`, the
+hero seal) are the only illustrations. Both are generated in `site.js`, draw themselves
+in on reveal and breathe. The mini chest (about 42px wide) has a shorter, bolder
+bronchial tree with navy tips, no trachea rings and heavier strokes, so it still reads
+at that size.
 
 ## Color
 
@@ -92,7 +95,9 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   "Former · NIDCH"). Portrait: a tall print (`--r-lg`) on a night block set 44px
   (phones 28px) down and to the right, the lungs drawn in its corner and a vertical
   label ("Respiratory medicine · Dhaka") down its right edge; the turning seal
-  (English fellowship title in both languages) on the top-left corner, the live
+  (English fellowship title in both languages round the ring, the mini chest inside,
+  drawn in once the seal has faded in, then breathing; paused off screen) on the
+  top-left corner, the live
   chamber card on the bottom-left (under the print on phones). The block slides
   out from behind the print as it comes in. Qualification ticker underneath.
 - **What to expect (sand, homepage, after the hero):** about one screen tall, on `--sand` with a
@@ -234,7 +239,7 @@ generated in `site.js`, draw themselves in on reveal and breathe.
 ## Motion
 
 - Reveal on scroll (`[data-reveal]`, `[data-stagger]`), lung, chest and icon
-  line drawing, the turning seal, the ticker, the turning patient stories, the
+  line drawing, the turning hero seal with its breathing chest, the ticker, the turning patient stories, the
   "What to expect" orbit, and the homepage About seal (turning text around the breathing
   chest) with the animated expertise icons.
 - Everything stops under `prefers-reduced-motion`; the ticker then shows as a

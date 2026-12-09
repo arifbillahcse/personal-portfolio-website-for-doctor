@@ -278,17 +278,30 @@ html[lang="bn"] .hero-rail { letter-spacing: .06em; text-transform: none; font-s
 .hero-portrait { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--r-lg); background: linear-gradient(180deg, #E9E4DA, var(--sand)); box-shadow: var(--shadow-lg); }
 .hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 8%; }
 
-/* Seal: the first fellowship's title runs round a slowly turning ring. */
+/* Seal: the first fellowship's title runs round a slowly turning ring, the chest breathing inside. */
 .seal { position: absolute; z-index: 2; left: -64px; top: -40px; width: 132px; height: 132px; border-radius: 50%; box-shadow: var(--shadow-md); }
 .seal svg { width: 100%; height: 100%; overflow: visible; }
 .seal-disc { fill: var(--paper); stroke: var(--line); }
-.seal-ring { fill: none; stroke: var(--brass); stroke-width: .8; }
+.seal-ring { fill: rgba(168, 131, 74, .06); stroke: var(--brass); stroke-width: .8; }
 .seal text { font-family: var(--font-body); font-size: 10px; font-weight: 600; fill: var(--navy); }
 .seal-spin { transform-box: view-box; transform-origin: 50% 50%; animation: spin 48s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.seal-mark { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
-.seal-mark strong { font-family: "Fraunces", Georgia, serif; font-size: 25px; font-weight: 400; color: var(--navy); letter-spacing: .01em; }
-.seal-mark small { margin-top: 5px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 13px; color: var(--brass-ink); }
+/* The chest (data-chest="mini", about 42px wide): strokes in its own units, heavy enough to read
+   at that size; it draws in once the seal has faded in (1.25s), then breathes a little deeper. */
+.seal .seal-chest { position: absolute; left: 50%; top: 50%; width: 34%; height: auto; aspect-ratio: 260 / 352; translate: -50% -50%; }
+.seal .chest :is(.rib, .bone) { stroke: rgba(168, 131, 74, .42); stroke-width: 5; }
+.seal .chest :is(.lobe, .trachea) { stroke: var(--brass); stroke-width: 7; }
+.seal .chest .lobe { fill: rgba(168, 131, 74, .1); }
+.seal .chest .airway { stroke: rgba(168, 131, 74, .8); }
+.seal .chest .tip { fill: var(--navy); }
+.seal .chest .dia { stroke: rgba(168, 131, 74, .7); stroke-width: 6; }
+.seal .chest .flow { stroke: var(--navy); stroke-width: 5; stroke-dasharray: 1 13; }
+.js .seal .chest .draw { transition-delay: calc(var(--dl, 0s) + 1.6s); }
+.js .seal .chest .lobe.draw { transition-delay: calc(var(--dl, 0s) + 1.6s), calc(var(--dl, 0s) + 2.8s); }
+.js .seal .chest :is(.tip, .flow, .dia) { transition-delay: calc(var(--dl, 1.4s) + 1.6s); }
+.seal .chest.is-drawn :is(.lobes, .dia) { animation-delay: 4s; }
+.seal .chest.is-drawn .lobes { animation-name: sealChest; }
+@keyframes sealChest { 0%, 100% { transform: scale(.96, .95); } 45% { transform: scale(1.04, 1.06); } }
 
 .hero-status {
   position: absolute; z-index: 2; left: -72px; bottom: 36px; width: 262px;
@@ -677,7 +690,7 @@ html[lang="bn"] .ab-areas a { font-size: 14px; line-height: 1.5; }
 @keyframes iconRise { 0%, 100% { transform: scaleY(.4); } 55% { transform: scaleY(1); } }
 @keyframes iconBreathe { 50% { transform: scale(1.1); } }
 /* Off screen, the chest and the icons hold still (site.js toggles .in-view on [data-motion]). */
-.js [data-motion]:not(.in-view) :is(.chest, .icon-live) *, .js [data-motion]:not(.in-view) .ab-seal-spin { animation-play-state: paused; }
+.js [data-motion]:not(.in-view) :is(.chest, .icon-live) *, .js [data-motion]:not(.in-view) :is(.ab-seal-spin, .seal-spin) { animation-play-state: paused; }
 
 .journey { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; }
 .journey::before, .journey::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(168, 131, 74, .3); }
@@ -1479,8 +1492,8 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   html[lang="bn"] .hero-facts span { font-size: 12px; }
   .hero-visual { margin-top: 64px; }
   .seal { left: -14px; top: -30px; width: 96px; height: 96px; }
-  .seal-mark strong { font-size: 19px; }
-  .seal-mark small { font-size: 11px; margin-top: 3px; }
+  .seal .chest :is(.rib, .bone) { stroke-width: 6; }
+  .seal .chest :is(.lobe, .trachea) { stroke-width: 8.5; }
   .ticker-track strong { font-size: 19px; }
   .ticker-track span { font-size: 10.5px; }
   .ticker-track li { gap: 10px; padding-right: 22px; }

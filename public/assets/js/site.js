@@ -62,15 +62,20 @@
   // The chest for the homepage About (svg[data-chest], viewBox 400 x 440): seven pairs of ribs,
   // collarbones and sternum, the lungs with a bronchial tree, the trachea with its rings and air
   // running down it, and the diaphragm. Drawn in by .is-drawn like the lungs above.
+  // data-chest="mini" (the hero seal, about 40px wide): a shorter, bolder tree with bigger tips
+  // and no trachea rings, so it still reads at that size.
   const CHEST_L = 'M156 74C124 80 98 132 90 204C84 258 86 306 98 332C124 344 162 336 186 320C190 272 189 220 185 172C183 128 175 90 156 74Z';
   const CHEST_R = 'M244 74C276 80 302 132 310 204C316 258 314 306 302 332C276 344 240 338 214 320C222 300 230 286 228 268C216 250 212 214 215 172C217 128 225 90 244 74Z';
   function buildChest(svg) {
+    const mini = svg.dataset.chest === 'mini';
     const rnd = seeded(97);
     const branches = []; const tips = [];
-    grow(176, 168, -0.5, 40, 1, 5, branches, tips, rnd);
-    grow(174, 162, -2.25, 24, 2, 5, branches, tips, rnd);
-    grow(224, 168, 0.5, 40, 1, 5, branches, tips, rnd);
-    grow(226, 162, 2.25, 24, 2, 5, branches, tips, rnd);
+    const depth = mini ? 3 : 5; const len = mini ? 54 : 40; const side = mini ? 34 : 24;
+    grow(176, 168, -0.5, len, 1, depth, branches, tips, rnd);
+    grow(174, 162, -2.25, side, 2, depth, branches, tips, rnd);
+    grow(224, 168, 0.5, len, 1, depth, branches, tips, rnd);
+    grow(226, 162, 2.25, side, 2, depth, branches, tips, rnd);
+    const airway = (d) => (mini ? 9 - d * 1.8 : Math.max(0.6, 2.6 - d * 0.42)).toFixed(2);
     const uid = Math.random().toString(36).slice(2, 8);
     let html = `<defs><clipPath id="cc-${uid}"><path d="${CHEST_L}"/><path d="${CHEST_R}"/></clipPath></defs>`;
     for (let i = 0; i < 7; i += 1) {
@@ -80,10 +85,10 @@
     }
     html += '<path class="bone draw" pathLength="1" d="M196 64C176 52 140 52 106 66M204 64C224 52 260 52 294 66"/><path class="bone draw" pathLength="1" d="M194 72Q200 64 206 72V250Q200 260 194 250Z"/>';
     html += `<g class="lobes"><path class="lobe draw" pathLength="1" style="--dl:.1s" d="${CHEST_L}"/><path class="lobe draw" pathLength="1" style="--dl:.25s" d="${CHEST_R}"/><g clip-path="url(#cc-${uid})">`;
-    branches.forEach((b) => { html += `<path class="airway draw" pathLength="1" stroke-width="${Math.max(0.6, 2.6 - b.depth * 0.42).toFixed(2)}" style="--dl:${(0.5 + b.depth * 0.2).toFixed(2)}s" d="${b.d}"/>`; });
-    tips.forEach(([x, y], i) => { html += `<circle class="tip" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" style="--dl:${(1.6 + (i % 3) * 0.3).toFixed(2)}s"/>`; });
+    branches.forEach((b) => { html += `<path class="airway draw" pathLength="1" stroke-width="${airway(b.depth)}" style="--dl:${(0.5 + b.depth * 0.2).toFixed(2)}s" d="${b.d}"/>`; });
+    tips.forEach(([x, y], i) => { html += `<circle class="tip" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${mini ? 7 : 1.9}" style="--dl:${(1.6 + (i % 3) * 0.3).toFixed(2)}s"/>`; });
     html += '</g></g><path class="trachea draw" pathLength="1" d="M192 14V138C189 150 182 160 172 168M208 14V138C211 150 218 160 228 168M196 146Q200 140 204 146"/>';
-    for (let y = 22; y < 136; y += 11) html += `<path class="ring" d="M193 ${y}Q200 ${y + 3.5} 207 ${y}"/>`;
+    if (!mini) for (let y = 22; y < 136; y += 11) html += `<path class="ring" d="M193 ${y}Q200 ${y + 3.5} 207 ${y}"/>`;
     html += '<path class="flow" style="--dl:2s" d="M200 0V140C198 152 188 160 176 168"/><path class="flow" style="--dl:2s;animation-delay:.7s" d="M200 0V140C202 152 212 160 224 168"/>';
     html += '<path class="dia" d="M84 352C130 320 176 324 200 340C224 324 270 320 316 352"/>';
     svg.classList.add('chest');

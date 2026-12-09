@@ -4,15 +4,14 @@
     $nameWords = preg_split('/\s+/u', trim((string) $doctor->name));
     $nameEnd = array_pop($nameWords);
     $nameStart = implode(' ', $nameWords);
-    // Seal: the first fellowship, its full English title running round the edge (like the
-    // abbreviation in the middle; Bangla script breaks apart when spaced round a small ring).
+    // Seal: the first fellowship, its full English title running round the edge (Bangla script
+    // breaks apart when spaced round a small ring) and the breathing chest in the middle.
     $seal = $fellowships->first();
-    $sealAbbr = $seal ? $seal->getTranslation('abbreviation', 'en') : '';
-    [$sealMain, $sealSub] = preg_match('/^(.*?)\s*\((.*)\)$/u', $sealAbbr, $m) ? [$m[1], $m[2]] : [$sealAbbr, ''];
 @endphp
 {{-- "Editorial": the copy and three facts on paper; the portrait as a tall print on a night block
      set off behind it (the lungs drawn in the block, a vertical label down its right edge), with
-     the turning fellowship seal and the live chamber card on its corners. --}}
+     the turning fellowship seal (a breathing chest at its centre) and the live chamber card on
+     its corners. --}}
 <section class="hero" id="top">
     <div class="container hero-grid">
         <div class="hero-copy">
@@ -48,7 +47,7 @@
             @endif
         </div>
 
-        <div class="hero-visual" data-hero-visual>
+        <div class="hero-visual" data-hero-visual data-motion>
             <div class="hero-frame">
                 <div class="hero-block" aria-hidden="true">
                     <svg class="hero-lungs" viewBox="0 0 200 180" data-lungs="big"></svg>
@@ -64,12 +63,12 @@
                     <svg viewBox="0 0 160 160">
                         <defs><path id="seal-path" d="M80 80m-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0"/></defs>
                         <circle class="seal-disc" cx="80" cy="80" r="79"/>
-                        <circle class="seal-ring" cx="80" cy="80" r="44"/>
+                        <circle class="seal-ring" cx="80" cy="80" r="47"/>
                         <g class="seal-spin">
                             <text><textPath href="#seal-path" textLength="372" lengthAdjust="spacing" data-ring="372">{{ mb_strtoupper((string) $seal->getTranslation('title', 'en')) }} ·</textPath></text>
                         </g>
                     </svg>
-                    <span class="seal-mark"><strong>{{ $sealMain }}</strong>@if ($sealSub)<small>{{ $sealSub }}</small>@endif</span>
+                    <svg class="seal-chest" viewBox="70 10 260 352" data-chest="mini"></svg>
                 </div>
             @endif
 

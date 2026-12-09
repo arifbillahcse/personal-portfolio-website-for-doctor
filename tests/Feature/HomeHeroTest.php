@@ -93,7 +93,12 @@ class HomeHeroTest extends TestCase
             ->assertSee('class="hero-block"', false)
             ->assertSee('<span class="hero-rail">Respiratory medicine · Dhaka</span>', false)
             ->assertSee('class="hero-portrait"', false)
-            ->assertDontSee('hero-panel', false);
+            ->assertDontSee('hero-panel', false)
+            // The seal's middle holds the breathing chest (drawn by site.js), not the abbreviation,
+            // and the visual pauses its loops off screen.
+            ->assertSee('<svg class="seal-chest" viewBox="70 10 260 352" data-chest="mini"></svg>', false)
+            ->assertDontSee('seal-mark', false)
+            ->assertSee('<div class="hero-visual" data-hero-visual data-motion>', false);
 
         // In Bangla the rail is translated, while the seal keeps the English title round its ring:
         // Bangla script falls apart when spaced out round a small circle.

@@ -22,7 +22,7 @@ the token names, never raw values.
 | **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | FAQ |
 | **Plate** | Anatomy plate on a night panel: the lung drawing in three rings, labels down both sides with brass leader lines and dots | Services (homepage and services page) |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
-| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Inner-page banner, homepage "What to expect", videos, booking info, footer |
+| **Night panel** | `--night` block with a large curved corner (88–240px radius) | Inner-page banner, videos, booking info, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
 | **Orbit** | Round picture in a brass ring with numbered nodes and a travelling brass arc | Homepage "What to expect" |
 
@@ -95,7 +95,9 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   (English fellowship title in both languages) on the top-left corner, the live
   chamber card on the bottom-left (under the print on phones). The block slides
   out from behind the print as it comes in. Qualification ticker underneath.
-- **What to expect (night, homepage, after the hero):** about one screen tall. Left: the
+- **What to expect (sand, homepage, after the hero):** about one screen tall, on `--sand` with a
+  soft white glow top right and a brass one bottom left, so it reads apart from the night
+  Services plate below. Navy heading and step titles, muted text, brass numbers. Left: the
   heading and lead, then the four steps two by two (one column at 380px and below). Each step
   opens with a brass italic number and a hairline, then a serif title and one or two lines of
   text; below them the green "Request a serial" button and a "View the gallery" text link.
@@ -103,7 +105,7 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   very slowly and a numbered node per step on the ring (kickers such as "Before you come" as
   corner labels from 961px up). site.js walks the active step round the ring every 5.2s: a brass
   arc grows from node 01 to the active node with a glowing head (`--sweep`, a registered
-  property, so it animates), the node fills brass, the picture cross-fades and the matching step
+  property, so it animates), the node fills navy, the picture cross-fades and the matching step
   lights up while the hairline after its number fills (the time left). Pointing at a step turns
   the ring to it; the walk pauses while the pointer is on the ring or focus is in the section,
   stops after three rounds, and stops for good when someone clicks a node. Step one's picture is
@@ -114,8 +116,8 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   labels), steps, button. The orbit is decorative (`aria-hidden`); the list carries the content.
   With reduced motion nothing moves on its own. Text: `site.visit` in both language files.
 - **Services ("Plate"):** on paper, a night panel (`--r-xl`, up to 1320px, wider
-  than the text column so it reads apart from the night "What to expect" above
-  it). On the homepage the eyebrow, title and lead sit centred inside it; on the
+  than the text column), the one dark block between the sand "What to expect"
+  above it and the sand About below. On the homepage the eyebrow, title and lead sit centred inside it; on the
   services page the banner carries them. At the centre the lung drawing in three
   rings (the outer dashed and turning very slowly), with "10 conditions · one
   specialist" under it (`site.services.plate_caption`, Bangla digits in Bangla).

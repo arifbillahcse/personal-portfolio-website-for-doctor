@@ -18,7 +18,7 @@
 <section class="expect" id="what-to-expect">
     <div class="container ex-grid">
         <div class="ex-copy">
-            <div class="section-head on-dark" data-reveal>
+            <div class="section-head" data-reveal>
                 <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.visit.eyebrow') }}</span></p>
                 <h2>{{ __('site.visit.title') }}</h2>
                 <p class="lead">{{ __('site.visit.lead') }}</p>

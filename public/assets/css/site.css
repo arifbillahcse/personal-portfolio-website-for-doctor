@@ -234,7 +234,7 @@ html[lang="bn"] .brand-sub { letter-spacing: 0; text-transform: none; font-size:
   font-variation-settings: "opsz" 144;
 }
 .hero-title .first { display: block; }
-.hero-title em { display: block; font-style: italic; font-weight: 300; color: var(--brass-ink); padding-left: .55em; }
+.hero-title em { display: block; font-style: italic; font-weight: 300; color: var(--brass-ink); }
 html[lang="bn"] .hero-title .pre { letter-spacing: 0; font-size: 18px; }
 html[lang="bn"] .hero-title .name { font-weight: 600; font-size: clamp(42px, 5.6vw, 78px); line-height: 1.18; letter-spacing: 0; }
 html[lang="bn"] .hero-title em { font-style: normal; font-weight: 600; }
@@ -291,8 +291,8 @@ html[lang="bn"] .hero-rail { letter-spacing: .06em; text-transform: none; font-s
 .seal-mark small { margin-top: 5px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 13px; color: var(--brass-ink); }
 
 .hero-status {
-  position: absolute; z-index: 2; left: -72px; bottom: 36px; width: 240px;
-  display: flex; flex-direction: column; gap: 4px; padding: 16px 20px 18px; border-radius: var(--r);
+  position: absolute; z-index: 2; left: -72px; bottom: 36px; width: 262px;
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; border-radius: var(--r);
   background: rgba(255, 255, 255, .97); box-shadow: var(--shadow-md); text-decoration: none; color: inherit;
   transition: transform .4s var(--ease);
 }
@@ -1327,7 +1327,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
 @media (max-width: 1100px) {
   .ab-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ex-orbit { --tk: .8; }
-  .hero-status { left: -44px; width: 220px; }
+  .hero-status { left: -44px; width: 246px; }
   .seal { left: -40px; }
   .page-hero-grid { grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; }
   .ph-arch { height: 320px; }
@@ -1449,7 +1449,6 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .hero-eyebrow { margin-bottom: 22px; }
   .hero-title .pre { font-size: 12px; margin-bottom: 12px; }
   .hero-title .name { font-size: clamp(46px, 13.4vw, 64px); }
-  .hero-title em { padding-left: .3em; }
   html[lang="bn"] .hero-title .name { font-size: clamp(36px, 10.6vw, 48px); }
   .hero-lead { margin-top: 26px; padding-left: 18px; font-size: 16.5px; }
   .hero-cta { margin-top: 32px; gap: 18px; }

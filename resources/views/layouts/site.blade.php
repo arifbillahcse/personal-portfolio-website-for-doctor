@@ -220,15 +220,14 @@
                         $fbPath = strtok(trim((string) parse_url($general->facebook_url, PHP_URL_PATH), '/'), '/');
                         $fbAddress = 'facebook.com'.($fbPath && ! str_ends_with($fbPath, '.php') ? '/'.$fbPath : '');
                     @endphp
-                    {{-- A small Facebook page preview: browser bar, cover with the lung engraving, portrait in a
-                         turning ring with the Facebook badge, name, Follow button. --}}
+                    {{-- A small Facebook page preview: browser bar, portrait in a turning ring with the Facebook
+                         badge, name, Follow button. --}}
                     <div class="fb-wrap">
                         <a class="fb-card" href="{{ $general->facebook_url }}" target="_blank" rel="noopener">
                             <span class="fb-bar" aria-hidden="true">
                                 <span class="fb-dots"><i></i><i></i><i></i></span>
                                 <span class="fb-url"><svg viewBox="0 0 24 24"><rect x="5.5" y="11" width="13" height="9.5" rx="2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><span>{{ $fbAddress }}</span></span>
                             </span>
-                            <span class="fb-cover" aria-hidden="true"><svg class="fb-lungs" viewBox="0 0 200 180" data-lungs="mini"></svg></span>
                             <span class="fb-body">
                                 <span class="fb-ava">
                                     <img src="{{ $doctor->portraitUrl('thumb') }}" alt="" width="72" height="72" loading="lazy" decoding="async">

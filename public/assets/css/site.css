@@ -922,8 +922,7 @@ html[lang="bn"] .site-footer h2 { letter-spacing: 0; text-transform: none; font-
 .site-footer a { color: rgba(255, 255, 255, .78); text-decoration: none; transition: color .2s; }
 .site-footer a:hover { color: #fff; }
 .site-footer .btn-green { color: #fff; }
-/* Follow: a small Facebook page preview. A browser bar with the page's address, the portrait in a
-   turning blue-and-brass ring, and a Follow button that sends up a like
+/* Follow: a small Facebook page preview. The portrait in a turning blue-and-brass ring, the name, and a Follow button that sends up a like
    and a heart on hover. An offset brass outline sits behind it, like the About portrait. */
 .fb-wrap { position: relative; max-width: 300px; margin: 0 12px 30px 0; }
 .fb-wrap::before { content: ""; position: absolute; inset: 0; border: 1px solid rgba(216, 188, 134, .45); border-radius: 18px; transform: translate(12px, 12px); transition: transform .45s var(--ease), border-color .45s; }
@@ -931,14 +930,7 @@ html[lang="bn"] .site-footer h2 { letter-spacing: 0; text-transform: none; font-
 .site-footer .fb-card { position: relative; z-index: 1; display: block; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); border-radius: 18px; background: var(--night-2); color: #fff; box-shadow: 0 20px 44px rgba(0, 0, 0, .28); transition: transform .45s var(--ease), box-shadow .45s; }
 .site-footer .fb-card:hover { color: #fff; transform: translate(-3px, -3px); box-shadow: 0 28px 56px rgba(0, 0, 0, .4); }
 .site-footer .fb-card:focus-visible { outline-color: var(--brass-light); border-radius: 18px; }
-.fb-bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: rgba(0, 0, 0, .22); border-bottom: 1px solid rgba(255, 255, 255, .06); }
-.fb-dots { display: flex; gap: 4px; flex: none; }
-.fb-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
-.fb-dots i:first-child { background: var(--brass-light); }
-.fb-url { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, .07); font-size: 11px; line-height: 1.4; color: rgba(255, 255, 255, .62); }
-.fb-url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fb-url svg { flex: none; width: 11px; height: 11px; fill: none; stroke: var(--brass-light); stroke-width: 2; }
-.fb-body { display: grid; justify-items: start; padding: 18px 16px 16px; }
+.fb-body { display: grid; justify-items: start; padding: 20px 16px 16px; }
 .fb-ava { position: relative; width: 78px; height: 78px; padding: 3px; border-radius: 50%; }
 /* The ring: Facebook blue to brass, turning slowly. */
 .fb-ava::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #0866FF, var(--brass-light), #0866FF 55%, var(--brass-light) 80%, #0866FF); animation: fbRing 9s linear infinite; }

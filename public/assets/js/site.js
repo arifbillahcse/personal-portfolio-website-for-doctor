@@ -225,36 +225,6 @@
       btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
     });
   }
-  $$('.svc-stage-icon :is(path, circle, rect, line, polyline, ellipse)').forEach((p) => p.setAttribute('pathLength', '1'));
-
-  /* ---------- 7b. Services index: the arch panel previews the row in focus ---------- */
-  const svc = $('[data-svc]');
-  if (svc) {
-    const rows = $$('.svc-row', svc);
-    const icons = $$('.svc-stage-icon > span', svc);
-    const num = $('[data-stage-num]', svc);
-    const title = $('[data-stage-title]', svc);
-    const text = $('[data-stage-text]', svc);
-    const stage = $('.svc-stage', svc);
-    let current = 0;
-    const show = (i) => {
-      if (i === current) return;
-      current = i;
-      rows.forEach((r, k) => r.classList.toggle('is-active', k === i));
-      icons.forEach((ic, k) => ic.classList.toggle('is-active', k === i));
-      num.textContent = $('.svc-num', rows[i]).textContent;
-      title.textContent = $('.svc-title', rows[i]).textContent;
-      text.textContent = $('.svc-sum', rows[i]).textContent;
-      stage.classList.remove('is-swapping');
-      void stage.offsetWidth; // restart the fade
-      stage.classList.add('is-swapping');
-    };
-    rows.forEach((r, i) => {
-      r.addEventListener('pointerenter', () => show(i));
-      r.addEventListener('focus', () => show(i));
-    });
-  }
-
   /* ---------- 7b2. Your visit: walk the active step round the orbit ---------- */
   const orbit = $('[data-orbit]');
   if (orbit) {

@@ -1,38 +1,47 @@
-{{-- Services as an index: a numbered list of links, and (from tablet up) a
-     sticky arch panel that previews the row under the pointer or focus.
-     Params: $services, $headingTag (default h3; h2 when the page has no section heading) --}}
+{{-- Services as an anatomy plate ("Plate"): a night panel with the lungs drawn in rings at the
+     centre and the services labelled down both sides (the first half left, the rest right), each
+     label with its icon, number, title and summary, and a brass leader line pointing in. Below
+     960px the lungs sit on top and the labels form one list (two columns on tablets).
+     Params: $services, $headingTag (default h3; h2 when the page has no section heading),
+             $withHead (the eyebrow, title and lead inside the panel: the homepage) --}}
 @php
     $tag = $headingTag ?? 'h3';
-    $first = $services->first();
     $num = fn (int $n) => local_digits(str_pad((string) $n, 2, '0', STR_PAD_LEFT));
+    $sides = $services->values()->chunk((int) ceil($services->count() / 2));
 @endphp
-@if ($first)
-    <div class="svc-index" data-svc>
-        <div class="svc-stage" aria-hidden="true">
-            <svg class="svc-stage-lungs" viewBox="0 0 200 180" data-lungs="big"></svg>
-            <div class="svc-stage-icon">
-                @foreach ($services as $service)
-                    <span class="{{ $loop->first ? 'is-active' : '' }}"><x-service-icon :name="$service->icon" /></span>
-                @endforeach
+@if ($services->isNotEmpty())
+    <div class="svc-plate">
+        @if ($withHead ?? false)
+            <div class="section-head on-dark svc-head" data-reveal>
+                <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.services.eyebrow') }}</span></p>
+                <h2>{{ __('site.services.title') }}</h2>
+                <p class="lead">{{ __('site.services.lead') }}</p>
             </div>
-            <p class="svc-stage-num"><span data-stage-num>{{ $num(1) }}</span> / {{ $num($services->count()) }}</p>
-            <p class="svc-stage-title" data-stage-title>{{ $first->title }}</p>
-            <p class="svc-stage-text" data-stage-text>{{ $first->summary }}</p>
-        </div>
-
-        <ol class="svc-list" data-stagger>
-            @foreach ($services as $service)
-                <li>
-                    <a class="svc-row {{ $loop->first ? 'is-active' : '' }}" href="{{ localized_route('services.show', ['slug' => $service->slug]) }}" data-index="{{ $loop->index }}">
-                        <span class="svc-num" aria-hidden="true">{{ $num($loop->iteration) }}</span>
-                        <span class="svc-body">
-                            <{{ $tag }} class="svc-title">{{ $service->title }}</{{ $tag }}>
-                            <span class="svc-sum">{{ $service->summary }}</span>
-                        </span>
-                        <span class="svc-go" aria-hidden="true"><x-ui-icon name="arrow" /></span>
-                    </a>
-                </li>
+        @endif
+        <div class="svc-board">
+            @foreach ($sides as $side)
+                <ol class="svc-col {{ $loop->first ? 'is-left' : 'is-right' }}" start="{{ $side->keys()->first() + 1 }}" data-stagger>
+                    @foreach ($side as $i => $service)
+                        <li>
+                            <a class="svc-item" href="{{ localized_route('services.show', ['slug' => $service->slug]) }}">
+                                <span class="svc-chip" aria-hidden="true"><x-service-icon :name="$service->icon" /></span>
+                                <span class="svc-text">
+                                    <span class="svc-num" aria-hidden="true">{{ $num($i + 1) }}</span>
+                                    <{{ $tag }} class="svc-title">{{ $service->title }}</{{ $tag }}>
+                                    <span class="svc-sum">{{ $service->summary }}</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
+                @if ($loop->first)
+                    <div class="svc-heart" aria-hidden="true">
+                        <span class="svc-ring"></span><span class="svc-ring"></span><span class="svc-ring"></span>
+                        <svg class="svc-lungs" viewBox="0 0 200 180" data-lungs="big"></svg>
+                        <span class="svc-cap">{{ __('site.services.plate_caption', ['count' => local_digits((string) $services->count())]) }}</span>
+                    </div>
+                @endif
             @endforeach
-        </ol>
+        </div>
     </div>
 @endif

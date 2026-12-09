@@ -9,10 +9,8 @@
         'lead' => __('site.services.lead'),
         'crumbs' => [__('site.nav.services') => null],
     ])
-    <section class="services page-section">
-        <div class="container">
-            @include('site.partials.services-grid', ['headingTag' => 'h2'])
-        </div>
+    <section class="services">
+        @include('site.partials.services-grid', ['headingTag' => 'h2'])
     </section>
     @include('site.partials.appointment')
 @endsection

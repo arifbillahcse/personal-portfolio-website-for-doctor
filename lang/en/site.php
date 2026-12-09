@@ -97,6 +97,8 @@ return [
         'eyebrow' => 'Services',
         'title' => 'Conditions treated & consultation',
         'lead' => 'Focused care for the lungs and airways, together with general internal medicine.',
+        // Under the lungs at the centre of the services plate.
+        'plate_caption' => ':count conditions · one specialist',
         'symptoms' => 'Common symptoms',
         'cta_title' => 'Need a consultation?',
         'cta_text' => 'Request a serial online or call the chamber.',

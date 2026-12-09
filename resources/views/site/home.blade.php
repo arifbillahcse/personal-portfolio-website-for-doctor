@@ -11,18 +11,9 @@
     @include('site.partials.hero')
     @include('site.partials.visit')
 
-    {{-- Services --}}
+    {{-- Services: the anatomy plate, with its heading inside the night panel. --}}
     <section class="services" id="services">
-        <div class="container">
-            <div class="split-head">
-                <div class="section-head" data-reveal>
-                    <p class="eyebrow"><span class="breath-dot"></span><span>{{ __('site.services.eyebrow') }}</span></p>
-                    <h2>{{ __('site.services.title') }}</h2>
-                </div>
-                <p class="lead" data-reveal style="--d:.15s">{{ __('site.services.lead') }}</p>
-            </div>
-            @include('site.partials.services-grid', ['services' => $featuredServices])
-        </div>
+        @include('site.partials.services-grid', ['services' => $featuredServices, 'withHead' => true])
     </section>
 
     {{-- About, "Breath": the intro and qualifications beside a drawing of the chest (ribs, lungs

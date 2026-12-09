@@ -16,10 +16,11 @@ the token names, never raw values.
 
 | Shape | What it is | Where |
 |---|---|---|
-| **Arch** | Rounded top, soft bottom (`--arch`) | Services preview panel, inner-page banner |
+| **Arch** | Rounded top, soft bottom (`--arch`) | Inner-page banner |
 | **Print on a block** | Tall `--r-lg` portrait with a night block set off down-right behind it, a vertical brass label down the block's edge | Hero portrait |
 | **Seal** | Round brass-ringed badge with text around it, slowly turning | Hero portrait (fellowship), inner-page banner (specialty) |
-| **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | Services, FAQ |
+| **Hairline index** | Numbered rows (01, 02 …) on hairlines, no boxes | FAQ |
+| **Plate** | Anatomy plate on a night panel: the lung drawing in three rings, labels down both sides with brass leader lines and dots | Services (homepage and services page) |
 | **Ticker** | Slow horizontal band of qualifications (abbreviation + full title) | Under the hero |
 | **Night panel** | `--night` block with a large curved corner (88–240px radius) | Inner-page banner, homepage "What to expect", videos, booking info, footer |
 | **Visit pass** | Details and live map joined by a dashed, notched seam | Chamber |
@@ -112,8 +113,19 @@ generated in `site.js`, draw themselves in on reveal and breathe.
   pop in one by one. Below 960px it is one column: heading, orbit (400px, 300px on phones, no
   labels), steps, button. The orbit is decorative (`aria-hidden`); the list carries the content.
   With reduced motion nothing moves on its own. Text: `site.visit` in both language files.
-- **Services:** numbered index of links; from tablet up a sticky arch panel
-  previews the row under the pointer or keyboard focus (icon, number, summary).
+- **Services ("Plate"):** on paper, a night panel (`--r-xl`, up to 1320px, wider
+  than the text column so it reads apart from the night "What to expect" above
+  it). On the homepage the eyebrow, title and lead sit centred inside it; on the
+  services page the banner carries them. At the centre the lung drawing in three
+  rings (the outer dashed and turning very slowly), with "10 conditions · one
+  specialist" under it (`site.services.plate_caption`, Bangla digits in Bangla).
+  The services run down both sides, the larger half on the left (one list each,
+  numbering carried on): icon in a brass ring, number, title, summary, and a
+  brass leader line ending in a dot that points in. Hover or focus fills the
+  ring brass, turns the title brass and makes the dot glow; the labels slide in
+  from their side. Below 960px the lungs sit on top (300px, 240px on phones)
+  and the labels form two columns on tablets and one on phones, with hairlines
+  and no leader lines.
 - **About ("Breath", on sand):** left, the eyebrow, the title with the last two
   words in brass italic (colour only in Bangla), the standfirst (first paragraph
   of the bio), the qualifications as pill chips (degrees then fellowships, the

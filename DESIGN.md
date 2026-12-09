@@ -152,8 +152,8 @@ at that size.
   by `aspect-ratio: 585 / 610`, so everything inside is sized in percentages and
   scales together): the About photo, big, in a rounded frame (`--r-xl`, a sand
   gap and a brass ring; 84% x 90% of the box, about 483 x 540 on desktop and
-  300 x 336 on a 390px phone). On its top-right corner sits the seal (40% of the
-  box's width): a sand disc whose ring of brass text ("Respiratory medicine •
+  300 x 336 on a 390px phone). On its top-right corner sits the seal (34% of the
+  box's width, about 196px on desktop; 36% on phones, about 129px at 390px): a sand disc whose ring of brass text ("Respiratory medicine •
   Chest specialist", twice round in Bangla) turns slowly around the chest drawing,
   drawn in heavier brass lines at this size. The text is fitted to its circle by
   `site.js` (`textPath[data-ring]`) once the fonts load, so neither language ends

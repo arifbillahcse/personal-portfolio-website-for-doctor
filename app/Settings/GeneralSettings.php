@@ -13,6 +13,9 @@ class GeneralSettings extends Settings
 
     public ?string $secondary_phone;
 
+    /** @var list<string> Landline numbers for serials, digits only, e.g. "02226666814". */
+    public array $landline_phones;
+
     public ?string $whatsapp_number;
 
     public ?string $public_email;

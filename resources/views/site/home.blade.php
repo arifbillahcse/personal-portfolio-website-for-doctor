@@ -92,6 +92,8 @@
         </div>
     </section>
 
+    @include('site.partials.honours')
+
     {{-- Chamber --}}
     @foreach ($chambers as $chamber)
         <section class="chamber" @if ($loop->first) id="chamber" @endif>

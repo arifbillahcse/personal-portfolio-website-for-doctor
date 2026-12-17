@@ -654,9 +654,11 @@
     btn.replaceWith(frame);
   }));
 
-  /* ---------- 10b. Gallery lightbox (native <dialog>, keyboard + swipe) ---------- */
+  /* ---------- 10b. Gallery lightbox (native <dialog>, keyboard + swipe) ----------
+     Every [data-full] item inside a [data-gallery] on the page, in page order. Items can be links
+     to the full image, so the photo still opens without JS. */
   const lightbox = $('[data-lightbox]');
-  const galleryItems = $$('[data-gallery] .gallery-item');
+  const galleryItems = $$('[data-gallery] [data-full]');
   if (lightbox && galleryItems.length && typeof lightbox.showModal === 'function') {
     const img = $('[data-lightbox-img]', lightbox);
     const cap = $('[data-lightbox-caption]', lightbox);
@@ -671,7 +673,7 @@
       cap.textContent = item.dataset.caption || '';
       counter.textContent = fill(fill(lightbox.dataset.counter, { n: digits(index + 1) }), { total: digits(galleryItems.length) });
     };
-    galleryItems.forEach((item, i) => item.addEventListener('click', () => { opener = item; show(i); lightbox.showModal(); }));
+    galleryItems.forEach((item, i) => item.addEventListener('click', (e) => { e.preventDefault(); opener = item; show(i); lightbox.showModal(); }));
     $('[data-lightbox-close]', lightbox).addEventListener('click', () => lightbox.close());
     $('[data-lightbox-prev]', lightbox).addEventListener('click', () => show(index - 1));
     $('[data-lightbox-next]', lightbox).addEventListener('click', () => show(index + 1));
@@ -690,6 +692,49 @@
       startX = null;
     });
   }
+
+  /* ---------- 10c. Honours stage: the row in focus brings its photo to the stage ---------- */
+  $$('[data-honours]').forEach((root) => {
+    const stage = $('.hon-stage', root);
+    const rows = $$('.hon-row', root);
+    if (!stage || !rows.length) return;
+    const img = $('[data-honours-img]', stage);
+    const bg = $('[data-honours-bg]', stage);
+    const mark = $('[data-honours-mark]', stage);
+    const title = $('[data-honours-title]', stage);
+    const note = $('[data-honours-note]', stage);
+    let active = rows.find((r) => r.classList.contains('is-active')) || rows[0];
+    let timer = null;
+
+    const activate = (row) => {
+      if (row === active) return;
+      active.classList.toggle('is-active', false);
+      row.classList.toggle('is-active', true);
+      active = row;
+      clearTimeout(timer);
+      stage.classList.toggle('is-swapping', true);
+      // Swap once the old photo has faded (at once with reduced motion), show the new one when decoded.
+      timer = setTimeout(() => {
+        const d = row.dataset;
+        img.srcset = d.srcset;
+        img.src = d.src;
+        img.alt = d.caption || '';
+        bg.src = d.src;
+        mark.textContent = d.mark || '';
+        title.textContent = d.title || '';
+        note.textContent = d.note || '';
+        const reveal = () => { if (active === row) stage.classList.toggle('is-swapping', false); };
+        (img.decode ? img.decode() : Promise.resolve()).then(reveal, reveal);
+      }, reduceMotion ? 0 : 220);
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener('mouseenter', () => activate(row));
+      row.addEventListener('focus', () => activate(row));
+    });
+    // The stage opens the lightbox at the photo it shows.
+    $('[data-honours-open]', stage).addEventListener('click', () => active.click());
+  });
 
   /* ---------- 11. Appointment form helpers (server validates too) ---------- */
   const form = $('[data-form]');

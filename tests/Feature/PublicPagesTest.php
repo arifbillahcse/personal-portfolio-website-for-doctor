@@ -41,7 +41,7 @@ class PublicPagesTest extends TestCase
         $this->get($url)
             ->assertOk()
             ->assertSee('<html lang="'.$locale.'">', false)
-            ->assertSee($locale === 'bn' ? 'এ.কে.এম মোস্তফা হোসেন' : 'A.K.M. Mostafa Hossain');
+            ->assertSee($locale === 'bn' ? 'এ.কে.এম মোস্তফা হোসেন' : 'A.K.M. Mustafa Hussain');
     }
 
     public function test_service_page_links_to_its_translation(): void

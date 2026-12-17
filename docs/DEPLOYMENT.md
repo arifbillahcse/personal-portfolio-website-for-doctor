@@ -67,7 +67,7 @@ use a read-only deploy key for `git clone`.
 ### `.env` for production
 
 ```dotenv
-APP_NAME="Prof. Dr. A.K.M. Mostafa Hossain"
+APP_NAME="Prof. Dr. A.K.M. Mustafa Hussain"
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://your-domain.com

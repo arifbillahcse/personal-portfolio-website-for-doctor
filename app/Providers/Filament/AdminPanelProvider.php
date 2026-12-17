@@ -35,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->profile(isSimple: false)
             ->passwordReset()
-            ->brandName('Dr. Mostafa Hossain — Admin')
+            ->brandName('Dr. Mustafa Hussain — Admin')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->favicon(asset('icons/icon.svg'))
             ->colors([

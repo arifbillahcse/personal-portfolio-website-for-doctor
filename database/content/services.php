@@ -15,7 +15,7 @@
 */
 
 $seoDescription = fn (string $en, string $bn) => [
-    'en' => $en.' in Dhaka by Prof. Dr. A.K.M. Mostafa Hossain, chest specialist, former Director of NIDCH.',
+    'en' => $en.' in Dhaka by Prof. Dr. A.K.M. Mustafa Hussain, chest specialist, former Director of NIDCH.',
     'bn' => $bn.' — অধ্যাপক ডাঃ এ.কে.এম মোস্তফা হোসেন, বক্ষব্যাধি বিশেষজ্ঞ, NIDCH-এর প্রাক্তন পরিচালক।',
 ];
 

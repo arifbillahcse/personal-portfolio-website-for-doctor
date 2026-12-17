@@ -52,7 +52,7 @@ class SeoTest extends TestCase
         $physician = $this->ofType($nodes, 'Physician');
 
         $this->assertNotNull($this->ofType($nodes, 'WebSite'));
-        $this->assertSame('Prof. Dr. A.K.M. Mostafa Hossain', $physician['name']);
+        $this->assertSame('Prof. Dr. A.K.M. Mustafa Hussain', $physician['name']);
         $this->assertSame('+8801790118855', $physician['telephone']);
         $this->assertSame('Pulmonary', $physician['medicalSpecialty']);
         $this->assertSame(['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], $physician['openingHoursSpecification'][0]['dayOfWeek']);
@@ -73,7 +73,7 @@ class SeoTest extends TestCase
         Service::where('slug', 'asthma')->update(['reviewed_at' => '2026-12-01']);
         $response = $this->get('/services/asthma');
         $this->assertSame('2026-12-01', $this->ofType($this->schema($response), 'MedicalWebPage')['lastReviewed']);
-        $response->assertSee('Medically reviewed by Prof. Dr. A.K.M. Mostafa Hossain on 1 December 2026');
+        $response->assertSee('Medically reviewed by Prof. Dr. A.K.M. Mustafa Hussain on 1 December 2026');
     }
 
     public function test_faq_and_video_schema(): void
@@ -99,7 +99,8 @@ class SeoTest extends TestCase
         $this->get('/about')->assertDontSee('noindex', false)->assertSee('<link rel="canonical" href="'.url('/about').'">', false);
         // Empty listing pages stay out of the index but links are followed.
         $this->get('/videos')->assertSee('content="noindex, follow"', false);
-        $this->get('/gallery')->assertSee('content="noindex, follow"', false);
+        // The gallery always has the honours photos, so it is indexed.
+        $this->get('/gallery')->assertDontSee('noindex', false);
     }
 
     public function test_robots_txt_follows_the_indexing_switch(): void

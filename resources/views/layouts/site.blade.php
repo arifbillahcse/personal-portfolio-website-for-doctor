@@ -210,6 +210,13 @@
                     @foreach ($phones as $phone)
                         <li><a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::format($phone, $locale) }}</a></li>
                     @endforeach
+                    @if ($landlines)
+                        <li class="footer-land">
+                            @foreach ($landlines as $phone)
+                                <a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::formatLandline($phone, $locale) }}</a>
+                            @endforeach
+                        </li>
+                    @endif
                 </ul>
             </div>
             <div class="footer-follow">

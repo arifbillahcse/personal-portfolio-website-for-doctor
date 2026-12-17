@@ -51,6 +51,7 @@ return [
     ],
 
     'hero' => [
+        'years' => 'Years of experience',
         // The vertical label on the night block behind the hero portrait.
         'rail' => 'Respiratory medicine · Dhaka',
         'lung_title' => 'Breathe easier',
@@ -149,7 +150,7 @@ return [
         'career' => 'Career',
         'seeing_patients' => 'Seeing patients :hours.',
         'registration' => 'BMDC registration no. :number',
-        'years' => 'years of practice',
+        'years' => 'years of experience',
         'expertise' => 'Areas of expertise',
         'seal' => 'Respiratory medicine • Chest specialist • ',
     ],
@@ -213,7 +214,7 @@ return [
         'eyebrow' => 'Gallery',
         'title' => 'Photo gallery',
         'lead' => 'Conferences, talks, training and moments from the chamber.',
-        'empty' => 'Photos will be added soon.',
+        'more' => 'More photos',
         'open' => 'Open photo: :caption',
         'photo' => 'Photo :n',
         'close' => 'Close',
@@ -224,11 +225,24 @@ return [
 
     'review_summary' => ':average out of 5 from :count rated reviews',
 
+    'honours' => [
+        'eyebrow' => 'Honours & recognition',
+        'title' => 'Honoured at home, recognised abroad',
+        'lead' => 'Fellowships of the Royal College of Physicians of Edinburgh and the American College of Chest Physicians, and awards in Bangladesh for service to medicine.',
+        'all_photos' => 'See all photos',
+        'enlarge' => 'Enlarge this photo',
+    ],
+
+    'call' => [
+        'title' => 'Call for serial & appointment',
+        'mobile' => 'Mobile',
+        'landline' => 'Telephone',
+    ],
+
     'appointment' => [
         'eyebrow' => 'Appointment',
         'title' => 'Request a serial',
         'lead' => 'Send your details and our team will call you to confirm your serial number.',
-        'or_call' => 'Or call directly',
         'form_title' => 'Your details',
         'steps' => [
             ['title' => 'Send the request', 'text' => 'Fill in the short form with the patient’s name, phone number and preferred day.'],

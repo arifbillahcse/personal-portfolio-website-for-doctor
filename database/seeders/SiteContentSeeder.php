@@ -38,16 +38,19 @@ class SiteContentSeeder extends Seeder
 
         DoctorProfile::create([
             'title_prefix' => ['en' => 'Prof. Dr.', 'bn' => 'অধ্যাপক ডাঃ'],
-            'name' => ['en' => 'A.K.M. Mostafa Hossain', 'bn' => 'এ.কে.এম মোস্তফা হোসেন'],
-            'specialty' => ['en' => 'Chest, Asthma & Medicine Specialist', 'bn' => 'বক্ষব্যাধি, অ্যাজমা ও মেডিসিন বিশেষজ্ঞ'],
+            'name' => ['en' => 'A.K.M. Mustafa Hussain', 'bn' => 'এ.কে.এম মোস্তফা হোসেন'],
+            'specialty' => ['en' => 'Chest, Asthma, Respiratory Medicine & TB Specialist', 'bn' => 'বক্ষব্যাধি, অ্যাজমা, রেসপিরেটরি মেডিসিন ও যক্ষ্মা (টিবি) বিশেষজ্ঞ'],
             'short_bio' => [
                 'en' => 'Senior specialist in respiratory (chest) medicine. Former Director of the National Institute of Diseases of Chest & Hospital (NIDCH), Dhaka.',
                 'bn' => 'অভিজ্ঞ বক্ষব্যাধি (রেসপিরেটরি মেডিসিন) বিশেষজ্ঞ। জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল, ঢাকার প্রাক্তন পরিচালক।',
             ],
             'bio' => [
-                'en' => '<p>Prof. Dr. A.K.M. Mostafa Hossain is a senior specialist in respiratory (chest) medicine. Prof. Hossain has served as Director of the National Institute of Diseases of Chest &amp; Hospital (NIDCH) and as Head of the Department of Respiratory Medicine at Dhaka Medical College &amp; Hospital.</p><p>Alongside medical training in Bangladesh, Prof. Hossain holds fellowships from the Royal College of Physicians of Edinburgh, the American College of Chest Physicians and the World Health Organization.</p>',
+                'en' => '<p>Prof. Dr. A.K.M. Mustafa Hussain is a senior specialist in respiratory (chest) medicine. Prof. Hussain has served as Director of the National Institute of Diseases of Chest &amp; Hospital (NIDCH) and as Head of the Department of Respiratory Medicine at Dhaka Medical College &amp; Hospital.</p><p>Alongside medical training in Bangladesh, Prof. Hussain holds fellowships from the Royal College of Physicians of Edinburgh, the American College of Chest Physicians and the World Health Organization.</p>',
                 'bn' => '<p>অধ্যাপক ডাঃ এ.কে.এম মোস্তফা হোসেন একজন অভিজ্ঞ বক্ষব্যাধি (রেসপিরেটরি মেডিসিন) বিশেষজ্ঞ। তিনি জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতালের (NIDCH) পরিচালক এবং ঢাকা মেডিকেল কলেজ ও হাসপাতালের রেসপিরেটরি মেডিসিন বিভাগের প্রধান হিসেবে দায়িত্ব পালন করেছেন।</p><p>দেশে চিকিৎসা শিক্ষার পাশাপাশি তিনি রয়্যাল কলেজ অব ফিজিশিয়ানস অব এডিনবরা, আমেরিকান কলেজ অব চেস্ট ফিজিশিয়ানস এবং বিশ্ব স্বাস্থ্য সংস্থা থেকে ফেলোশিপ অর্জন করেছেন।</p>',
             ],
+            'registration_number' => 'A-9188',
+            // "45+ years of experience" in 2026.
+            'practice_since_year' => 1981,
         ]);
     }
 
@@ -59,11 +62,11 @@ class SiteContentSeeder extends Seeder
 
         $rows = [
             [QualificationType::Degree, ['en' => 'MBBS', 'bn' => 'এমবিবিএস'], ['en' => 'Bachelor of Medicine, Bachelor of Surgery', 'bn' => 'ব্যাচেলর অব মেডিসিন অ্যান্ড ব্যাচেলর অব সার্জারি'], null, null],
-            [QualificationType::Degree, ['en' => 'DTCD', 'bn' => 'ডিটিসিডি'], ['en' => 'Diploma in Tuberculosis & Chest Diseases', 'bn' => 'ডিপ্লোমা ইন টিউবারকিউলোসিস অ্যান্ড চেস্ট ডিজিজেস'], null, null],
+            [QualificationType::Degree, ['en' => 'DTCD (DU)', 'bn' => 'ডিটিসিডি (ঢাবি)'], ['en' => 'Diploma in Tuberculosis & Chest Diseases', 'bn' => 'ডিপ্লোমা ইন টিউবারকিউলোসিস অ্যান্ড চেস্ট ডিজিজেস'], ['en' => 'University of Dhaka', 'bn' => 'ঢাকা বিশ্ববিদ্যালয়'], ['en' => 'Dhaka', 'bn' => 'ঢাকা']],
             [QualificationType::Degree, ['en' => 'MD (Chest)', 'bn' => 'এমডি (চেস্ট)'], ['en' => 'Doctor of Medicine in Chest Diseases', 'bn' => 'ডক্টর অব মেডিসিন (বক্ষব্যাধি)'], null, null],
             [QualificationType::Fellowship, ['en' => 'FRCP (Edin)', 'bn' => 'এফআরসিপি (এডিন)'], ['en' => 'Fellow of the Royal College of Physicians of Edinburgh', 'bn' => 'ফেলো, রয়্যাল কলেজ অব ফিজিশিয়ানস অব এডিনবরা'], ['en' => 'Royal College of Physicians of Edinburgh', 'bn' => 'রয়্যাল কলেজ অব ফিজিশিয়ানস অব এডিনবরা'], ['en' => 'Edinburgh, UK', 'bn' => 'এডিনবরা, যুক্তরাজ্য']],
             [QualificationType::Fellowship, ['en' => 'FCCP (USA)', 'bn' => 'এফসিসিপি (আমেরিকা)'], ['en' => 'Fellow of the American College of Chest Physicians', 'bn' => 'ফেলো, আমেরিকান কলেজ অব চেস্ট ফিজিশিয়ানস'], ['en' => 'American College of Chest Physicians', 'bn' => 'আমেরিকান কলেজ অব চেস্ট ফিজিশিয়ানস'], ['en' => 'United States', 'bn' => 'যুক্তরাষ্ট্র']],
-            [QualificationType::Fellowship, ['en' => 'FWHO (Bangkok)', 'bn' => 'এফডব্লিউএইচও (ব্যাংকক)'], ['en' => 'World Health Organization Fellowship', 'bn' => 'বিশ্ব স্বাস্থ্য সংস্থা (WHO) ফেলোশিপ'], ['en' => 'World Health Organization', 'bn' => 'বিশ্ব স্বাস্থ্য সংস্থা'], ['en' => 'Bangkok, Thailand', 'bn' => 'ব্যাংকক, থাইল্যান্ড']],
+            [QualificationType::Fellowship, ['en' => 'Fellow-WHO (Bangkok)', 'bn' => 'ফেলো-ডব্লিউএইচও (ব্যাংকক)'], ['en' => 'World Health Organization Fellowship', 'bn' => 'বিশ্ব স্বাস্থ্য সংস্থা (WHO) ফেলোশিপ'], ['en' => 'World Health Organization', 'bn' => 'বিশ্ব স্বাস্থ্য সংস্থা'], ['en' => 'Bangkok, Thailand', 'bn' => 'ব্যাংকক, থাইল্যান্ড']],
         ];
 
         foreach ($rows as $i => [$type, $abbr, $title, $body, $location]) {
@@ -84,8 +87,7 @@ class SiteContentSeeder extends Seeder
             return;
         }
 
-        // Wording follows the flyer. Whether the DMCH post is current or
-        // former is still to be confirmed with the client.
+        // Wording follows the flyer; the client confirmed both posts are former (17 Dec 2026).
         Position::create([
             'title' => ['en' => 'Director (former)', 'bn' => 'পরিচালক (প্রাক্তন)'],
             'institution' => ['en' => 'National Institute of Diseases of Chest & Hospital (NIDCH), Dhaka', 'bn' => 'জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল, ঢাকা'],
@@ -95,7 +97,7 @@ class SiteContentSeeder extends Seeder
         ]);
 
         Position::create([
-            'title' => ['en' => 'Head of Department, Respiratory Medicine', 'bn' => 'বিভাগীয় প্রধান, রেসপিরেটরি মেডিসিন (বক্ষব্যাধি মেডিসিন)'],
+            'title' => ['en' => 'Head of Department (former), Respiratory Medicine', 'bn' => 'বিভাগীয় প্রধান (প্রাক্তন), রেসপিরেটরি মেডিসিন (বক্ষব্যাধি মেডিসিন)'],
             'institution' => ['en' => 'Dhaka Medical College & Hospital, Dhaka', 'bn' => 'ঢাকা মেডিকেল কলেজ ও হাসপাতাল, ঢাকা'],
             'is_current' => false,
             'is_highlighted' => true,

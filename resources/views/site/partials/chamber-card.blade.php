@@ -41,6 +41,17 @@
                 @endforeach
             </div>
         @endif
+        {{-- The site's landlines belong to the main chamber. --}}
+        @if ($landlines && $chamber->is($mainChamber))
+            <div class="ch-land">
+                <span>{{ __('site.call.landline') }}</span>
+                <ul>
+                    @foreach ($landlines as $phone)
+                        <li><a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::formatLandline($phone, $locale) }}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         <div class="cta-row">
             @if ($chamber->phones)

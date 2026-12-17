@@ -184,11 +184,24 @@ at that size.
   gets `.in-view` from site.js) and stand still under reduced motion.
   The photo is the admin's "About" upload, else the bundled
   `assets/img/about-photo.webp`.
+- **Honours & recognition (night, homepage before the chamber; About before the
+  career):** split head (title with the last two words in brass italic, lead and a
+  "See all photos" link on the right). Left, a stage: the active photo contained on
+  a blurred, darkened copy of itself, an inset brass hairline, and the mark (FRCP,
+  2012…) with the title and place in a caption over a dark gradient. Right, a ruled
+  roll of seven honours (mark in brass italic, title, place, small thumb); hover or
+  focus swaps the stage with a short fade, the active row gets a brass left rule.
+  The stage opens the lightbox. Below 960px the stage hides and the roll becomes a
+  horizontal scroll-snap rail of photo cards. Photos and words live in
+  `app/Support/Honours.php`; all ten also head the gallery page.
 - **Chamber:** visit pass with live status, address, hours, week strip (today
-  highlighted), serial numbers, and the Google map.
+  highlighted), serial numbers (the main chamber adds the landlines as chips under
+  a "Telephone" label), and the Google map.
 - **Videos (night):** first video large (2×2), the rest around it.
-- **Booking:** night info panel with three numbered steps and the phones,
-  beside the white form card.
+- **Booking:** night info panel with three numbered steps and the call box
+  ("Call for serial & appointment" with a phone icon, the two mobiles large, then
+  the landlines as small outlined chips under a "Telephone" label), beside the
+  white form card.
 - **Patient stories (paper, after the booking form; the homepage has no FAQ,
   which lives on `/faq` and the chamber page):** left, the eyebrow, "What
   patients say", a line saying reviews are shared with permission, the average

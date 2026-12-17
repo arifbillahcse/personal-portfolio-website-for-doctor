@@ -7,6 +7,7 @@ use App\Models\DoctorProfile;
 use App\Models\Qualification;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
+use App\Support\BangladeshPhone;
 use App\Support\ChamberHours;
 use App\Support\Locales;
 use Illuminate\View\View;
@@ -46,6 +47,7 @@ class SiteComposer
             'chamberStatus' => $chamber ? ChamberHours::status($chamber, now(), $locale) : null,
             'chamberHours' => $chamber ? ChamberHours::summary($chamber, $locale) : [],
             'phones' => array_values(array_filter([$general->primary_phone, $general->secondary_phone])),
+            'landlines' => array_values(array_filter(array_map(BangladeshPhone::normalizeLandline(...), $general->landline_phones))),
             'defaultLocale' => Locales::default(),
             'siteQualifications' => Qualification::published()->ordered()->get(),
         ];

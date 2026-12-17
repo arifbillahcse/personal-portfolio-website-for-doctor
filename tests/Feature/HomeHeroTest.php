@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\DoctorProfile;
 use App\Models\Position;
 use App\Models\Qualification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,6 +18,7 @@ class HomeHeroTest extends TestCase
         // The test database is seeded with the real content; start each case from known rows.
         Qualification::query()->delete();
         Position::query()->delete();
+        DoctorProfile::current()->update(['practice_since_year' => null]);
 
         $fellowship = fn (int $order, array $abbreviation, array $title) => Qualification::create([
             'type' => 'fellowship', 'abbreviation' => $abbreviation, 'title' => $title, 'sort_order' => $order, 'is_published' => true,
@@ -71,6 +73,16 @@ class HomeHeroTest extends TestCase
             [['এফআরসিপি', 'এডিন'], ['এফসিসিপি', 'আমেরিকা'], ['পরিচালক', 'প্রাক্তন · NIDCH']],
             $this->facts($this->get('/bn')->assertOk()->getContent()),
         );
+    }
+
+    public function test_the_years_in_practice_come_first_when_set(): void
+    {
+        DoctorProfile::current()->update(['practice_since_year' => now()->year - 45]);
+        $this->directorPost();
+
+        $this->assertSame(['45+', 'Years of experience'], $this->facts($this->get('/')->getContent())[0]);
+        $this->assertSame(['৪৫+', 'বছরের অভিজ্ঞতা'], $this->facts($this->get('/bn')->getContent())[0]);
+        $this->assertCount(4, $this->facts($this->get('/')->getContent()));
     }
 
     public function test_without_a_highlighted_post_only_the_fellowships_show(): void

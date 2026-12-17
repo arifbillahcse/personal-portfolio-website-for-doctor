@@ -3,7 +3,9 @@
 namespace App\Filament\Pages;
 
 use App\Filament\Concerns\AdminOnly;
+use App\Rules\BangladeshLandline;
 use App\Settings\GeneralSettings;
+use App\Support\BangladeshPhone;
 use BackedEnum;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -43,6 +45,12 @@ class ManageGeneralSettings extends SettingsPage
             Section::make('Phone & email')->columns(2)->schema([
                 $mobile('primary_phone')->label('Main serial number')->required(),
                 $mobile('secondary_phone')->label('Second serial number'),
+                TagsInput::make('landline_phones')->label('Landline numbers for serials')
+                    ->placeholder('0222 6666 814')
+                    ->nestedRecursiveRules([new BangladeshLandline])
+                    ->dehydrateStateUsing(fn (?array $state): array => array_values(array_filter(array_map(BangladeshPhone::normalizeLandline(...), $state ?? []))))
+                    ->helperText('Shown beside the two mobile numbers under "Call for serial & appointment". Type each number with its area code and press Enter.')
+                    ->columnSpanFull(),
                 $mobile('whatsapp_number')->label('WhatsApp number')->helperText('Leave empty to hide the WhatsApp button.'),
                 TextInput::make('emergency_number')->label('Emergency number shown to patients')->required()->maxLength(10),
                 TextInput::make('public_email')->label('Public email (optional)')->email(),

@@ -25,14 +25,7 @@
                 @endforeach
             </ol>
 
-            @if ($phones)
-                <div class="appt-phones" data-reveal style="--d:.15s">
-                    <span>{{ __('site.appointment.or_call') }}</span>
-                    @foreach ($phones as $phone)
-                        <a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::format($phone, $locale) }}</a>
-                    @endforeach
-                </div>
-            @endif
+            @include('site.partials.call-numbers')
         </div>
 
         <div class="form-card" id="serial-form">

@@ -47,7 +47,8 @@ class MediaFeaturesTest extends TestCase
 
     public function test_gallery_shows_published_photos_with_resized_versions(): void
     {
-        $this->get('/gallery')->assertOk()->assertSee('Photos will be added soon.');
+        // Before any upload the gallery holds only the honours photos.
+        $this->get('/gallery')->assertOk()->assertSee('id="honours-photos"', false)->assertDontSee('More photos');
 
         $item = $this->photo();
         $this->photo(['caption' => ['en' => 'Hidden one'], 'is_published' => false]);
@@ -73,7 +74,9 @@ class MediaFeaturesTest extends TestCase
 
         $this->assertStringNotContainsString('/conversions/', $item->imageUrl('image', 'card'));
         $this->assertNull($item->imageSrcset('image'));
-        $this->get('/gallery')->assertOk()->assertDontSee('srcset', false);
+        $html = $this->get('/gallery')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('#<img src="[^"]*talk[^"]*"[^>]*>#', $html, $img), 'the uploaded photo is shown');
+        $this->assertStringNotContainsString('srcset', $img[0]);
     }
 
     public function test_reviews_page_shows_the_average_rating(): void

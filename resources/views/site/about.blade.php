@@ -52,6 +52,8 @@
         </div>
     </section>
 
+    @include('site.partials.honours')
+
     <section class="about" aria-labelledby="career">
         <div class="container">
             <div class="about-intro">

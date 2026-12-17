@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Enums\QualificationType;
 use App\Http\Controllers\Controller;
 use App\Models\Chamber;
+use App\Models\DoctorProfile;
 use App\Models\Faq;
 use App\Models\GalleryItem;
 use App\Models\Position;
@@ -76,7 +77,8 @@ class PageController extends Controller
     }
 
     /**
-     * The facts under the hero buttons: the first two fellowships ("FRCP" over "Edin") and the
+     * The facts under the hero buttons: the years in practice ("45+" over "Years of experience")
+     * when "In practice since" is set, the first two fellowships ("FRCP" over "Edin") and the
      * first published position marked "Highlight on homepage" ("Director" over "Former · NIDCH").
      *
      * @param  Collection<int, Qualification>  $fellowships
@@ -87,11 +89,15 @@ class PageController extends Controller
         // "FRCP (Edin)" -> ["FRCP", "Edin"]; text without brackets keeps an empty second part.
         $split = fn (string $text): array => preg_match('/^(.*?)\s*\((.*)\)$/u', $text, $m) ? [$m[1], $m[2]] : [$text, ''];
 
-        $facts = $fellowships->take(2)->map(function (Qualification $fellowship) use ($split): array {
-            [$value, $label] = $split((string) $fellowship->abbreviation);
+        $facts = [];
+        if ($years = DoctorProfile::current()->yearsInPractice()) {
+            $facts[] = ['value' => local_digits($years).'+', 'label' => __('site.hero.years')];
+        }
 
-            return ['value' => $value, 'label' => $label];
-        })->all();
+        foreach ($fellowships->take(2) as $fellowship) {
+            [$value, $label] = $split((string) $fellowship->abbreviation);
+            $facts[] = ['value' => $value, 'label' => $label];
+        }
 
         $post = Position::published()->where('is_highlighted', true)->ordered()->first();
         if ($post) {

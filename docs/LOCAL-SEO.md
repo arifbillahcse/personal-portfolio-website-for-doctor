@@ -36,7 +36,7 @@ with steady reviews and content.
    at the chamber address. If Medinova already has a profile, the doctor's own
    profile at the same address is allowed for practitioners.
 2. Primary category: **Pulmonologist**. Additional: Doctor, Internist (if it fits).
-3. Name: exactly the real name, e.g. "Prof. Dr. A.K.M. Mostafa Hossain".
+3. Name: exactly the real name, e.g. "Prof. Dr. A.K.M. Mustafa Hussain".
    Adding keywords to the name breaks Google's guidelines and can get the
    listing suspended.
 4. Address, hours (Sat–Thu, 4 PM–9 PM; Friday closed), phone and website must

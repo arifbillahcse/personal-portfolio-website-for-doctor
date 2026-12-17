@@ -20,7 +20,7 @@ class PublicSiteTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('<html lang="en">', false)
-            ->assertSee('A.K.M. Mostafa Hossain')
+            ->assertSee('A.K.M. Mustafa Hussain')
             ->assertSee('FRCP (Edin)')
             ->assertSee('Asthma &amp; breathlessness', false)
             ->assertSee('Gemcon Business Center')

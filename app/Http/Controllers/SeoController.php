@@ -71,12 +71,14 @@ class SeoController extends Controller
         foreach ([
             'videos' => Video::published(),
             'reviews' => Testimonial::published(),
-            'gallery' => GalleryItem::published()->whereHas('media'),
         ] as $route => $query) {
             if ($query->exists()) {
                 $pages->push([$route, [], $query->max('updated_at'), '0.5']);
             }
         }
+
+        // Never empty: the honours photos are always there, uploads come on top.
+        $pages->push(['gallery', [], GalleryItem::published()->whereHas('media')->max('updated_at') ?? '2026-12-17', '0.5']);
 
         $xml = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];

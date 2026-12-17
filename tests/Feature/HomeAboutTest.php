@@ -51,10 +51,11 @@ class HomeAboutTest extends TestCase
             ->assertSee('<ul class="ab-chips" aria-label="Qualifications" data-stagger>', false)
             ->assertSee('<li>MBBS</li>', false)
             ->assertSee('<li>MD <i>(Chest)</i></li>', false)
-            ->assertSee('<li>FWHO <i>(Bangkok)</i></li>', false)
+            ->assertSee('<li>Fellow-WHO <i>(Bangkok)</i></li>', false)
             ->assertSee('href="'.url('/about').'"><span>Read more</span>', false)
-            ->assertDontSee('class="ab-years"', false)
-            ->assertDontSee('class="ab-reg"', false)
+            // The BMDC number and years of practice (since 1981) from the client's update.
+            ->assertSee('<p class="ab-reg">BMDC registration no. A-9188</p>', false)
+            ->assertSee('<strong>45+</strong><span>years of experience</span>', false)
             ->assertSee('<p class="ab-label">Areas of expertise</p>', false)
             // The old night spread and credentials bento are gone; the About page keeps the journey.
             ->assertDontSee('about-spread', false)
@@ -113,7 +114,7 @@ class HomeAboutTest extends TestCase
         DoctorProfile::current()->update(['practice_since_year' => 1992, 'registration_number' => 'A-12345']);
 
         $this->get('/')->assertOk()
-            ->assertSee('<p class="ab-years" data-reveal style="--d:.4s"><strong>34+</strong><span>years of practice</span></p>', false)
+            ->assertSee('<p class="ab-years" data-reveal style="--d:.4s"><strong>34+</strong><span>years of experience</span></p>', false)
             ->assertSee('<p class="ab-reg">BMDC registration no. A-12345</p>', false);
         $this->get('/bn')->assertOk()->assertSee('<strong>৩৪+</strong><span>বছরের অভিজ্ঞতা</span>', false);
 

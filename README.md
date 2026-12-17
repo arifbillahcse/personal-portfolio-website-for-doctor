@@ -1,4 +1,4 @@
-# Prof. Dr. A.K.M. Mostafa Hossain: website
+# Prof. Dr. A.K.M. Mustafa Hussain: website
 
 Bilingual (English / বাংলা) portfolio and appointment website for a chest,
 asthma and medicine specialist in Dhaka. Laravel 13 with a Filament 5 admin

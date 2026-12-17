@@ -213,7 +213,8 @@ return [
     'gallery' => [
         'eyebrow' => 'Gallery',
         'title' => 'Photo gallery',
-        'lead' => 'Conferences, talks, training and moments from the chamber.',
+        'lead' => 'Fellowships, awards, conferences and moments from more than four decades in chest medicine.',
+        'count' => ':n photos',
         'more' => 'More photos',
         'open' => 'Open photo: :caption',
         'photo' => 'Photo :n',

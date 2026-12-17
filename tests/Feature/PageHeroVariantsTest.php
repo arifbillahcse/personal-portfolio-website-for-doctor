@@ -19,7 +19,7 @@ class PageHeroVariantsTest extends TestCase
             '/about' => 'portrait',
             '/services' => 'xray',
             '/chamber' => 'photo',
-            '/videos' => 'air',
+            '/gallery' => 'album',
             '/faq' => 'air',
             '/articles' => 'breath',
         ] as $url => $variant) {
@@ -82,7 +82,7 @@ class PageHeroVariantsTest extends TestCase
 
     public function test_the_air_banner_draws_on_a_canvas(): void
     {
-        foreach (['/videos', '/faq'] as $url) {
+        foreach (['/faq'] as $url) {
             $this->get($url)->assertOk()
                 ->assertSee('<canvas class="phx-air-canvas" data-airflow></canvas>', false)
                 ->assertSee('Air in · oxygen to every alveolus');

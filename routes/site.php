@@ -16,6 +16,7 @@ Route::get('about', [PageController::class, 'about'])->name('about');
 Route::get('services', [ServiceController::class, 'index'])->name('services.index');
 Route::get('services/{slug}', [ServiceController::class, 'show'])->name('services.show')->where('slug', '[a-z0-9-]+');
 Route::get('chamber', [PageController::class, 'chamber'])->name('chamber');
+// The videos page was retired: old links and search results land on the gallery.
 Route::get('videos', [PageController::class, 'videos'])->name('videos');
 Route::get('reviews', [PageController::class, 'reviews'])->name('reviews');
 Route::get('gallery', [PageController::class, 'gallery'])->name('gallery');

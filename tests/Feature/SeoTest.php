@@ -3,9 +3,11 @@
 namespace Tests\Feature;
 
 use App\Enums\ArticleStatus;
+use App\Enums\TestimonialSource;
 use App\Enums\VideoPlatform;
 use App\Models\Article;
 use App\Models\Service;
+use App\Models\Testimonial;
 use App\Models\Video;
 use App\Settings\SeoSettings;
 use Database\Seeders\DatabaseSeeder;
@@ -85,7 +87,7 @@ class SeoTest extends TestCase
         Video::create(['platform' => VideoPlatform::YouTube, 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => ['en' => 'Asthma talk']]);
         Video::create(['platform' => VideoPlatform::Facebook, 'url' => 'https://www.facebook.com/watch/?v=1', 'title' => ['en' => 'Facebook talk']]);
 
-        $videos = collect($this->schema($this->get('/videos')))->where('@type', 'VideoObject');
+        $videos = collect($this->schema($this->get('/')))->where('@type', 'VideoObject');
         $this->assertCount(1, $videos, 'only videos with a thumbnail qualify');
         $this->assertSame('https://www.youtube.com/embed/dQw4w9WgXcQ', $videos->first()['embedUrl']);
     }
@@ -98,7 +100,7 @@ class SeoTest extends TestCase
 
         $this->get('/about')->assertDontSee('noindex', false)->assertSee('<link rel="canonical" href="'.url('/about').'">', false);
         // Empty listing pages stay out of the index but links are followed.
-        $this->get('/videos')->assertSee('content="noindex, follow"', false);
+        $this->get('/reviews')->assertSee('content="noindex, follow"', false);
         // The gallery always has the honours photos, so it is indexed.
         $this->get('/gallery')->assertDontSee('noindex', false);
     }
@@ -129,7 +131,8 @@ class SeoTest extends TestCase
         $this->assertTrue($locs->contains(url('/articles/inhaler-technique')));
         $this->assertFalse($locs->contains(url('/services/copd')), 'unpublished');
         $this->assertFalse($locs->contains(url('/articles/draft-piece')), 'draft');
-        $this->assertFalse($locs->contains(url('/videos')), 'empty listing');
+        $this->assertFalse($locs->contains(url('/videos')), 'retired page');
+        $this->assertFalse($locs->contains(url('/reviews')), 'empty listing');
 
         $response->assertSee('hreflang="bn" href="'.url('/bn/services/asthma').'"', false)
             ->assertSee('hreflang="x-default" href="'.url('/services/asthma').'"', false);
@@ -137,11 +140,11 @@ class SeoTest extends TestCase
 
     public function test_sitemap_cache_refreshes_when_content_changes(): void
     {
-        $this->get('/sitemap.xml')->assertDontSee('/videos<', false);
+        $this->get('/sitemap.xml')->assertDontSee('/reviews<', false);
 
-        Video::create(['platform' => VideoPlatform::YouTube, 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => ['en' => 'Talk']]);
+        Testimonial::create(['display_name' => 'A Patient', 'body' => 'Very caring.', 'source' => TestimonialSource::Google, 'consent_given' => true, 'is_published' => true]);
 
-        $this->get('/sitemap.xml')->assertSee(url('/videos').'</loc>', false);
+        $this->get('/sitemap.xml')->assertSee(url('/reviews').'</loc>', false);
     }
 
     public function test_service_content_fills_only_empty_fields(): void

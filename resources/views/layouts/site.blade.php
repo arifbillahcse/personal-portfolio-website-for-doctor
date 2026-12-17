@@ -10,7 +10,7 @@
         'about' => 'about',
         'services' => 'services.*',
         'chamber' => 'chamber',
-        'videos' => 'videos',
+        'gallery' => 'gallery',
         'articles' => 'articles.*',
         'faq' => 'faq',
     ];
@@ -159,7 +159,6 @@
                     <a href="{{ localized_route($key === 'services' ? 'services.index' : ($key === 'articles' ? 'articles.index' : $key)) }}" @if ($isActive($pattern)) aria-current="page" @endif>{{ __('site.nav.'.$key) }}</a>
                 @endforeach
                 <a href="{{ localized_route('reviews') }}" @if ($isActive('reviews')) aria-current="page" @endif>{{ __('site.nav.reviews') }}</a>
-                <a href="{{ localized_route('gallery') }}" @if ($isActive('gallery')) aria-current="page" @endif>{{ __('site.nav.gallery') }}</a>
                 @foreach ($otherLocales as $code => $meta)
                     <a href="{{ Locales::switchUrl($code) }}" hreflang="{{ $meta['hreflang'] }}" lang="{{ $code }}">{{ $meta['native'] }}</a>
                 @endforeach

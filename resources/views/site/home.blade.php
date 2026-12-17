@@ -7,6 +7,13 @@
         : (string) $doctor->short_bio;
 @endphp
 
+{{-- The videos page is gone, so the homepage carries the video structured data. --}}
+@if ($videos->isNotEmpty() && ($videoSchema = \App\Support\Seo\JsonLd::videos($videos)))
+    @push('schema')
+        {{ \App\Support\Seo\JsonLd::script($videoSchema) }}
+    @endpush
+@endif
+
 @section('content')
     @include('site.partials.hero')
     @include('site.partials.visit')

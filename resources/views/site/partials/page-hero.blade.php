@@ -3,14 +3,15 @@
        portrait  About: big title rising word by word, the About photo in an arch, a turning seal, credentials band
        xray      Services: the chest on an X-ray lightbox, a scan line reading it
        photo     Chamber: the consultation photo, slowly drifting, with glass chips for the chamber and its room
-       air       Videos, FAQ: air streaming down the trachea into the bronchial tree (canvas)
+       album     Gallery: three honours photos dealt out as prints, gently floating, with a photo count
+       air       FAQ: air streaming down the trachea into the bronchial tree (canvas)
        breath    Health tips: a breathing guide and a breathing curve running along the foot
      Params: $title, $lead (optional), $crumbs (optional: [label => url]), $icon (optional service icon name),
              $variant (optional, one of the above) --}}
 @push('schema')
     {{ \App\Support\Seo\JsonLd::script(\App\Support\Seo\JsonLd::breadcrumbs($crumbs ?? [])) }}
 @endpush
-@if (in_array($variant ?? null, ['portrait', 'xray', 'photo', 'air', 'breath'], true))
+@if (in_array($variant ?? null, ['portrait', 'xray', 'photo', 'album', 'air', 'breath'], true))
     @include('site.partials.page-hero.'.$variant)
 @else
     @php($sealText = mb_strtoupper((string) $doctor->specialty))

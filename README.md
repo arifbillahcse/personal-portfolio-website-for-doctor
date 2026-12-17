@@ -96,8 +96,9 @@ password from the profile menu.
 | `/about` | Biography, portrait, career timeline |
 | `/services`, `/services/{slug}` | All conditions; one page per condition |
 | `/chamber` | Address, weekly hours, live open/closed status, map link |
-| `/videos`, `/reviews` | Shown on the homepage too once content exists (*); reviews page shows the average rating |
-| `/gallery` | Photo gallery with a keyboard/swipe lightbox |
+| `/reviews` | Shown on the homepage too once content exists (*); shows the average rating |
+| `/gallery` | In the main menu. Honours photos, then admin uploads, with a keyboard/swipe lightbox |
+| `/videos` | Retired: 301 to `/gallery`. Videos show on the homepage only |
 | `/articles`, `/articles/{slug}` | Health articles (published and not scheduled) |
 | `/faq`, `/appointment` | FAQ; serial request form |
 | `/serial-status` | Patient checks status and serial number with reference + mobile (rate-limited, noindex, no personal details shown) |

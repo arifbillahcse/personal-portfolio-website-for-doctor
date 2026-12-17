@@ -8,6 +8,8 @@
         'title' => __('site.gallery.title'),
         'lead' => __('site.gallery.lead'),
         'crumbs' => [__('site.nav.gallery') => null],
+        'variant' => 'album',
+        'honours' => \App\Support\Honours::roll($locale),
     ])
 
     {{-- The honours photos first (always there), then the photos uploaded in the admin. --}}

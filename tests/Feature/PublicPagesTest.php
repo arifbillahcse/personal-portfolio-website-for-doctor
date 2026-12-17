@@ -25,7 +25,7 @@ class PublicPagesTest extends TestCase
 
     public static function pages(): array
     {
-        $paths = ['', 'about', 'services', 'services/asthma', 'chamber', 'videos', 'reviews', 'articles', 'faq', 'appointment'];
+        $paths = ['', 'about', 'services', 'services/asthma', 'chamber', 'gallery', 'reviews', 'articles', 'faq', 'appointment'];
         $cases = [];
         foreach ($paths as $path) {
             $cases["en /$path"] = ['/'.$path, 'en'];
@@ -82,10 +82,28 @@ class PublicPagesTest extends TestCase
     {
         Video::create(['platform' => VideoPlatform::YouTube, 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => ['en' => 'Asthma talk'], 'is_featured' => true]);
 
-        $this->get('/videos')
+        $html = $this->get('/')
+            ->assertSee('Asthma talk')
             ->assertSee('data-video-id="dQw4w9WgXcQ"', false)
-            ->assertDontSee('<iframe', false);
-        $this->get('/')->assertSee('Asthma talk');
+            ->getContent();
+        // The player loads only on click (the chamber map is the page's only iframe).
+        $this->assertDoesNotMatchRegularExpression('/<iframe[^>]*youtube/i', $html);
+    }
+
+    public function test_the_videos_page_is_retired_and_the_gallery_takes_its_place(): void
+    {
+        $this->get('/videos')->assertStatus(301)->assertRedirect(url('/gallery'));
+        $this->get('/bn/videos')->assertStatus(301)->assertRedirect(url('/bn/gallery'));
+
+        $nav = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('<a href="'.url('/gallery').'" >Gallery</a>', str_replace('  ', ' ', $nav));
+        $this->assertStringNotContainsString('>Videos</a>', $nav);
+
+        $this->get('/gallery')->assertOk()
+            ->assertSee('<section class="page-hero phx phx-album" data-motion>', false)
+            ->assertSee('<b>FRCP</b><span>Fellow, Royal College of Physicians</span>', false)
+            ->assertSee('10 photos');
+        $this->get('/bn/gallery')->assertOk()->assertSee('১০টি ছবি');
     }
 
     public function test_only_live_articles_are_listed_and_html_is_sanitised(): void

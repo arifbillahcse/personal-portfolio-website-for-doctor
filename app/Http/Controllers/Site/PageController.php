@@ -13,6 +13,7 @@ use App\Models\Qualification;
 use App\Models\Service;
 use App\Models\Testimonial;
 use App\Models\Video;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -64,9 +65,10 @@ class PageController extends Controller
         ]);
     }
 
-    public function videos(): View
+    /** The videos page was retired; its address now points at the gallery. Videos stay on the homepage. */
+    public function videos(): RedirectResponse
     {
-        return view('site.videos', ['videos' => Video::published()->ordered()->get()]);
+        return redirect(localized_route('gallery'), 301);
     }
 
     public function reviews(): View

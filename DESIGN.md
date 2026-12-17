@@ -273,7 +273,10 @@ at that size.
     drifting, under a night gradient, with a brass light sweep. Two glass chips
     read the main chamber from the admin: name and branch, room and building.
     Below 960px the photo fills the top and only the first chip stays.
-  - *air* (Videos, FAQ): a canvas. Brass specks stream down the trachea into a
+  - *album* (Gallery): night, with three honours photos as taped prints dealt in
+    one after another and floating slowly, and a chip counting all the photos on
+    the page (honours plus uploads). On phones the prints sit above the words.
+  - *air* (FAQ): a canvas. Brass specks stream down the trachea into a
     seeded bronchial tree and light the air sacs, fast while breathing in, a
     trickle out (6s cycle). On phones it sits faint behind the words. Before the
     night videos section the corner is drawn as a brass hairline.

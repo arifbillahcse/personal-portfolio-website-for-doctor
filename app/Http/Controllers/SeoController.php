@@ -6,7 +6,6 @@ use App\Models\Article;
 use App\Models\GalleryItem;
 use App\Models\Service;
 use App\Models\Testimonial;
-use App\Models\Video;
 use App\Settings\SeoSettings;
 use App\Support\Locales;
 use Illuminate\Http\Response;
@@ -69,7 +68,6 @@ class SeoController extends Controller
         }
 
         foreach ([
-            'videos' => Video::published(),
             'reviews' => Testimonial::published(),
         ] as $route => $query) {
             if ($query->exists()) {

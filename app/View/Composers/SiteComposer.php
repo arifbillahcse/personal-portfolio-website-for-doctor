@@ -46,6 +46,7 @@ class SiteComposer
             'mainChamber' => $chamber,
             'chamberStatus' => $chamber ? ChamberHours::status($chamber, now(), $locale) : null,
             'chamberHours' => $chamber ? ChamberHours::summary($chamber, $locale) : [],
+            'chamberClosed' => $chamber ? ChamberHours::closedDays($chamber, $locale) : [],
             'phones' => array_values(array_filter([$general->primary_phone, $general->secondary_phone])),
             'landlines' => array_values(array_filter(array_map(BangladeshPhone::normalizeLandline(...), $general->landline_phones))),
             'defaultLocale' => Locales::default(),

@@ -42,6 +42,19 @@ final class ChamberHours
         }, $groups);
     }
 
+    /**
+     * Days the chamber has no hours, as long names ("Friday"). Empty when it is open every day
+     * or has no hours at all.
+     *
+     * @return list<string>
+     */
+    public static function closedDays(Chamber $chamber, ?string $locale = null): array
+    {
+        $closed = array_values(array_filter(self::WEEK, fn (int $day) => ! $chamber->hoursFor($day)));
+
+        return count($closed) === 7 ? [] : array_map(fn (int $day) => self::dayName($day, $locale, 'long'), $closed);
+    }
+
     /** @return array{open: bool, text: string} */
     public static function status(Chamber $chamber, CarbonInterface $now, ?string $locale = null): array
     {

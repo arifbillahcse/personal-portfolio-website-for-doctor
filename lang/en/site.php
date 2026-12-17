@@ -333,7 +333,17 @@ return [
 
     'footer' => [
         'tag' => 'Specialist care for the chest, lungs and airways.',
-        'links' => 'Quick links',
+        'desk' => 'Serial & appointment',
+        'say' => 'Call for a serial,',
+        'say_em' => 'or book online.',
+        'book' => 'Book online',
+        'or_call' => 'Or call for a serial',
+        'closed' => ':days closed',
+        'visit' => 'Visit',
+        'call' => 'Call',
+        'links' => 'Explore',
+        'google' => 'Google reviews',
+        'website' => 'Chamber website',
         'chamber' => 'Chamber',
         'follow' => 'Follow',
         'fb_page' => 'Facebook page',

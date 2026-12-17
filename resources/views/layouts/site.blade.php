@@ -174,84 +174,99 @@
 
     {{-- Footer --}}
     <footer class="site-footer">
-        <div class="container footer-grid">
-            <div class="footer-brand">
-                <a class="brand on-dark" href="{{ localized_route('home') }}">
-                    <span class="brand-mark" aria-hidden="true"><x-ui-icon name="lungs" /></span>
-                    <span class="brand-text">
-                        <span class="brand-name">{{ $doctor->fullName() }}</span>
-                        <span class="brand-sub">{{ $doctor->specialty }}</span>
-                    </span>
-                </a>
-                <p class="footer-tag">{{ __('site.footer.tag') }}</p>
+        <div class="container">
+            {{-- Closing call: the serial line on the left, booking and the first number on the right. --}}
+            <div class="footer-top">
+                <div class="footer-desk">
+                    <p class="footer-eyebrow">{{ __('site.footer.desk') }}</p>
+                    <p class="footer-say">{{ __('site.footer.say') }} <em>{{ __('site.footer.say_em') }}</em></p>
+                    @if ($chamberHours)
+                        <p class="footer-hours"><x-ui-icon name="clock" /><span>{{ implode(' · ', $chamberHours) }}</span>@if ($chamberClosed)<span class="footer-closed">· {{ __('site.footer.closed', ['days' => implode(', ', $chamberClosed)]) }}</span>@endif</p>
+                    @endif
+                </div>
+                <div class="footer-cta">
+                    <a class="btn btn-green" href="{{ localized_route('appointment') }}#serial-form"><span>{{ __('site.footer.book') }}</span><x-ui-icon name="arrow" /></a>
+                    @if ($phones)
+                        <p class="footer-call"><small>{{ __('site.footer.or_call') }}</small><a href="tel:{{ BangladeshPhone::toE164($phones[0]) }}">{{ BangladeshPhone::format($phones[0], $locale) }}</a></p>
+                    @endif
+                </div>
             </div>
-            <div class="footer-links">
-                <h2>{{ __('site.footer.links') }}</h2>
-                <ul>
-                    <li><a href="{{ localized_route('about') }}">{{ __('site.nav.about') }}</a></li>
-                    <li><a href="{{ localized_route('services.index') }}">{{ __('site.nav.services') }}</a></li>
-                    <li><a href="{{ localized_route('reviews') }}">{{ __('site.nav.reviews') }}</a></li>
-                    <li><a href="{{ localized_route('gallery') }}">{{ __('site.nav.gallery') }}</a></li>
-                    <li><a href="{{ localized_route('faq') }}">{{ __('site.nav.faq') }}</a></li>
-                    <li><a href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a></li>
-                    <li><a href="{{ localized_route('serial-status') }}">{{ __('site.serial_status.check_link') }}</a></li>
-                </ul>
-            </div>
-            <div class="footer-chamber">
-                <h2>{{ __('site.footer.chamber') }}</h2>
-                <ul>
+
+            <div class="footer-grid">
+                <div class="footer-visit">
+                    <h2>{{ __('site.footer.visit') }}</h2>
                     @if ($mainChamber)
-                        <li>{{ $mainChamber->name }}@if ($mainChamber->room), {{ $mainChamber->room }}@endif</li>
-                        <li>{{ $mainChamber->address }}</li>
+                        <p><strong>{{ $mainChamber->name }}</strong>@if ($mainChamber->room){{ $mainChamber->room }}@endif</p>
+                        <p>{{ $mainChamber->address }}</p>
+                        @if ($mainChamber->map_url)
+                            <a class="footer-go" href="{{ $mainChamber->map_url }}" target="_blank" rel="noopener">{{ __('site.cta.directions') }}<x-ui-icon name="arrow" /></a>
+                        @endif
                     @endif
-                    @foreach ($chamberHours as $line)
-                        <li>{{ $line }}</li>
-                    @endforeach
-                    @foreach ($phones as $phone)
-                        <li><a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::format($phone, $locale) }}</a></li>
-                    @endforeach
-                    @if ($landlines)
-                        <li class="footer-land">
-                            @foreach ($landlines as $phone)
-                                <a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::formatLandline($phone, $locale) }}</a>
-                            @endforeach
-                        </li>
-                    @endif
-                </ul>
-            </div>
-            <div class="footer-follow">
-                <h2>{{ __('site.footer.follow') }}</h2>
-                @if ($general->facebook_url)
-                    {{-- A small Facebook page preview: portrait in a turning ring with the Facebook badge, name,
-                         Follow button. --}}
-                    <div class="fb-wrap">
-                        <a class="fb-card" href="{{ $general->facebook_url }}" target="_blank" rel="noopener">
-                            <span class="fb-body">
-                                <span class="fb-ava">
-                                    <img src="{{ $doctor->portraitUrl('thumb') }}" alt="" width="72" height="72" loading="lazy" decoding="async">
-                                    <span class="fb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg></span>
-                                </span>
-                                <span class="fb-name">{{ $doctor->fullName() }}</span>
-                                <span class="fb-meta">{{ __('site.footer.fb_page') }} · {{ $doctor->specialty }}</span>
-                                <span class="fb-actions">
-                                    <span class="fb-btn">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg>{{ __('site.footer.fb_follow') }}
-                                        <span class="fb-react fb-like" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 10.5h3.2v10H2.5zM7.5 20.5h8.9a2.2 2.2 0 0 0 2.1-1.7l1.4-6.4a2.2 2.2 0 0 0-2.1-2.7h-3.9l.6-3.4a1.9 1.9 0 0 0-1.9-2.2h-.3l-4.8 6.4z"/></svg></span>
-                                        <span class="fb-react fb-love" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5S3 15.2 3 9.3C3 6.4 5.2 4.5 7.6 4.5c1.9 0 3.4 1 4.4 2.6 1-1.6 2.5-2.6 4.4-2.6 2.4 0 4.6 1.9 4.6 4.8 0 5.9-9 11.2-9 11.2z"/></svg></span>
-                                    </span>
-                                    <span class="fb-go" aria-hidden="true"><x-ui-icon name="arrow" /></span>
-                                </span>
-                            </span>
-                        </a>
+                </div>
+                @if ($phones || $landlines)
+                    <div class="footer-call-list">
+                        <h2>{{ __('site.footer.call') }}</h2>
+                        @if ($phones)
+                            <h3>{{ __('site.call.mobile') }}</h3>
+                            <ul class="footer-nums is-mobile">
+                                @foreach ($phones as $phone)
+                                    <li><a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::format($phone, $locale) }}</a></li>
+                                @endforeach
+                            </ul>
+                        @endif
+                        @if ($landlines)
+                            <h3>{{ __('site.call.landline') }}</h3>
+                            <ul class="footer-nums">
+                                @foreach ($landlines as $phone)
+                                    <li><a href="tel:{{ BangladeshPhone::toE164($phone) }}">{{ BangladeshPhone::formatLandline($phone, $locale) }}</a></li>
+                                @endforeach
+                            </ul>
+                        @endif
                     </div>
                 @endif
-                @if ($general->youtube_url || $general->google_reviews_url || $general->chamber_website_url)
-                <ul>
-                    @if ($general->youtube_url)<li><a href="{{ $general->youtube_url }}" target="_blank" rel="noopener">YouTube</a></li>@endif
-                    @if ($general->google_reviews_url)<li><a href="{{ $general->google_reviews_url }}" target="_blank" rel="noopener">Google</a></li>@endif
-                    @if ($general->chamber_website_url)<li><a href="{{ $general->chamber_website_url }}" target="_blank" rel="noopener">{{ parse_url($general->chamber_website_url, PHP_URL_HOST) }}</a></li>@endif
-                </ul>
-                @endif
+                <div class="footer-links">
+                    <h2>{{ __('site.footer.links') }}</h2>
+                    <ul>
+                        <li><a href="{{ localized_route('about') }}">{{ __('site.nav.about') }}</a></li>
+                        <li><a href="{{ localized_route('services.index') }}">{{ __('site.nav.services') }}</a></li>
+                        <li><a href="{{ localized_route('reviews') }}">{{ __('site.nav.reviews') }}</a></li>
+                        <li><a href="{{ localized_route('gallery') }}">{{ __('site.nav.gallery') }}</a></li>
+                        <li><a href="{{ localized_route('faq') }}">{{ __('site.nav.faq') }}</a></li>
+                        <li><a href="{{ localized_route('appointment') }}#serial-form">{{ __('site.cta.book') }}</a></li>
+                        <li><a href="{{ localized_route('serial-status') }}">{{ __('site.serial_status.check_link') }}</a></li>
+                    </ul>
+                </div>
+                <div class="footer-follow">
+                    <h2>{{ __('site.footer.follow') }}</h2>
+                    @if ($general->facebook_url)
+                        {{-- Facebook page card: portrait in a turning blue-and-brass ring, name, Follow button that
+                             sends up a like and a heart on hover; an offset brass outline behind. --}}
+                        <div class="fb-wrap">
+                            <a class="fb-card" href="{{ $general->facebook_url }}" target="_blank" rel="noopener">
+                                <span class="fb-ava">
+                                    <span class="fb-pic"><img src="{{ $doctor->portraitUrl('thumb') }}" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+                                    <span class="fb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg></span>
+                                </span>
+                                <span class="fb-text">
+                                    <span class="fb-name">{{ $doctor->fullName() }}</span>
+                                    <span class="fb-meta">{{ __('site.footer.fb_page') }}</span>
+                                </span>
+                                <span class="fb-btn">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8a26 26 0 0 0-2.8-.1c-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg>{{ __('site.footer.fb_follow') }}
+                                    <span class="fb-react fb-like" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 10.5h3.2v10H2.5zM7.5 20.5h8.9a2.2 2.2 0 0 0 2.1-1.7l1.4-6.4a2.2 2.2 0 0 0-2.1-2.7h-3.9l.6-3.4a1.9 1.9 0 0 0-1.9-2.2h-.3l-4.8 6.4z"/></svg></span>
+                                    <span class="fb-react fb-love" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5S3 15.2 3 9.3C3 6.4 5.2 4.5 7.6 4.5c1.9 0 3.4 1 4.4 2.6 1-1.6 2.5-2.6 4.4-2.6 2.4 0 4.6 1.9 4.6 4.8 0 5.9-9 11.2-9 11.2z"/></svg></span>
+                                </span>
+                            </a>
+                        </div>
+                    @endif
+                    @if ($general->youtube_url || $general->google_reviews_url || $general->chamber_website_url)
+                        <ul class="footer-social">
+                            @if ($general->youtube_url)<li><a href="{{ $general->youtube_url }}" target="_blank" rel="noopener"><x-ui-icon name="play" />YouTube<x-ui-icon name="arrow" class="out" /></a></li>@endif
+                            @if ($general->google_reviews_url)<li><a href="{{ $general->google_reviews_url }}" target="_blank" rel="noopener"><x-ui-icon name="star" />{{ __('site.footer.google') }}<x-ui-icon name="arrow" class="out" /></a></li>@endif
+                            @if ($general->chamber_website_url)<li><a href="{{ $general->chamber_website_url }}" target="_blank" rel="noopener"><x-ui-icon name="globe" />{{ __('site.footer.website') }}<x-ui-icon name="arrow" class="out" /></a></li>@endif
+                        </ul>
+                    @endif
+                </div>
             </div>
         </div>
         <div class="container footer-bottom">

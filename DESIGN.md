@@ -221,15 +221,21 @@ at that size.
   go and no rating, source or average; the aside then asks "Have you visited the
   chamber?" with one button: Google review when the link is set, else WhatsApp,
   else a call to the first phone. `site:check` warns while samples show.
-- **Footer:** night background with a brass hairline at the top, the brand and
-  link columns, then the copyright line. The Follow column opens with a small
-  Facebook page preview: the round portrait (no browser bar or cover) in a
-  slowly turning blue-and-brass ring with a Facebook badge, the name in the
-  serif, "Facebook page · specialty", and a Follow button in Facebook blue
-  `#0866FF` (4.8:1 with white) beside a small arrow tile. An offset brass
-  outline sits behind it (like the About portrait). On hover the card lifts
-  and a like and a heart float up from the button. It links to the admin's "Facebook page" setting and is hidden when that is empty.
-  Below 1100px the brand takes its own row and the three columns share the rest.
+- **Footer:** night background with a brass hairline at the top. First a closing
+  call: the "Serial & appointment" eyebrow, "Call for a serial, *or book online.*"
+  in light serif (the second half in brass italic), and the chamber hours with
+  the closed days; on the right the green "Book online" button and "Or call for a
+  serial" over the first mobile number (a brass underline draws in on hover).
+  Under a hairline, four ruled columns: Visit (chamber, room, address, directions),
+  Call (mobiles and landlines in two columns of tabular figures), Explore (links),
+  Follow. Follow opens with the Facebook page card: the round portrait in a slowly
+  turning blue-and-brass ring with a Facebook badge, the name in the serif,
+  "Facebook page", and a full-width Follow button in Facebook blue `#0866FF`
+  (4.8:1 with white); an offset brass outline behind; on hover the card lifts and
+  a like and a heart float up. It links to the admin's "Facebook page" setting
+  and is hidden when that is empty. YouTube, Google reviews and the chamber
+  website follow as icon links. Below 1100px the columns go two by two, below
+  960px one under another with hairlines; on phones the Book button is full width.
 - **Service page:** after the banner, an editorial lede (an "Overview" label and
   "On this page" links on the left, the opening paragraph as a large serif
   standfirst on the right); the symptoms as a night panel (service icon,

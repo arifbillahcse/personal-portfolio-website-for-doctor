@@ -142,4 +142,25 @@ class ClientProfileUpdateTest extends TestCase
 
         $this->get('/sitemap.xml')->assertOk()->assertSee(url('/gallery'), false);
     }
+
+    public function test_the_footer_opens_with_the_serial_line_and_lists_every_number(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeInOrder([
+                '<p class="footer-say">Call for a serial, <em>or book online.</em></p>',
+                'Sat – Thu · 4 PM – 9 PM',
+                '· Friday closed',
+                'Or call for a serial',
+            ], false)
+            ->assertSee('<h2>Visit</h2>', false)
+            ->assertSee('<h2>Call</h2>', false)
+            ->assertSee('href="tel:+8802226666814"', false)
+            ->assertSee('class="fb-card"', false);
+
+        $this->get('/bn')
+            ->assertOk()
+            ->assertSee('সিরিয়ালের জন্য কল করুন, <em>অথবা অনলাইনে বুক করুন।</em>', false)
+            ->assertSee('শুক্রবার বন্ধ');
+    }
 }

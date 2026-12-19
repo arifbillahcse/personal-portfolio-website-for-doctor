@@ -295,10 +295,11 @@ hero only appeared after JavaScript ran its entrance animation. Now:
 - The hero name, portrait and page headings are rendered by the server and
   animated with CSS only, so they paint on the first frame.
 - Scroll-in animations hide only content **below** the fold.
-- **Fonts:** `php artisan site:fetch-fonts` downloads Fraunces, Inter and Hind
-  Siliguri (Latin and Bengali only) into `public/fonts`. The layout then serves
-  them locally instead of from Google. Run it once on the server, or locally
-  and commit `public/fonts`.
+- **Fonts:** `php artisan site:fetch-fonts` downloads the fonts in
+  `config('site.google_fonts_url')` (Fraunces, Cormorant Garamond, Inter, Hind
+  Siliguri; Latin and Bengali only) into `public/fonts`, and the layout serves
+  them locally instead of from Google. `deploy/deploy.sh` runs it with
+  `--if-changed`, so a change to the font list is picked up on the next deploy.
 - CSS (13 KB gzipped) and JS (6 KB gzipped) need no build step. Enable
   gzip/brotli and long cache headers for `/assets` and `/fonts` on the web
   server (Phase 8). `asset_v()` adds a version query string to each file.

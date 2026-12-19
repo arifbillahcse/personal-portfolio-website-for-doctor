@@ -115,6 +115,29 @@ CSS;
             ->assertDontSee('fonts.googleapis.com/css2', false);
     }
 
+    public function test_if_changed_skips_matching_fonts_and_refetches_after_the_list_changes(): void
+    {
+        if ($this->hadFonts) {
+            $this->markTestSkipped('Real self-hosted fonts are installed; not touching them.');
+        }
+
+        $css = "/* latin */\n@font-face {\n  font-family: 'Inter';\n  font-style: normal;\n  font-weight: 400 700;\n  src: url(https://fonts.gstatic.com/s/inter/v1/latin.woff2) format('woff2');\n}";
+        Http::fake([
+            'fonts.googleapis.com/*' => Http::response($css),
+            'fonts.gstatic.com/*' => Http::response('wOF2-binary'),
+        ]);
+
+        $this->artisan('site:fetch-fonts --if-changed')->assertSuccessful();
+        Http::assertSentCount(2);
+
+        $this->artisan('site:fetch-fonts --if-changed')->assertSuccessful();
+        Http::assertSentCount(2);
+
+        config(['site.google_fonts_url' => config('site.google_fonts_url').'&family=Lora']);
+        $this->artisan('site:fetch-fonts --if-changed')->assertSuccessful();
+        Http::assertSentCount(4);
+    }
+
     public function test_unreachable_google_changes_nothing(): void
     {
         Http::fake(['*' => Http::failedConnection()]);

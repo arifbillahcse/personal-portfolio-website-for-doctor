@@ -49,9 +49,8 @@ $COMPOSER install --no-dev --prefer-dist --optimize-autoloader --no-interaction 
 $PHP artisan migrate --force
 $PHP artisan storage:link 2>/dev/null || true
 
-if [ ! -f public/fonts/fonts.css ]; then
-    $PHP artisan site:fetch-fonts || echo "  (fonts: still loading from Google; run site:fetch-fonts later)"
-fi
+# Downloads the fonts the first time, and again whenever the font list in config/site.php changes.
+$PHP artisan site:fetch-fonts --if-changed || echo "  (fonts: could not refresh from Google; run site:fetch-fonts later)"
 
 $PHP artisan optimize:clear
 $PHP artisan optimize

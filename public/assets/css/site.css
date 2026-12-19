@@ -234,10 +234,12 @@ html[lang="bn"] .brand-sub { letter-spacing: 0; text-transform: none; font-size:
   font-variation-settings: "opsz" 144;
 }
 .hero-title .first { display: block; }
-html[lang="en"] .hero-title .first {
-  font-family: "Playfair Display", var(--font-display); font-weight: 700; letter-spacing: -.02em;
-  font-variation-settings: normal;
+/* English name in Cormorant Garamond, sized so "A.K.M. Mustafa" keeps to one line */
+html[lang="en"] .hero-title .name {
+  font-family: "Cormorant Garamond", var(--font-display); font-size: clamp(44px, 6.7vw, 96px);
+  font-weight: 700; line-height: 1; letter-spacing: -.01em; font-variation-settings: normal;
 }
+html[lang="en"] .hero-title em { font-weight: 700; }
 .hero-title em { display: block; font-style: italic; font-weight: 600; color: var(--brass-ink); }
 html[lang="bn"] .hero-title .pre { letter-spacing: 0; font-size: 18px; }
 html[lang="bn"] .hero-title .name { font-weight: 700; font-size: clamp(42px, 5.6vw, 78px); line-height: 1.18; letter-spacing: 0; }

@@ -17,7 +17,7 @@ class FontsTest extends TestCase
     protected string $seeder = DatabaseSeeder::class;
 
     /** Files this test writes; only these are removed afterwards. */
-    private const CREATED = ['fonts.css', 'inter-latin-400-700.woff2', 'hind-siliguri-bengali-600.woff2'];
+    private const CREATED = ['fonts.css', 'inter-latin-400-700.woff2', 'hind-siliguri-bengali-600.woff2', 'cormorant-garamond-latin-700.woff2', 'cormorant-garamond-latin-700-italic.woff2'];
 
     private bool $hadFonts = false;
 
@@ -60,6 +60,24 @@ class FontsTest extends TestCase
   src: url(https://fonts.gstatic.com/s/inter/v1/latin.woff2) format('woff2');
   unicode-range: U+0000-00FF;
 }
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/cormorantgaramond/v1/it700.woff2) format('woff2');
+  unicode-range: U+0000-00FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/cormorantgaramond/v1/up700.woff2) format('woff2');
+  unicode-range: U+0000-00FF;
+}
 /* bengali */
 @font-face {
   font-family: 'Hind Siliguri';
@@ -84,6 +102,10 @@ CSS;
         $local = File::get(public_path('fonts/fonts.css'));
         $this->assertStringContainsString('src: url(inter-latin-400-700.woff2)', $local);
         $this->assertStringContainsString('font-display: swap', $local);
+        // Upright and italic faces of the same weight get their own files.
+        $this->assertStringContainsString('src: url(cormorant-garamond-latin-700-italic.woff2)', $local);
+        $this->assertStringContainsString('src: url(cormorant-garamond-latin-700.woff2)', $local);
+        $this->assertFileExists(public_path('fonts/cormorant-garamond-latin-700-italic.woff2'));
         $this->assertStringNotContainsString('cyr', $local);
         $this->assertStringNotContainsString('gstatic', $local);
         Http::assertSent(fn ($r) => str_contains($r->header('User-Agent')[0] ?? '', 'Chrome'));

@@ -74,7 +74,9 @@ class FetchFonts extends Command
 
             preg_match("#font-family:\s*'([^']+)'#", $face, $family);
             preg_match('#font-weight:\s*([0-9 ]+);#', $face, $weight);
-            $name = strtolower(str_replace(' ', '-', $family[1] ?? 'font')).'-'.$subset.'-'.str_replace(' ', '-', trim($weight[1] ?? '400')).'.woff2';
+            // Upright and italic faces can share a family, subset and weight; keep them apart.
+            $italic = preg_match('#font-style:\s*italic#i', $face) === 1 ? '-italic' : '';
+            $name = strtolower(str_replace(' ', '-', $family[1] ?? 'font')).'-'.$subset.'-'.str_replace(' ', '-', trim($weight[1] ?? '400')).$italic.'.woff2';
 
             $font = Http::withHeaders(['User-Agent' => self::USER_AGENT])->timeout(30)->get($url[1]);
             if ($font->failed()) {

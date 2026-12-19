@@ -315,7 +315,8 @@ html[lang="bn"] .hero-rail { letter-spacing: .06em; text-transform: none; font-s
 @keyframes sealChest { 0%, 100% { transform: scale(.96, .95); } 45% { transform: scale(1.04, 1.06); } }
 
 .hero-status {
-  position: absolute; z-index: 2; left: -72px; bottom: 36px; width: 262px;
+  /* Hangs off the print's lower-left corner, so it sits on the coat's hem, never the face */
+  position: absolute; z-index: 2; left: -72px; bottom: -56px; width: 286px;
   display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; border-radius: var(--r);
   background: rgba(255, 255, 255, .97); box-shadow: var(--shadow-md); text-decoration: none; color: inherit;
   transition: transform .4s var(--ease);
@@ -1799,7 +1800,7 @@ html[lang="bn"] .status-facts .big dd { font-family: "Hind Siliguri", sans-serif
   .sx-urgent { margin-top: 0; }
   .ab-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ex-orbit { --tk: .8; }
-  .hero-status { left: -44px; width: 246px; }
+  .hero-status { left: -44px; }
   .seal { left: -40px; }
   .page-hero-grid { grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; }
   .ph-arch { height: 320px; }

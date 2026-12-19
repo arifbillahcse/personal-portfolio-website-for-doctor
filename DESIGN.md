@@ -60,7 +60,8 @@ at that size.
 
 - **Display:** Fraunces (variable, optical size 9–144), weight 400–500; the last
   word of a key heading is set in italic or brass (the hero surname, inner-page
-  banner titles). Bangla uses Hind Siliguri 600/700 for headings.
+  banner titles). The hero name is the exception: 650 upright, 600 italic
+  (client asked for a bolder name). Bangla uses Hind Siliguri 600/700 for headings.
 - **Body:** Inter 400/500/600. Bangla: Hind Siliguri, line height 1.75.
 - **Scale:** 12 (eyebrow, uppercase, 0.18em tracking) · 14 (meta) · 16 (body)
   · 18 (lead) · 22–26 (row and card titles, serif) · clamp 34–56 (section

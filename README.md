@@ -296,7 +296,7 @@ hero only appeared after JavaScript ran its entrance animation. Now:
   animated with CSS only, so they paint on the first frame.
 - Scroll-in animations hide only content **below** the fold.
 - **Fonts:** `php artisan site:fetch-fonts` downloads the fonts in
-  `config('site.google_fonts_url')` (Fraunces, Cormorant Garamond, Inter, Hind
+  `config('site.google_fonts_url')` (Fraunces, Bitter, Inter, Hind
   Siliguri; Latin and Bengali only) into `public/fonts`, and the layout serves
   them locally instead of from Google. `deploy/deploy.sh` runs it with
   `--if-changed`, so a change to the font list is picked up on the next deploy.

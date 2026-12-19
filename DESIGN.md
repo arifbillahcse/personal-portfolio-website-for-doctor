@@ -61,7 +61,7 @@ at that size.
 - **Display:** Fraunces (variable, optical size 9–144), weight 400–500; the last
   word of a key heading is set in italic or brass (the hero surname, inner-page
   banner titles). The hero name is the exception (client asked for a bolder
-  name): the English name is Cormorant Garamond 700 ("Hussain" in its italic),
+  name): the English name is Bitter 700, an even-stroke serif ("Hussain" in its italic),
   sized so "A.K.M. Mustafa" stays on one line; Bangla keeps Hind Siliguri. Bangla uses Hind Siliguri 600/700 for headings.
 - **Body:** Inter 400/500/600. Bangla: Hind Siliguri, line height 1.75.
 - **Scale:** 12 (eyebrow, uppercase, 0.18em tracking) · 14 (meta) · 16 (body)

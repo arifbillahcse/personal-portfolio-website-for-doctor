@@ -234,10 +234,10 @@ html[lang="bn"] .brand-sub { letter-spacing: 0; text-transform: none; font-size:
   font-variation-settings: "opsz" 144;
 }
 .hero-title .first { display: block; }
-/* English name in Cormorant Garamond, sized so "A.K.M. Mustafa" keeps to one line */
+/* English name in Bitter (even, low-contrast strokes), sized so "A.K.M. Mustafa" keeps to one line */
 html[lang="en"] .hero-title .name {
-  font-family: "Cormorant Garamond", var(--font-display); font-size: clamp(44px, 6.7vw, 96px);
-  font-weight: 700; line-height: 1; letter-spacing: -.01em; font-variation-settings: normal;
+  font-family: "Bitter", var(--font-display); font-size: clamp(40px, 6vw, 86px);
+  font-weight: 700; line-height: 1.04; letter-spacing: -.02em; font-variation-settings: normal;
 }
 html[lang="en"] .hero-title em { font-weight: 700; }
 .hero-title em { display: block; font-style: italic; font-weight: 600; color: var(--brass-ink); }
